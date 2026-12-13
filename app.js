@@ -59,12 +59,13 @@ function draw(){
   for(let v=low;v<=high;v+=step){
     svg+=`<path d="M${left-4} ${y(v)}H${right}" stroke="${v?"#d0d8e4":"#96a5b9"}"/><text x="${left-10}" y="${y(v)+5}" text-anchor="end">${String(v).replace("-","−")} u</text>`;
   }
+  const season=points.length>31;
   let previous=-100;
   for(const [i,p] of points.entries()){
-    if(i && (points.length>31 ? !p.date.endsWith("-01") : i%(small?7:4))) continue;
-    if(x(i)-previous < (small?36:52) || x(i)>w-19) continue;
+    if(i && (season ? !p.date.endsWith("-15") : i%(small?7:4))) continue;
+    if(x(i)-previous < (season ? 23 : 48) || x(i)>w-19) continue;
     previous=x(i);
-    svg+=`<text x="${x(i)}" y="${bottom+23}" text-anchor="middle">${dateText(p.date,points.length>31?{month:"short"}:{day:"numeric",month:"short"})}</text>`;
+    svg+=`<text x="${x(i)}" y="${bottom+23}" text-anchor="middle">${dateText(p.date,season?{month:"short"}:{day:"numeric",month:"short"})}</text>`;
   }
   for(const k of [0,1,2]){
     if(!visible[k])continue;
@@ -123,7 +124,10 @@ function register(){
 
 function navigate(){
   page=["studies","data"].includes(location.hash.slice(1))?location.hash.slice(1):"overview";
-  all("nav a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+page));
+  all("nav a").forEach(a=>{
+    if(a.hash==="#"+page) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
   $("#overview").hidden=page!=="overview";
   $("#studies").hidden=page==="data";
   $("#data").hidden=page!=="data";

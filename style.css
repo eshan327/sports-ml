@@ -27,7 +27,7 @@ header{border-bottom:1px solid #bac5d6}
 .row,.bar{justify-content:space-between;gap:1em}
 .bar{height:clamp(62px,4.25vw,70px);padding:0 var(--gap);display:grid;grid-template-columns:1fr auto 1fr}
 .bar a{color:inherit;text-decoration:none}
-.brand{font-weight:800;font-size:1.6rem;letter-spacing:-.045em;gap:.55em;white-space:nowrap}
+.brand{font-weight:800;font-size:1.6rem;gap:.55em;white-space:nowrap}
 .brand svg{width:1.45em;height:1.45em;color:var(--blue)}
 nav{height:100%;gap:clamp(18px,2.8vw,45px)}
 nav a{display:grid;place-items:center;height:100%;padding:0 .45em;font-weight:550;font-size:1.04rem;border-block:4px solid transparent}
@@ -36,7 +36,7 @@ nav a[aria-current]{border-bottom-color:var(--blue)}
 #export{justify-self:end;font-weight:500}
 main{padding:1.25rem calc(var(--gap)*.62) 2rem}
 .intro,#data{padding-inline:calc(var(--gap)*.38)}
-h1,h2{font-weight:750;line-height:1.15;letter-spacing:-.033em}
+h1,h2{font-weight:750;line-height:1.15}
 h1{font-size:2.27rem}
 h1+p{margin-top:.16em;font-size:1.06rem}
 h2{font-size:1.58rem}
@@ -53,7 +53,7 @@ dd{font-size:2.24rem;font-weight:750;letter-spacing:-.035em;line-height:1.1;marg
 .tabs button[aria-pressed=true]{background:var(--blue);color:white}
 .tabs button:focus-visible{outline-offset:-3px}
 #plot{width:100%;position:relative;height:clamp(255px,20vw,340px);margin:.7rem 0 .15rem;touch-action:pan-y;cursor:crosshair}
-#plot svg{display:block;width:100%;height:100%;stroke:none;font:500 .8rem inherit}
+#plot svg{display:block;width:100%;height:100%;stroke:none}
 #plot text{fill:var(--ink);font-size:.8rem}
 #plot aside{position:absolute;top:5%;padding:10px 14px;box-shadow:0 3px 12px #12214516;border:1px solid var(--rule);border-radius:8px;background:white;font-size:.76rem;pointer-events:none;min-width:175px}
 aside p{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;gap:1rem}
@@ -80,10 +80,10 @@ th svg{height:.95em;width:.92em;stroke-width:2}
 [aria-sort] svg{color:var(--blue)}
 #entries tr:not(.detail){cursor:pointer}
 #entries tr:not(.detail):hover,#entries tr.open{background:#f5f8ff}
-#entries td:first-child{font-weight:650}
+#entries tr:not(.detail) td:first-child{font-weight:650}
 #entries td:nth-child(2){width:21%}
 #entries td:nth-child(3){width:20%}
-#entries td:last-child{color:#42516a;white-space:nowrap;width:13%}
+#entries tr:not(.detail) td:last-child{color:#42516a;white-space:nowrap;width:13%}
 td i{display:inline-block;background:#748297;height:.52em;width:.52em;border-radius:100%;margin-right:.58em;vertical-align:.06em}
 td i.Informative{background:#00845a}
 td i.Inconclusive{background:#265fe7}
@@ -94,6 +94,13 @@ td i.Inconclusive{background:#265fe7}
 .notes p{margin:.75rem 0}
 footer{border-top:1px solid var(--rule);margin:2rem .3rem 0;padding:1.2rem 0;font-size:.76rem}
 footer p+p{margin-top:.4rem}
+@media(min-width:1100px){
+  .bar{height:62px}
+  main{padding-top:1.05rem}
+  #stats{margin:1.4rem 0 1.75rem}
+  #plot{height:clamp(255px,19.4vw,330px)}
+  td,th{padding-block:.55em}
+}
 @media(max-width:900px){
   .brand{font-size:1.3rem}
   #stats div{padding-left:9%}
@@ -131,7 +138,7 @@ footer p+p{margin-top:.4rem}
   #entries td:nth-child(4),#columns th:nth-child(4){display:none}
   #entries td:nth-child(2){width:auto}
   td,th{padding:.75em .37em}
-  #entries td:last-child{font-size:.83rem}
+  #entries tr:not(.detail) td:last-child{font-size:.83rem}
   .detail td{padding:1rem!important}
   #data{padding:0}
   #data :is(td,th):last-child{display:none}
