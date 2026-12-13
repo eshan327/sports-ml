@@ -3,7 +3,8 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 from dataclasses import dataclass
-from itertools import groupby
+from io import BufferedReader
+from itertools import chain, groupby
 import json
 import math
 from pathlib import Path
@@ -46,7 +47,7 @@ def appearances(offline):
     if fetch.checksum(path) != SHA:
         raise ValueError("Unexpected pitching archive hash")
     by_team = defaultdict(list)
-    with ZipFile(path) as z, z.open("pitching.csv") as f:
+    with ZipFile(path) as z, BufferedReader(z.open("pitching.csv"), 1 << 20) as f:
         # Skip older seasons before decoding. Retrosheet game IDs start TEAMYYYY.
         text = (b.decode("latin1") for b in f if b.startswith(b"gid,") or b"2018" <= b[3:7] <= b"2026")
         for r in csv.DictReader(text):
@@ -70,22 +71,23 @@ def candidates(team, prior, latest):
         for a in appearances:
             arms[a.pitcher].append((lag, a))
             recent += int(lag <= 2 and not a.start)
+    games1 = sum(lag == 1 for lag, _ in prior)
     for pitcher, records in sorted(arms.items()):
         if (len(records) < 3 or latest.get(pitcher) != team
                 or any(a.start for _, a in records)):
             continue
         n = len(records)
         bf = sum(a.bf for _, a in records)
-        counts, extra = Counter(), Counter()
+        counts, extra = [0]*29, [0]*29
         for lag, a in records:
             counts[lag] += 1
             extra[lag] += a.bf - 4
         yield pitcher, dict(
-            bias=1, games28=len(prior), games1=sum(lag == 1 for lag, _ in prior),
+            bias=1, games28=len(prior), games1=games1,
             team_load2=recent, outings=n, mean_bf=bf / n,
             finish_rate=sum(a.finish for _, a in records) / n,
             k_minus_bb=sum(a.k_minus_bb for _, a in records) / max(bf, 1),
-            inactive7=int(min(counts) > 7), used1=int(counts[1] > 0), used2=int(counts[2] > 0),
+            inactive7=int(not any(counts[1:8])), used1=int(counts[1] > 0), used2=int(counts[2] > 0),
             consecutive=int(counts[1] > 0 and counts[2] > 0), outings34=counts[3]+counts[4],
             extra_bf1=extra[1], extra_bf2=extra[2], extra_bf34=extra[3]+extra[4])
 
@@ -202,12 +204,13 @@ def describe(rows, intervals=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", help="Require a cached pitching archive")
+    parser.add_argument("--with-depletion", action="store_true", help="Reuse the checked pitching and game logs for H08")
     args = parser.parse_args()
     OUT.mkdir(exist_ok=True, parents=True)
     pitching = appearances(args.offline)
     print(baseball.CREDIT, flush=True)
     coverage = defaultdict(Counter)
-    games = [row for row in workload.logs() if 2018 <= row[0].day.year <= 2026]
+    games = list(workload.logs(range(2018, 2027)))
     source = OUT / "features.csv"
     with source.open("w", newline="") as fh:
         writer = csv.DictWriter(fh, ["year", "date", "game", "team", "pitcher", "y", *LENGTH])
@@ -219,12 +222,11 @@ def main():
         betas = {m: fit(db, cols) for m, cols in MODELS.items()}
     rows = []
     with source.open() as fh, (OUT / "predictions.csv").open("w", newline="") as out:
-        reader = csv.DictReader(fh)
+        # Generated records have no multiline fields and begin with YYYY.
+        reader = csv.DictReader(chain([next(fh)], (line for line in fh if line[:4] >= "2024")))
         writer = csv.DictWriter(out, [*reader.fieldnames, *MODELS])
         writer.writeheader()
         for r in reader:
-            if int(r["year"]) < 2024:
-                continue
             r["y"] = int(r["y"])
             for m, coef in betas.items():
                 eta = sum(float(r[x]) * b for x, b in coef.items())
@@ -240,6 +242,9 @@ def main():
                   betas=betas, evaluation=summary, annual=by_year)
     (OUT / "summary.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(summary["metrics"])
+    if args.with_depletion:
+        from . import depletion
+        depletion.main(pitching, games)
 
 
 if __name__ == "__main__":

@@ -77,16 +77,20 @@ function draw(){
   let index=points.length-1;
   const tip=plot.querySelector("aside"), dots=plot.querySelector("g");
   const inspect=i=>{
-    index=Math.min(points.length-1,Math.max(i,0));
+    const next=Math.min(points.length-1,Math.max(i,0));
+    if(index===next && !tip.hidden) return;
+    index=next;
     const p=points[index];
     const pos=x(index);
-    dots.innerHTML=`<path stroke="#99a8bd" stroke-dasharray="3 4" d="M${pos} 14V${bottom}"/>`;
-    tip.innerHTML="<strong>"+dateText(p.date,{month:"long",day:"numeric"})+"</strong>";
+    let marks=`<path stroke="#99a8bd" stroke-dasharray="3 4" d="M${pos} 14V${bottom}"/>`;
+    let detail="<strong>"+dateText(p.date,{month:"long",day:"numeric"})+"</strong>";
     for(const [k,v] of p.net.entries()){
       if(!visible[k])continue;
-      dots.innerHTML+=`<circle cx="${pos}" cy="${y(v)}" r="4" fill="${colors[k]}" stroke="white"/>`;
-      tip.innerHTML+=`<p>${names[k]} <b>${fmt(v)} u</b></p>`;
+      marks+=`<circle cx="${pos}" cy="${y(v)}" r="4" fill="${colors[k]}" stroke="white"/>`;
+      detail+=`<p>${names[k]} <b>${fmt(v)} u</b></p>`;
     }
+    dots.innerHTML=marks;
+    tip.innerHTML=detail;
     tip.hidden=false;
     tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth, pos>w/2?pos-tip.offsetWidth-12:pos+12))+"px";
     plot.setAttribute("aria-valuenow",index);

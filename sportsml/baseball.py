@@ -44,7 +44,7 @@ class Game:
 
     @property
     def game_id(self):
-        return f"{self.home}{self.day:%Y%m%d}{self.number}"
+        return f"{self.home}{self.day.isoformat().replace('-', '')}{self.number}"
 
     @property
     def decisive(self):

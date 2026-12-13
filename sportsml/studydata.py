@@ -1,5 +1,6 @@
 """H17 source verification, PA reconstruction and two independent box-score audits."""
 
+from io import BufferedReader
 import json
 import os
 import shutil
@@ -131,7 +132,7 @@ def build_events(db, tmp):
         raise ValueError("Invalid PA")
     with (
         ZipFile(deployment.OUT / "pitching.zip") as z,
-        z.open("pitching.csv") as src,
+        BufferedReader(z.open("pitching.csv"), 1 << 20) as src,
         (tmp / "pitchers.csv").open("wb") as out,
     ):
         out.write(next(src))

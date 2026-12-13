@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict
 import csv
 from datetime import UTC, date, datetime
-from io import TextIOWrapper
+from io import BufferedReader, TextIOWrapper
 import json
 import math
 from pathlib import Path
@@ -63,26 +63,29 @@ def archives():
                 with z.open(f"gl{year}.txt") as stream:
                     for row in csv.reader(TextIOWrapper(stream, encoding="latin1")):
                         g = baseball.parse(row, year)
-                        logs[g.game_id] = g
-                        starters[g.game_id] = row[103], row[101]
+                        gid = g.game_id
+                        logs[gid] = g
+                        starters[gid] = row[103], row[101]
                         for club in (g.home, g.away):
                             fixtures[g.day, club].append(g)
     by_id, pitchers = defaultdict(list), defaultdict(list)
     path = deployment.OUT / "pitching.zip"
     if fetch.checksum(path) != deployment.SHA:
         raise ValueError("Pitching archive changed")
-    with ZipFile(path) as z, z.open("pitching.csv") as stream:
-        text = (b.decode("latin1") for b in stream if b.startswith(b"gid,") or b[3:7] in (b"2025", b"2026"))
+    # Buffer decompression across rows and decode only the relevant seasons.
+    with ZipFile(path) as z, BufferedReader(z.open("pitching.csv"), 1 << 20) as stream:
+        text = (b.decode("latin1") for b in stream if b[3:7] in (b"2025", b"2026") or b.startswith(b"gid,"))
         for r in csv.DictReader(text):
             if r["stattype"] != "value" or r["gametype"] != "regular":
                 continue
-            g = logs[r["gid"]]
+            gid = r["gid"]
+            g = logs[gid]
             if g.day != g.completed or g.forfeit:
                 continue
-            outing = dict(day=g.day, game=g.game_id, team=r["team"], start=r["p_gs"] == "1",
+            outing = dict(day=g.day, game=gid, team=r["team"], start=r["p_gs"] == "1",
                           bf=int(r["p_bfp"]), k=int(r["p_k"]))
             by_id[r["id"]].append(outing)
-            pitchers[g.game_id, r["id"]].append(outing)
+            pitchers[gid, r["id"]].append(outing)
     return fixtures, directory, clubs, by_id, logs, starters, pitchers
 
 

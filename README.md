@@ -26,7 +26,7 @@ On this machine the inputs and environment are already present. These commands r
 .venv/bin/python -m sportsml.exchanges status
 ```
 
-The full run rebuilds derived files under `data/` and appends a verification record only on success. The quick comparison checks existing summary JSON only. For new vintages keep the original inputs and reports separate. The historical pipeline never requests live odds or submits wagers.
+The full run uses up to three independent report workers. Add `--jobs 1` for a lower memory footprint. It rebuilds derived files under `data/` and appends a verification record only on success. The quick comparison checks existing summary JSON only. For new vintages keep the original inputs and reports separate. The historical pipeline never requests live odds or submits wagers.
 
 Experiment checks stay local and run separately. The optional `.venv/bin/python -m research.check_cases` audits the 28 fabricated cases from the supplied brief.
 

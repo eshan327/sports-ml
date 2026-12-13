@@ -110,13 +110,20 @@ def historical(db):
 
 def smart(db):
     db.execute("""
-        create table smart_coverage as
-        select book,market,count(*) as records,count(distinct game_id) games,
+        create temp table mainlines_by_game as
+        select book,market,game_id,count(*) as records,min(ts) first_tick,max(ts) last_tick,
           min(start_time)::date first_utc, max(start_time)::date last_utc,
           countif(is_deleted) deleted_rows, countif(is_suspended) suspended_rows,
           countif(is_alt) alternate_rows, count(contract_id) contract_id_rows,
           countif(ts>=start_time or ts is null) bad_clock_rows
-        from smart_mainlines group by all
+        from smart_mainlines group by all;
+        create table smart_coverage as
+        select book,market,sum(records)::bigint as records,count(game_id) games,
+          min(first_utc) first_utc, max(last_utc) last_utc,
+          sum(deleted_rows) deleted_rows, sum(suspended_rows) suspended_rows,
+          sum(alternate_rows) alternate_rows, sum(contract_id_rows) contract_id_rows,
+          sum(bad_clock_rows) bad_clock_rows
+        from mainlines_by_game group by all
     """)
     # Restrict to H01 stable schedules. Keep both extremes at the most recent
     # timestamp to detect ties without materializing the full update stream.
@@ -154,14 +161,22 @@ def smart(db):
                countif(outcome_state='matched') full_game_labels
         from usable join matched_events using(game_id) group by all
     """)
-    for name, table, field in [("props_coverage","smart_props","result"),
-                               ("lineups_coverage","smart_lineups","event_id")]:
+    # A single scan for the market and book summaries. Do not sum distinct
+    # game counts across markets. A fixture can contribute to several markets.
+    for name, table, focus, field in [
+        ("props_coverage", "smart_props", "player_props", "result"),
+        ("lineups_coverage", "smart_lineups", "lineup_prices", "event_id"),
+    ]:
         db.execute(f"""
+            create temp table {focus}_by_game as
+            select book, market, game_id, count(*) records,
+                   min(ts) first_tick, max(ts) last_tick, count({field}) populated
+            from {table} group by all;
             create table {name} as
-            select book, market, count(*) as records, count(distinct game_id) games,
-                   min(ts)::date first_utc, max(ts)::date last_utc,
-                   count({field}) as rows_with_{field}
-            from {table} group by all
+            select book, market, sum(records)::bigint as records, count(game_id) games,
+                   min(first_tick)::date first_utc, max(last_tick)::date last_utc,
+                   sum(populated)::bigint as rows_with_{field}
+            from {focus}_by_game group by all
         """)
 
 
@@ -182,9 +197,9 @@ def build(db, tables, folder):
     focus = {}
     for name in ("mainlines","player_props","lineup_prices"):
         focus[name] = query(db, f"""
-            select book, count(*) as records, count(distinct game_id) as games,
-                   min(ts)::date as first_utc, max(ts)::date as last_utc
-            from {name} group by all order by all
+            select book, sum(records)::bigint as records, count(distinct game_id) as games,
+                   min(first_tick)::date as first_utc, max(last_tick)::date as last_utc
+            from {name}_by_game where book in ('draftkings','fanduel') group by all order by all
         """)
     for name in ("smart_coverage","props_coverage","lineups_coverage"):
         focus[name] = query(db, f"from {name} where {FOCUS} order by all")

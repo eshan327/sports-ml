@@ -37,7 +37,7 @@ def gaps(attempts, now):
     return dict(due=sum(counts.values()), states=dict(counts), missed_eastern=missed)
 
 
-def audit(db, row, with_lines, now):
+def audit(db, row, with_lines, now, *, share=False):
     """Replay raw bytes against the installed parser, including precise update ages."""
     ident, slot_text, started, mode, text, raw = row
     slot, start = capture.parse(slot_text), capture.parse(started)
@@ -101,8 +101,8 @@ def audit(db, row, with_lines, now):
         return "receipt_state"
     requested = capture.MARKETS if "line_pairs" in meta else ("h2h",)
     normalized, rejects = {}, {}
+    books = capture.CORE if "regions=us" in meta["odds"].get("path", "") else capture.BOOKS
     for market in requested:
-        books = capture.CORE if "regions=us" in meta["odds"].get("path", "") else capture.BOOKS
         rows, rejected = capture.normalize(payload, "mlb", received, market, books)
         recorded = meta if market == "h2h" else meta[market]
         if recorded["pairs"] != len(rows) or recorded["rejected"] != rejected:
@@ -116,6 +116,10 @@ def audit(db, row, with_lines, now):
     excluded = sum(rejects["h2h"].get(k, 0) for k in
                    ("invalid_or_duplicate_id", "event_schema", "started_or_too_close"))
     result.update(eligible=len(payload)-excluded, normalized=normalized, rejects=rejects)
+    if share and mode == "tick":
+        # Only hand off parser output from verified raw bytes in this read transaction.
+        # P01 used all books even when the legacy health contract requested a subset.
+        result["_primary"] = meta, payload, normalized["h2h"] if books == capture.BOOKS else None
     return result
 
 
@@ -178,12 +182,19 @@ def drift(rows, now):
     return dict(matched_slots=len(matched), earlier=period(earlier), recent=period(recent))
 
 
-def inspect(db, now):
+def inspect(db, now, *, with_shadow=False):
     db.execute("PRAGMA query_only=ON")
     db.execute("BEGIN")
     if db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
         raise ValueError("structural")
     errors, attempts, issues = [], [], []
+    replay = None
+    if with_shadow:
+        from . import shadow
+        try:
+            replay = shadow.Replay(db)
+        except extra.REPLAY_ERRORS:
+            pass  # Independent P01 failures must never short-circuit the receipt audit.
     if db.execute("PRAGMA foreign_key_check").fetchone():
         errors.append("orphaned_rows")
     with_lines = bool(db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='lines'").fetchone())
@@ -193,12 +204,18 @@ def inspect(db, now):
         WHERE sport='mlb' ORDER BY slot, id
     """):
         try:
-            item = audit(db, row, with_lines, now)
+            item = audit(db, row, with_lines, now, share=replay is not None)
         except (ValueError, KeyError, TypeError, AttributeError, OverflowError, RecursionError):
             item = "malformed_receipt"
         if isinstance(item, str):
             errors.append(f"receipt_{row[0]}_{item}")
         else:
+            if "_primary" in item:
+                meta, events, prices = item.pop("_primary")
+                try:
+                    replay.observe(db, row[0], item["slot"], meta, row[-1], verified=(events, prices))
+                except extra.REPLAY_ERRORS:
+                    replay = None
             if item["slot"] < now-16*DAY:
                 item.pop("normalized", None)
                 item.pop("rejects", None)
@@ -235,22 +252,28 @@ def inspect(db, now):
     lags = [a["lag"] for a in attempts if "lag" in a and a["slot"] >= now-7*DAY]
     schedule.update(median_completion_seconds=median(lags) if lags else None,
                     completed_outside_minute=sum(lag >= 60 for lag in lags))
-    return dict(state=state, integrity_ok=not errors, issues=errors+issues, checked_utc=now.isoformat(),
+    result = dict(state=state, integrity_ok=not errors, issues=errors+issues, checked_utc=now.isoformat(),
                 states=dict(Counter(a["state"] for a in attempts)),
                 verified_payloads=sum("bytes" in a for a in attempts),
                 latest_receipt=next((a["received"].isoformat() for a in reversed(attempts) if "received" in a), None),
                 latest_credits_remaining=next((a["remaining"] for a in reversed(attempts) if "remaining" in a), None),
                 median_request_seconds=median(elapsed) if elapsed else None,
                 schedule=schedule, coverage=stats, drift=drift(active, now), supplement=supplement)
+    if with_shadow and not errors:
+        try:
+            result["prospective"] = replay.summary() if replay else {"state": "replay_error"}
+        except extra.REPLAY_ERRORS:
+            result["prospective"] = {"state": "replay_error"}
+    return result
 
 
-def report(path=capture.DB, now=None):
+def report(path=capture.DB, now=None, *, with_shadow=False):
     path = Path(path)
     if not path.exists():
         return dict(state="no_history", integrity_ok=True, issues=[], schedule={}, coverage={}, drift={})
     try:
         with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro", uri=True)) as db:
-            return inspect(db, now or capture.now())
+            return inspect(db, now or capture.now(), with_shadow=with_shadow)
     except (sqlite3.Error, ValueError):
         return dict(state="error", integrity_ok=False, issues=["database_unreadable_or_invalid"],
                     schedule={}, coverage={}, drift={})

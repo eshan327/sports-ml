@@ -4,6 +4,7 @@ from contextlib import closing
 import fcntl
 import hashlib
 import json
+import marshal
 import os
 from pathlib import Path
 import re
@@ -20,13 +21,23 @@ KEEP = 7
 
 
 def logical_digest(db):
-    # Includes all tables, raw receipts, views and triggers. SQLite file headers
-    # alone can differ across restores of the same logical contents.
-    fingerprint = hashlib.sha256()
-    for statement in db.iterdump():
-        fingerprint.update(statement.encode())
-        fingerprint.update(b"\0")
-    return fingerprint.hexdigest()
+    """Hash schema and typed rows in snapshot order, independent of SQLite file headers."""
+    # Version 2 frames SQLite's primitive values without object references. Hashing
+    # bytes directly avoids expanding large BLOBs into hex SQL or truncating NUL text.
+    # This comparison is local to one copy. Only file SHA-256 is persisted.
+    h = hashlib.sha256()
+    schema = list(db.execute("""
+        SELECT type,name,tbl_name,sql FROM main.sqlite_schema ORDER BY type,name
+    """))
+    h.update(marshal.dumps(schema, 2))
+    for kind, name, _, _sql in schema:
+        if kind == "table":
+            table = name.replace('"', '""')
+            # NOT INDEXED keeps a consistent table scan including WITHOUT ROWID tables.
+            h.update(b"T")
+            for row in db.execute(f'SELECT * FROM main."{table}" NOT INDEXED'):
+                h.update(marshal.dumps(row, 2))
+    return h.hexdigest()
 
 
 def copy_database(source, destination):

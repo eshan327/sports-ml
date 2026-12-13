@@ -1,6 +1,7 @@
 """H10. Test separated windows of Pinnacle moneyline movement in 2016 and 2026."""
 
 import argparse
+from bisect import bisect_left
 from collections import Counter, defaultdict
 import csv
 from datetime import UTC, datetime, timedelta
@@ -68,19 +69,35 @@ def historical(audit):
             if not home or not away or gid != home + day.replace("-", "") + "0":
                 audit["identity"] += 1
                 continue
-            states = defaultdict(list)
+            # Only the last timestamp in each interval can reach a decision.
+            # Keep every tie, including invalid prices, and audit all rows.
+            cutoffs = [start - timedelta(minutes=lead) for lead in LEADS]
+            latest = [[] for _ in cutoffs]
+            last = None
             for r in rows:
                 stamp = utc(r["stamp"])
                 if stamp >= start:
                     audit["rows_at_or_after_start"] += 1
                     continue
-                for side in ("home", "away"):
-                    price = float(r[side + "_us"] or 0)
-                    decimal = american_to_decimal(price) if abs(price) >= 100 else None
-                    states[BOOK, side].append((stamp, decimal, False, False))
-            if states:
-                last = max(tick[0] for tick in states[BOOK, "home"])
+                if last is None or stamp > last:
+                    last = stamp
+                slot = bisect_left(cutoffs, stamp)
+                if slot == len(cutoffs):
+                    continue
+                bucket = latest[slot]
+                if bucket and stamp > bucket[0][0]:
+                    bucket.clear()
+                if not bucket or stamp == bucket[0][0]:
+                    bucket.append((stamp, r))
+            if last is not None:
                 last_leads.append((start-last).total_seconds() / 60)
+            states = defaultdict(list)
+            for bucket in latest:
+                for stamp, r in bucket:
+                    for side in ("home", "away"):
+                        price = float(r[side + "_us"] or 0)
+                        decimal = american_to_decimal(price) if abs(price) >= 100 else None
+                        states[BOOK, side].append((stamp, decimal, False, False))
             event = dict(id=gid, start=start, day=day, home=home, away=away)
             yield event, {key: collapse(records) for key, records in states.items()}
 
@@ -101,10 +118,11 @@ def modern(offline, audit):
     audit.update(raw_ids=details["raw_ids"], raw_rows=details["raw_rows"])
     # Preserve every tie at each latest timestamp. Only these states can be
     # visible at the four cutoffs. Missing windows carry the prior state.
+    # Materialize once so the max/tie join does not scan Parquet twice.
     with duckdb.connect(config={"threads": 3}) as db:
         db.read_parquet([str(RAW / name) for name in files]).create_view("prices")
         rows = db.sql("""
-            WITH cut AS (
+            WITH cut AS MATERIALIZED (
                 SELECT game_id, side, ts, odds, is_deleted, is_suspended,
                        CASE WHEN ts <= start_time - INTERVAL 120 MINUTE THEN 120
                             WHEN ts <= start_time - INTERVAL 60 MINUTE THEN 60

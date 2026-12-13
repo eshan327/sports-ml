@@ -6,6 +6,7 @@ import math
 import random
 from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from statistics import fmean, median
 
@@ -21,11 +22,16 @@ MODELS = {"recalibrated": 2, "plus_elo": 3, "plus_elo_drift": 4}
 DRAWS = 2000
 
 
+@lru_cache(maxsize=8192)
+def iso_week(day):
+    return date.fromisoformat(day).isocalendar()[:2]
+
+
 def paired(rows, differences):
     """Game-weighted mean and percentile interval from whole ISO weeks."""
     groups = defaultdict(list)
     for r, d in zip(rows, differences, strict=True):
-        groups[date.fromisoformat(r["date"]).isocalendar()[:2]].append(d)
+        groups[iso_week(r["date"])].append(d)
     chunks = [(sum(v), len(v)) for _, v in sorted(groups.items())]
     estimates = []
     rng = random.Random(241213)
@@ -210,7 +216,7 @@ def expanding(rows, year):
 
 def counts(rows):
     dates = {r["date"] for r in rows}
-    weeks = {date.fromisoformat(d).isocalendar()[:2] for d in dates}
+    weeks = {iso_week(d) for d in dates}
     return dict(games=len(rows), dates=len(dates), weeks=len(weeks))
 
 

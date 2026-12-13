@@ -28,7 +28,7 @@ SEPT = tuple("hardrock" if b == "hard_rock" else b for b in SMART)
 SCHEDULE_SHA = "0bfa4128fd262cc628843e46dc60b4790e8a68c7e303e306a6452bc4fd5b2f36"
 
 
-def sources(db):
+def sources(db, *, grading=False):
     """Project only the fields needed at each stage from pinned local inputs."""
     smart = {props.OUT / k.replace("/", "-"): sha for k, sha in props.SHA.items()}
     sept = {
@@ -47,11 +47,13 @@ def sources(db):
         if fetch.checksum(path) != sha:
             raise ValueError(f"H17 input differs from pinned vintage: {path}")
     db.execute("SET TimeZone = 'UTC'")
-    db.read_parquet(list(map(str, smart))).create_view("smart")
-    db.read_csv(list(map(str, sept)), all_varchar=True).create_view("september")
+    db.read_parquet(list(map(str, smart))).create_view("raw_smart" if grading else "smart")
+    db.read_csv(list(map(str, sept)), all_varchar=True).create_view("raw_september" if grading else "september")
     db.read_parquet(str(batters.OUT / "batters.parquet")).create_view("panel")
     db.read_parquet(str(batters.OUT / "players.parquet")).create_view("directory")
     db.read_parquet(str(props.SCHEDULE)).create_view("schedule")
+    if grading:
+        grading_tables(db)
     return {str(p): sha for p, sha in pins.items()}
 
 
@@ -332,16 +334,17 @@ def later_marks(db):
     return marks
 
 
-def provider_grades(db):
+def provider_grades(db, *, smart_only=False):
     # Match the exact legs that generated each forecast. Never propagate a
     # grade from another line, a later quote or another book.
     labels = defaultdict(list)
-    for key, side, value, won in db.sql("""
+    smart_sql = """
         SELECT f.decision,q.side,q.result,q.won FROM frozen f JOIN smart q
           ON f.src='smart' AND q.game_id=f.event_id AND q.player=f.pname AND q.start_time=f.listed
           AND q.ts=f.observed-INTERVAL 1 MINUTE
         WHERE q.book='draftkings' AND q.market='player bases' AND q.line=1.5 AND q.side IN ('over','under')
-        UNION ALL
+    """
+    september_sql = """
         SELECT f.decision,lower(q.outcome_name),q.actual_value::DOUBLE,NULL::BOOLEAN
         FROM frozen f JOIN september q ON f.src='september' AND f.event_id=q.event_id
           AND f.native_id=q.player_id AND f.pname=q.player_name
@@ -349,7 +352,9 @@ def provider_grades(db):
           AND q.opening_at::TIMESTAMPTZ::TIMESTAMP=f.observed
         WHERE q.sport_key='baseball_mlb' AND q.bookmaker='draftkings' AND q.market='batter_total_bases'
           AND q.opening_point::DOUBLE=1.5 AND q.outcome_name IN ('Over','Under')
-    """).fetchall():
+    """
+    sql = smart_sql if smart_only else smart_sql + " UNION ALL " + september_sql
+    for key, side, value, won in db.sql(sql).fetchall():
         labels[key].append((side, value, won))
     return labels
 
@@ -381,7 +386,7 @@ def settle(row, labels):
     return "graded", bases
 
 
-def settle_panel(db, decisions):
+def load_frozen(db, decisions):
     db.sql("""CREATE TEMP TABLE frozen(
         decision VARCHAR PRIMARY KEY, src VARCHAR, event_id VARCHAR, native_id VARCHAR, pname VARCHAR,
         listed TIMESTAMP, observed TIMESTAMP, gid VARCHAR, player VARCHAR, team VARCHAR, opp VARCHAR
@@ -390,25 +395,37 @@ def settle_panel(db, decisions):
     def utc(value):
         return datetime.fromisoformat(value).astimezone(UTC).replace(tzinfo=None)
 
-    db.executemany(
-        "INSERT INTO frozen VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-        [
-            (
-                r["id"],
-                r["source"],
-                r["event"],
-                r["native"],
-                r["name"],
-                utc(r["start"]),
-                utc(r["at"]),
-                r["gid"],
-                r["player"],
-                r["team"],
-                r["opponent"],
-            )
-            for r in decisions
-        ],
-    )
+    if decisions:
+        rows = [(r["id"], r["source"], r["event"], r["native"], r["name"],
+                 utc(r["start"]), utc(r["at"]), r["gid"], r["player"], r["team"],
+                 r["opponent"]) for r in decisions]
+        # Single vectorized insert. Retain the PK check on every decision.
+        db.execute("INSERT INTO frozen SELECT " + ", ".join(["unnest(?)"] * 11),
+                   [list(column) for column in zip(*rows, strict=True)])
+
+
+def grading_tables(db):
+    # Only after forecasts freeze. Both later marks and grades need the same
+    # subset of the compressed files. Keep opening and closing strikes separate.
+    db.execute("""
+        CREATE TEMP TABLE september AS
+        SELECT sport_key, market, bookmaker, event_id, player_name, player_id,
+               home_team, away_team, commence_time, opening_at, opening_point,
+               outcome_name, closing_at, closing_price, closing_point, actual_value
+        FROM raw_september
+        WHERE sport_key='baseball_mlb' AND market='batter_total_bases'
+          AND bookmaker='draftkings' AND outcome_name IN ('Over','Under')
+    """)
+    db.execute("""
+        CREATE TEMP TABLE smart AS
+        SELECT game_id, player, start_time, ts, side, odds, result, won, book, market, line
+        FROM raw_smart
+        WHERE market='player bases' AND line=1.5 AND book='draftkings' AND side IN ('over','under')
+    """)
+
+
+def settle_panel(db, decisions):
+    load_frozen(db, decisions)
     marks = later_marks(db)
     labels = provider_grades(db)
     results = {}
@@ -454,7 +471,7 @@ def grade():
     if fetch.checksum(path) != report["quotes_sha256"]:
         raise ValueError("H17 price panel changed after preparation")
     with duckdb.connect(config={"threads": 3}) as db:
-        if sources(db) != report["inputs"]:
+        if sources(db, grading=True) != report["inputs"]:
             raise ValueError("H17 vintage changed after preparation")
         return settle_panel(
             db, [json.loads(line) for line in path.read_text().splitlines()]

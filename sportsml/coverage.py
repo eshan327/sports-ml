@@ -30,14 +30,20 @@ def snapshot(at, prices):
                 reference=median(refs) if len(refs) == 3 else None)
 
 
-def historical():
-    prepare(offline=True)
-    ids, quotes, _ = read_archive(BOOKS)
+def historical(archive=None):
+    if archive is None:
+        prepare(offline=True)
+        ids, quotes, _ = read_archive(BOOKS)
+    else:
+        ids, streams = archive
     for event in universe(ids):
         start, day = event["start"].replace(tzinfo=UTC), event["day"]
         if event["eligibility"] != "kept" or not in_window(start, day):
             continue
-        stream = {k: collapse(rows) for k, rows in quotes[event["id"]].items()}
+        if archive is None:
+            stream = {k: collapse(rows) for k, rows in quotes[event["id"]].items()}
+        else:
+            stream = streams.get(event["id"], {})
         slots = []
         for time in SLOTS:
             at = datetime.fromisoformat(day + "T" + time).replace(tzinfo=EAST).astimezone(UTC)
@@ -102,8 +108,11 @@ def report(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", choices=("historical", "mlb"))
-    source = parser.parse_args().source
-    result = dict(source=source, **report(historical() if source == "historical" else receipts(source)))
+    write(parser.parse_args().source)
+
+
+def write(source, archive=None):
+    result = dict(source=source, **report(historical(archive) if source == "historical" else receipts(source)))
     summary = json.dumps(result, indent=2) + "\n"
     if source == "historical":
         Path("data/coverage.json").write_text(summary)

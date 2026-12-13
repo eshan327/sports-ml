@@ -218,10 +218,14 @@ def estimate(rows):
         return stats
     stats["intervals"] = {}
     rng = Random(707)
-    by_day = [(len(d), {k: sum(v[k] for v in d) for k in stats["means"]}) for d in days.values()]
-    draws = [rng.choices(by_day, k=len(days)) for _ in range(2000)]
+    # Draw once per day block, sharing the game counts across metrics.
+    counts = [len(d) for d in days.values()]
+    indices = list(range(len(days)))
+    draws = [rng.choices(indices, k=len(days)) for _ in range(2000)]
+    sizes = [sum(map(counts.__getitem__, draw)) for draw in draws]
     for k in stats["means"]:
-        reps = sorted(sum(x[k] for _, x in draw) / sum(n for n, _ in draw) for draw in draws)
+        totals = [sum(v[k] for v in d) for d in days.values()]
+        reps = sorted(sum(map(totals.__getitem__, draw)) / n for draw, n in zip(draws, sizes))
         stats["intervals"][k] = [reps[49], reps[1949]]
     return stats
 

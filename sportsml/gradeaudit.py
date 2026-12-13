@@ -350,25 +350,8 @@ def date_audit(rows, sept):
     with duckdb.connect(config={"threads": 3}) as db:
         db.execute("SET enable_progress_bar=false")
         tbquotes.sources(db)
-        db.sql(
-            "CREATE TEMP TABLE frozen(decision VARCHAR, src VARCHAR, event_id VARCHAR, native_id VARCHAR, pname VARCHAR, listed TIMESTAMP, observed TIMESTAMP)"
-        )
-        db.executemany(
-            "INSERT INTO frozen VALUES (?,?,?,?,?,?,?)",
-            [
-                (
-                    r["id"],
-                    r["source"],
-                    r["event"],
-                    r["native"],
-                    r["name"],
-                    utc(r["start"]),
-                    utc(r["at"]),
-                )
-                for r in rows
-            ],
-        )
-        labels = tbquotes.provider_grades(db)
+        tbquotes.load_frozen(db, rows)
+        labels = tbquotes.provider_grades(db, smart_only=True)
         bases = defaultdict(list)
         for pid, gid, day, tb in db.sql("""SELECT player_id,game_id,game_date::DATE,
                      hits+doubles+2*triples+3*home_runs FROM panel WHERE season=2026""").fetchall():

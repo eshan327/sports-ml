@@ -1,11 +1,13 @@
 """Local MLB collection and macOS scheduler."""
 import argparse
+from contextlib import closing
 import json
 import os
 from pathlib import Path
 import plistlib
 import shutil
 import socket
+import sqlite3
 import sys
 from tempfile import NamedTemporaryFile
 
@@ -41,15 +43,32 @@ def paused(latest, month):
                for phase in ("check", "odds"))
 
 
+def latest_attempt(sport):
+    """The gate needs only the newest reservation. Diagnostics still audit all history."""
+    if not capture.DB.exists():
+        return None
+    with closing(sqlite3.connect(capture.DB.resolve().as_uri()+"?mode=ro", uri=True)) as db:
+        row = db.execute("""
+            SELECT slot, metadata FROM attempts LEFT JOIN receipts USING(id)
+            WHERE sport=? ORDER BY slot DESC LIMIT 1
+        """, (sport,)).fetchone()
+    if row is None:
+        return None
+    slot, text = row
+    return dict(json.loads(text), slot=slot) if text else dict(slot=slot, state="unfinished")
+
+
 def tick(sport):
     current = capture.now()
-    late = propwatch.due(current)
+    return _tick(sport, current, propwatch.due(current))
+
+
+def _tick(sport, current, late):
     if current.astimezone(capture.EAST).strftime("%H:%M") not in capture.SLOTS and not late:
         maintenance(current)
         return "idle"
-    history = capture.status()
-    last = history.get(sport, {}).get("latest")
-    if last and paused(last, history["utc_month"]):
+    last = latest_attempt(sport)
+    if last and paused(last, current.strftime("%Y-%m")):
         return "paused"
     if late:
         return collect(sport, "late")
@@ -94,7 +113,7 @@ def collect(sport, mode):
 
 def diagnostics(state, archive=False, late=False):
     """Run after a scheduled window, without making further network requests."""
-    from . import backup, extra, health, shadow
+    from . import backup, extra, health
 
     path = capture.DB.with_name("status.json")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -104,7 +123,7 @@ def diagnostics(state, archive=False, late=False):
             indexed = extra.sync(capture.DB)
         except extra.REPLAY_ERRORS:
             indexed = "failed"
-    audit = health.report(capture.DB)
+    audit = health.report(capture.DB, with_shadow=True)
     summary = dict(host=socket.gethostname(), checked=capture.now().isoformat(),
                    tick=state, health=audit, free_bytes=shutil.disk_usage(path.parent).free,
                    source="The Odds API v4", recovery="research/health.md",
@@ -114,10 +133,7 @@ def diagnostics(state, archive=False, late=False):
         summary["supplement"]["indexed_this_run"] = indexed
     if audit["integrity_ok"]:
         summary["collector"] = capture.status()
-        try:
-            summary["prospective"] = shadow.report(capture.DB)
-        except extra.REPLAY_ERRORS:
-            summary["prospective"] = {"state": "replay_error"}
+        summary["prospective"] = audit.pop("prospective", {"state": "no_history"})
         if archive and indexed != "failed" and summary["prospective"].get("state") != "replay_error":
             summary["backup"] = backup.backup(capture.DB, late=late)
         try:
@@ -157,7 +173,7 @@ def main():
     now = capture.now()
     local = now.astimezone(capture.EAST).strftime("%H:%M")
     late = propwatch.due(now)
-    state = tick(args.sport)
+    state = _tick(args.sport, now, late)
     if local in capture.SLOTS or late:
         result = diagnostics(state, archive=late or local == capture.SLOTS[-1], late=late)
         if not result["diagnostics_ok"]:

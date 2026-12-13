@@ -25,10 +25,12 @@ def linescore(s):
     return [None if t == "x" else int(t.strip("()")) for t in tokens]
 
 
-def logs():
-    for filename, years in baseball.FILES.items():
+def logs(years=None):
+    for filename, seasons in baseball.FILES.items():
         with ZipFile(ROOT / "raw" / filename) as z:
-            for year in years:
+            for year in seasons:
+                if years is not None and year not in years:
+                    continue
                 with z.open(f"gl{year}.txt") as fp:
                     for row in csv.reader(io.TextIOWrapper(fp, encoding="latin-1")):
                         g = baseball.parse(row, year)

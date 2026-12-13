@@ -49,10 +49,13 @@ def contrast(home, away, scores):
     return out
 
 
-def build(beta):
-    pitching = deployment.appearances(offline=True)
+def build(beta, pitching=None, games=None):
+    if pitching is None:
+        pitching = deployment.appearances(offline=True)
+    if games is None:
+        games = workload.logs(range(2018, 2027))
     days = defaultdict(list)
-    for g, _, scores in workload.logs():
+    for g, _, scores in games:
         if 2018 <= g.day.year <= 2026 and g.day == g.completed and not g.forfeit:
             days[g.day].append((g, scores))
     predictions = defaultdict(list)
@@ -115,7 +118,7 @@ def summary(rows, ref, intervals):
     return report
 
 
-def main():
+def main(pitching=None, games=None):
     OUT.mkdir(exist_ok=True, parents=True)
     paths = [deployment.OUT / "predictions.csv", deployment.OUT / "summary.json",
              Path("research/protocol-v7.md")]
@@ -123,7 +126,7 @@ def main():
     for p, digest in source["inputs"].items():
         if fetch.checksum(Path(p)) != digest:
             raise ValueError(f"H06 input changed: {p}")
-    rows, prior = build(source["betas"]["length"])
+    rows, prior = build(source["betas"]["length"], pitching, games)
     with (OUT / "games.csv").open("w", newline="") as fh:
         writer = csv.DictWriter(fh, list(rows[0]))
         writer.writeheader()

@@ -31,13 +31,14 @@ def read_prices():
             SELECT side, count(*), count(contract_id), count(line)
             FROM prices WHERE market='1st half moneyline' GROUP BY side ORDER BY side
         """).fetchall()
+        # RANK preserves every conflicting latest quote in a single scan.
         rows = db.sql("""
             SELECT game_id, side, line, ts, odds, is_deleted, is_suspended
             FROM prices WHERE book='fanduel' AND side IN ('home','away')
             AND ((market='1st half run line' AND abs(line)=0.5)
                  OR (market='moneyline' AND line IS NULL AND NOT is_alt))
             AND ts <= start_time - INTERVAL 60 MINUTE
-            QUALIFY ts = max(ts) OVER (PARTITION BY game_id, side, line)
+            QUALIFY rank() OVER (PARTITION BY game_id, side, line ORDER BY ts DESC) = 1
         """).fetchall()
     prices = defaultdict(lambda: defaultdict(list))
     for gid, side, line, *tick in rows:
@@ -82,9 +83,7 @@ def board(quotes, at):
 
 def scores():
     prior, labels = Counter(), {}
-    for g, _, lines in workload.logs():
-        if g.day.year not in (*range(2018, 2024), 2026):
-            continue
+    for g, _, lines in workload.logs(years=(*range(2018, 2024), 2026)):
         if (not g.decisive or g.day != g.completed or g.number != "0"
                 or g.outs < (51 if g.home_score > g.away_score else 54)):
             continue

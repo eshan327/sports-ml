@@ -1,7 +1,7 @@
 """Build an audited Retrosheet player-game panel. These are retrospective labels."""
 import argparse
 import csv
-from io import TextIOWrapper
+from io import BufferedReader, TextIOWrapper
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -34,7 +34,7 @@ def prepare(name, folder, offline):
     if fetch.checksum(path) != SHA[name]:
         raise ValueError(f"Invalid source archive: {name}")
     target = folder / (name + ".csv")
-    with ZipFile(path) as z, z.open(target.name) as src, target.open("wb") as out:
+    with ZipFile(path) as z, BufferedReader(z.open(target.name), 1 << 20) as src, target.open("wb") as out:
         out.write(next(src))
         for line in src:
             # In batting the season is embedded in the game ID. In the directory

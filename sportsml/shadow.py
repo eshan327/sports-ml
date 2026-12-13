@@ -19,12 +19,18 @@ SCORES = "/v4/sports/baseball_mlb/scores/?daysFrom=3"
 
 def boards(meta, raw, day):
     """Work from one receipt only. Include listed games with no usable sides."""
+    return _boards(meta, raw, day, None)
+
+
+def _boards(meta, raw, day, verified):
     if sha256(raw).hexdigest() != meta["sha256"]:
         raise ValueError("Odds digest mismatch")
     at = c.parse(meta["odds"]["received"])
-    events = json.loads(raw)
+    events, prices = (json.loads(raw), None) if verified is None else verified
+    if prices is None:
+        prices = c.normalize(events, "mlb", at)[0]
     grouped = defaultdict(dict)
-    for event, _, _, _, book, h, a, stamp, level, _ in c.normalize(events, "mlb", at)[0]:
+    for event, _, _, _, book, h, a, stamp, level, _ in prices:
         grouped[event][book] = dict(prices=[h, a], stamp=stamp, level=level)
     result = {}
     for event, row in c.indexed(events, "id", Counter()):
@@ -97,7 +103,8 @@ def score_history(db):
             continue
         remaining = meta["quota"]["remaining"]
         at = c.parse(meta["received"])
-        if not c.parse(sent) <= at < c.parse(sent)+MINUTE:
+        started = c.parse(sent)
+        if not started <= at < started+MINUTE:
             raise ValueError("Invalid score clock")
         rows = json.loads(raw)
         ids = Counter(r["id"] for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str))
@@ -110,8 +117,9 @@ def score_history(db):
 def label(game, history):
     start, h, a = game["key"]
     final = None
+    started = c.parse(start)
     for at, r in history:
-        if at <= c.parse(start):
+        if at <= started:
             continue
         try:
             if (r["sport_key"] != c.SPORTS["mlb"] or r["home_team"] != h or r["away_team"] != a
@@ -155,45 +163,65 @@ def compare(first, later):
     return "updated_" + b["level"]
 
 
-def inspect(db):
-    db.execute("BEGIN")
-    if not db.execute("SELECT 1 FROM sqlite_master WHERE name='shadow'").fetchone():
-        return dict(state="awaiting_first_tick")
-    history, scores = score_history(db)
-    later, starts = {}, []
-    counts, delays, marks, labels = Counter(), Counter(), Counter(), Counter()
-    loss, elapsed = defaultdict(list), defaultdict(list)
-    for slot, text, raw, frozen, payload, digest in db.execute("""
-        SELECT slot,metadata,raw,frozen,decisions,sha256 FROM attempts JOIN receipts USING(id)
-        LEFT JOIN shadow USING(id) WHERE mode='tick' AND sport='mlb' ORDER BY slot
-    """):
-        meta = json.loads(text)
-        if meta["state"] not in {"ok", "no_pairs"}:
-            continue
-        local = c.parse(slot).astimezone(c.EAST)
-        day, hm = local.date().isoformat(), local.strftime("%H:%M")
-        if not c.parse(slot) <= c.parse(meta["odds"]["received"]) < c.parse(slot)+MINUTE:
-            counts["late_receipts"] += 1
-            continue
+class Replay:
+    """Score a chronological stream, retaining just the current day's boards."""
+
+    def __init__(self, db):
+        self.available = db.execute("SELECT 1 FROM sqlite_master WHERE name='shadow'").fetchone()
+        if not self.available:
+            return
+        self.history, self.scores = score_history(db)
+        self.day, self.later, self.openings = None, {}, []
+        self.slates = 0
+        self.counts, self.delays, self.marks, self.labels = Counter(), Counter(), Counter(), Counter()
+        self.loss, self.elapsed = defaultdict(list), defaultdict(list)
+
+    def observe(self, db, ident, slot, meta, raw, *, verified=None):
+        if not self.available or meta["state"] not in {"ok", "no_pairs"}:
+            return
+        local = slot.astimezone(c.EAST)
+        day, hm = local.date(), local.strftime("%H:%M")
+        received = c.parse(meta["odds"]["received"])
+        if not slot <= received < slot+MINUTE:
+            self.counts["late_receipts"] += 1
+            return
+        if self.day != day:
+            if self.day and day < self.day:
+                raise ValueError("Nonchronological replay")
+            self._finish_day()
+            self.day = day
         if hm != c.SLOTS[0]:
-            later[day, hm] = boards(meta, raw, None)
-        elif payload is None:
-            counts["unfrozen"] += 1
-        else:
-            events = boards(meta, raw, day)
-            if (sha256(payload.encode()).hexdigest() != digest or
-                    not c.parse(meta["odds"]["received"]) <= c.parse(frozen) < c.parse(slot)+MINUTE
-                    or json.loads(payload) != dict(policy="P01", source=meta["sha256"], events=events)):
-                raise ValueError("Decision replay differs from original")
-            starts.append((day, events))
-    for day, events in starts:
+            self.later[hm] = _boards(meta, raw, None, verified)
+            return
+        rows = db.execute("SELECT frozen, decisions, sha256 FROM shadow WHERE id=?", (ident,)).fetchall()
+        if not rows:
+            self.counts["unfrozen"] += 1
+            return
+        (frozen, payload, digest), = rows
+        events = _boards(meta, raw, day.isoformat(), verified)
+        if (sha256(payload.encode()).hexdigest() != digest or
+                not received <= c.parse(frozen) < slot+MINUTE or
+                json.loads(payload) != dict(policy="P01", source=meta["sha256"], events=events)):
+            raise ValueError("Decision replay differs from original")
+        self.openings.append(events)
+        self.slates += 1
+
+    def _finish_day(self):
+        for events in self.openings:
+            self._score(events)
+        self.openings.clear()
+        self.later.clear()
+
+    def _score(self, events):
+        counts, delays, marks, labels = self.counts, self.delays, self.marks, self.labels
+        later, loss, elapsed = self.later, self.loss, self.elapsed
         for event, game in events.items():
             counts["listed"] += 1
             p, q = game["target"], game["reference"]
             if p is None or q is None:
                 continue
             counts["complete"] += 1
-            state, y = label(game, history[event])
+            state, y = label(game, self.history.get(event, ()))
             labels[state] += 1
             if y is not None:
                 loss["target_brier"].append((p-y)**2)
@@ -202,7 +230,7 @@ def inspect(db):
             order = game["order"]
             if order:
                 counts["signals"] += 1
-                follow = later.get((day, c.SLOTS[1]), {}).get(event)
+                follow = later.get(c.SLOTS[1], {}).get(event)
                 change = compare(game, follow)
                 delays[change] += 1
                 if change in ("repeated", "updated_book", "updated_market"):
@@ -213,7 +241,7 @@ def inspect(db):
                         counts["at_limit_or_better_" + change] += 1
                     else:
                         counts["below_limit"] += 1
-            late = later.get((day, c.SLOTS[2]), {}).get(event)
+            late = later.get(c.SLOTS[2], {}).get(event)
             mark = compare(game, late)
             marks[mark] += 1
             if mark in ("repeated", "updated_book", "updated_market"):
@@ -224,11 +252,30 @@ def inspect(db):
                 loss["halfway_minus_static_mse"].append(diff)
                 if mark != "repeated":
                     loss["refreshed_halfway_minus_static_mse"].append(diff)
-    return dict(state="observing" if starts else "awaiting_boards", policy="P01",
-                frozen_slates=len(starts), counts=counts, delays=delays, marks=marks,
-                median_elapsed_seconds={k: median(v) for k, v in elapsed.items()},
-                scores=scores, labels=labels, metrics={k: dict(n=len(v), mean=fmean(v))
-                                                      for k, v in loss.items()})
+
+    def summary(self):
+        if not self.available:
+            return dict(state="awaiting_first_tick")
+        self._finish_day()
+        return dict(state="observing" if self.slates else "awaiting_boards", policy="P01",
+                    frozen_slates=self.slates, counts=self.counts, delays=self.delays, marks=self.marks,
+                    median_elapsed_seconds={k: median(v) for k, v in self.elapsed.items()},
+                    scores=self.scores, labels=self.labels, metrics={k: dict(n=len(v), mean=fmean(v))
+                                                                 for k, v in self.loss.items()})
+
+
+def inspect(db):
+    db.execute("BEGIN")
+    replay = Replay(db)
+    if replay.available:
+        for ident, slot, text, raw in db.execute("""
+            SELECT id,slot,metadata,raw FROM attempts JOIN receipts USING(id)
+            WHERE mode='tick' AND sport='mlb' ORDER BY slot
+        """):
+            meta = json.loads(text)
+            if meta["state"] in {"ok", "no_pairs"}:
+                replay.observe(db, ident, c.parse(slot), meta, raw)
+    return replay.summary()
 
 
 def report(path=c.DB):

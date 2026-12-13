@@ -1,4 +1,7 @@
 """H01. Replay paired moneylines, then attach retrospective outcome labels."""
+import argparse
+from bisect import bisect_right
+from operator import attrgetter
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -10,8 +13,6 @@ from statistics import fmean, median
 from zoneinfo import ZoneInfo
 import csv
 import json
-
-import duckdb
 
 from .contracts import devig, grade, overround
 from .fetch import RAW, PIN, inputs, checksum, prepare
@@ -53,12 +54,17 @@ def collapse(rows):
     return ticks
 
 
+_stamp = attrgetter("ts")
+
+
 def board(streams, book, at, max_age=7200, method="proportional"):
     prices, stamps = [], []
     for side in ("home", "away"):
-        tick = next((t for t in reversed(streams.get((book, side), [])) if t.ts <= at), None)
-        if tick is None:
+        ticks = streams.get((book, side), ())
+        index = bisect_right(ticks, at, key=_stamp)
+        if not index:
             return {"state": "absent"}
+        tick = ticks[index - 1]
         if tick.state != "open":
             return {"state": tick.state, "ts": tick.ts}
         if (at - tick.ts).total_seconds() > max_age:
@@ -116,6 +122,8 @@ def decide(streams, start, max_age=7200, method="proportional"):
 
 
 def read_archive(books=(TARGET, *REFERENCES)):
+    import duckdb
+
     paths = [str(RAW / key) for key in inputs() if key.endswith(".parquet")]
     with duckdb.connect(config={"threads": 4}) as db:
         db.read_parquet(paths).create_view("ticks")
@@ -130,7 +138,7 @@ def read_archive(books=(TARGET, *REFERENCES)):
             select game_id, book, side, ts, odds, is_deleted, is_suspended, max_bet_size
             from ticks where market='moneyline' and line is null and is_alt=false
             and side in ('home','away') and book in (select unnest(?))
-        """, [list(books)]).fetchall()
+        """, [list(books)]).fetchall() if books else ()
     streams = defaultdict(lambda: defaultdict(list))
     counts = Counter()
     for gid, book, side, stamp, price, deleted, suspended, size in quotes:
@@ -250,9 +258,22 @@ def encode(value):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--with-coverage", action="store_true", help="Reuse the same ticks for H04")
+    args = parser.parse_args()
     prepare(offline=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    ids, quotes, audit = read_archive()
+    books = (TARGET, *REFERENCES)
+    if args.with_coverage:
+        from . import coverage
+        books = tuple(dict.fromkeys((*books, *coverage.BOOKS)))
+    ids, quotes, audit = read_archive(books)
+    streams = {gid: {k: collapse(rows) for k, rows in data.items()} for gid, data in quotes.items()}
+    del quotes
+    if args.with_coverage:
+        for book in set(coverage.BOOKS) - {TARGET, *REFERENCES}:
+            audit["filtered_rows"].pop(book, None)
+        coverage.write("historical", (ids, streams))
     events = list(universe(ids))
     audit["eligibility"] = dict(Counter(e["eligibility"] for e in events))
     games = defaultdict(list)
@@ -270,8 +291,7 @@ def main():
             for e in events:
                 if e["eligibility"] != "kept":
                     continue
-                streams = {k: collapse(rows) for k, rows in quotes[e["id"]].items()}
-                replay = decide(streams, e["start"], age, method)
+                replay = decide(streams.get(e["id"], {}), e["start"], age, method)
                 row = dict(e, **replay, label=label(e, games))
                 records.append(row)
                 print(json.dumps(row, default=encode, allow_nan=False), file=ledger)
