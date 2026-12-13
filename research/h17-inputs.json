@@ -1,0 +1,42 @@
+{
+  "2018csvs.zip": {
+    "url": "https://www.retrosheet.org/downloads/2018/2018csvs.zip",
+    "sha256": "4c6d7d298afd47d6c35c1a01d096e2cd213d1eb866e1026a573cef19cc4fcfec"
+  },
+  "2019csvs.zip": {
+    "url": "https://www.retrosheet.org/downloads/2019/2019csvs.zip",
+    "sha256": "74230225ee71ca1168291e3a0a2dc03261fb1b865b18cdd8e51344be192f7af3"
+  },
+  "2020csvs.zip": {
+    "url": "https://www.retrosheet.org/downloads/2020/2020csvs.zip",
+    "sha256": "4901aaf1032e8fed9dc0151ea4aedce2ac1883a38f6b1aa56cf0a61e3cfb1b41"
+  },
+  "2021csvs.zip": {
+    "url": "https://www.retrosheet.org/downloads/2021/2021csvs.zip",
+    "sha256": "d5246212ad5daf7965a29efb6a93dd2407e2be76de5dcb1977026193325d0f2a"
+  },
+  "2022csvs.zip": {
+    "url": "https://www.retrosheet.org/downloads/2022/2022csvs.zip",
+    "sha256": "1b3e97f88f916b258437209d614ba11ddcd34a17448582b21fd5cf84ffad9484"
+  },
+  "2023csvs.zip": {
+    "url": "https://www.retrosheet.org/downloads/2023/2023csvs.zip",
+    "sha256": "d343e44aedd1c95688af7d9fe038bd0d445d6569f3e7efc092062fd1d40d3e5c"
+  },
+  "2024csvs.zip": {
+    "url": "https://www.retrosheet.org/downloads/2024/2024csvs.zip",
+    "sha256": "fd0a2b6bc16a2b8e54d45e854420467702bdefde92ef75a316be9364e2c2e832"
+  },
+  "2025csvs.zip": {
+    "url": "https://www.retrosheet.org/downloads/2025/2025csvs.zip",
+    "sha256": "8db919905fc3ac8b5c602547107e250b0d593be6d8a2dc6c4a17e62bdb0fad92"
+  },
+  "contact.parquet": {
+    "url": "https://huggingface.co/datasets/doyled-it/statcast-batted-balls-weather/resolve/c08f5cbb0ed2ec07d44e8af0ad8f180ee438c1e7/data/batted_balls_weather.parquet",
+    "sha256": "8781412ac5c30b94a3faa7bdf05c6f387916740e39cb0732cfc85cf2f06a9fa9"
+  },
+  "chadwick.zip": {
+    "url": "https://codeload.github.com/chadwickbureau/register/zip/836c6e8ad3904d175a6efa858eccc54a59bb8b53",
+    "sha256": "8aaff1ef999d31947d368f0e72bf6852fb35fcbeb086b6568cb6e234d89bd55f"
+  }
+}
