@@ -6,11 +6,10 @@ from pathlib import Path
 import plistlib
 import shutil
 import socket
-import stat
 import sys
 from tempfile import NamedTemporaryFile
 
-from . import capture
+from . import capture, credentials, propwatch
 
 SECRET = Path.home() / ".config/sports-ml/odds-api-key"
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,18 +26,10 @@ def plist(sport):
 
 
 def file_key():
-    if SECRET.resolve().is_relative_to(ROOT):
-        raise PermissionError()
-    fd = os.open(SECRET, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-    with os.fdopen(fd, "rb") as handle:
-        info = os.fstat(fd)
-        if (info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o600
-                or not stat.S_ISREG(info.st_mode) or info.st_size > 512):
-            raise PermissionError()
-        key = handle.read(513).decode("ascii").strip()
-        if not key.isalnum() or len(key) > 512:
-            raise ValueError()
-        return key
+    key = credentials.file_key("odds", SECRET)
+    if not key.isalnum():
+        raise ValueError("Invalid odds key")
+    return key
 
 
 def paused(latest, month):
@@ -52,15 +43,40 @@ def paused(latest, month):
 
 def tick(sport):
     current = capture.now()
-    if current.astimezone(capture.EAST).strftime("%H:%M") not in capture.SLOTS:
+    late = propwatch.due(current)
+    if current.astimezone(capture.EAST).strftime("%H:%M") not in capture.SLOTS and not late:
+        maintenance(current)
         return "idle"
     history = capture.status()
     last = history.get(sport, {}).get("latest")
     if last and paused(last, history["utc_month"]):
         return "paused"
+    if late:
+        return collect(sport, "late")
     if last and last["slot"] == current.isoformat(timespec="minutes"):
         return "duplicate"
     return collect(sport, "tick")
+
+
+def maintenance(now):
+    """First daytime wake per date, separate from odds, even during a provider pause."""
+    local = now.astimezone(capture.EAST)
+    if local.date() < propwatch.START or not 10 <= local.hour < 17 or local.minute % 5:
+        return
+    folder = capture.DB.parent / "paper-maintenance"
+    try:
+        folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with (folder / (local.date().isoformat()+".json")).open("x") as f:
+            try:
+                from . import paper
+                result = paper.maintenance(now)
+                state = "completed"
+            except Exception:
+                state, result = "error", None
+            json.dump(dict(started=now.isoformat(), state=state, result=result), f)
+    except OSError:
+        # An existing reservation or an unavailable journal must never start a provider call.
+        return
 
 
 def collect(sport, mode):
@@ -76,7 +92,7 @@ def collect(sport, mode):
         del os.environ["ODDS_API_KEY"]
 
 
-def diagnostics(state, archive=False):
+def diagnostics(state, archive=False, late=False):
     """Run after a scheduled window, without making further network requests."""
     from . import backup, extra, health, shadow
 
@@ -103,7 +119,14 @@ def diagnostics(state, archive=False):
         except extra.REPLAY_ERRORS:
             summary["prospective"] = {"state": "replay_error"}
         if archive and indexed != "failed" and summary["prospective"].get("state") != "replay_error":
-            summary["backup"] = backup.backup(capture.DB)
+            summary["backup"] = backup.backup(capture.DB, late=late)
+        try:
+            from . import paper
+            status = paper.status(capture.DB)
+            json.dumps(status, sort_keys=True, allow_nan=False)
+            summary["paper"] = status
+        except Exception:
+            summary["paper"] = {"state": "status_unavailable"}
     summary["diagnostics_ok"] = (
         audit["integrity_ok"] and indexed != "failed"
         and summary.get("prospective", {}).get("state") != "replay_error"
@@ -131,10 +154,12 @@ def main():
     if args.action == "plist":
         sys.stdout.buffer.write(plist(args.sport))
         return 0
-    local = capture.now().astimezone(capture.EAST).strftime("%H:%M")
+    now = capture.now()
+    local = now.astimezone(capture.EAST).strftime("%H:%M")
+    late = propwatch.due(now)
     state = tick(args.sport)
-    if local in capture.SLOTS:
-        result = diagnostics(state, archive=local == capture.SLOTS[-1])
+    if local in capture.SLOTS or late:
+        result = diagnostics(state, archive=late or local == capture.SLOTS[-1], late=late)
         if not result["diagnostics_ok"]:
             state = "diagnostics_failed"
     if state not in {"idle", "duplicate", "not_due"}:

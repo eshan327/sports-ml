@@ -11,19 +11,36 @@ launchctl list | grep local.sports-ml
 
 ## Sportsbook coverage
 
+The version 2 collection policy begins December 14, 2026 Eastern. The [H17 protocol](protocol-v18.md) sets out the 2027 prospective study. Collection can start before a model is ready. The separate [P01 study](prospective.md) still uses the same three primary snapshots, four books and score checks. Exchange collection is unchanged.
+
 [The Odds API bookmaker directory](https://the-odds-api.com/sports-odds-data/bookmaker-apis.html) identifies which suppliers are offered on the free plan. The [API documentation](https://the-odds-api.com/liveapi/guides/v4/) groups ten named bookmakers into one region equivalent. The scheduled collector requests these panels. Book participation varies by market and date.
 
 | Eastern time | Request | Maximum credits |
 |---|---|---:|
 | 18:00, 18:05, 18:50 | Moneylines, spreads, totals for DraftKings, FanDuel, BetMGM, BetRivers, Pinnacle, theScore Bet, Bally Bet, Hard Rock Bet, betPARX and BetOnline | 9 per day |
-| 18:00 | Batter total bases and pitcher strikeouts at the first ten books for a single game | 2 |
-| 18:05 | Moneylines for BetUS, Bovada, LowVig, MyBookie, BetAnySports, Betsson, Coolbet, Unibet NL, William Hill and 1xBet | 1 |
-| 18:50 | Repeat batter total bases for the original event if still listed | 1 |
+| 18:00 | Batter total bases and pitcher strikeouts from the primary ten books for one selected game | 2 |
+| 18:05 | Repeat total bases for the same game. With no draw, use the previous ten-book supplementary moneyline panel instead | 1 |
 | 18:50 | [Score reconciliation](prospective.md) if there are prior eligible slates | 2 |
+| 18:55–19:55, one tick | Repeat total bases at the last five-minute tick at least five minutes before the original listed start | 1 |
 
-A complete active day costs at most 15 credits. A full 31-day schedule uses at most 465 of 500, leaving 35. Supplementary calls require capacity for remaining primary odds and scores plus a 25-credit reserve. Manual reads and other consumers can reduce coverage. The 100-attempt monthly cap applies to primary odds reservations. Extra and score reads have separate, unique reservations tied to scheduled attempts. No live odds calls fire during an inactive league discovery. Two manual validations of the named panels returned HTTP 200 and empty MLB arrays on December 13 at 21:04 UTC. Both cost zero, leaving 498. MLB, preseason and World Series futures were all inactive on that provider. No claim that 20 books will all quote a game.
+**Sampling.** Use the scheduled 18:00 MLB receipt received within its minute. Include unique valid event identifiers with distinct teams and starts from 19:00 through 20:00 Eastern, inclusive. The selected event has the lowest SHA-256 of the UTF-8 string `H17-v2|YYYY-MM-DD|event_id` using that Eastern date. Preserve the candidate IDs, selected event, teams, original start and computed late slot in the primary receipt. The draw ignores quote availability and model outputs. There is no redraw or substitution after a missing board. A failed 18:05 check does not prevent the later check. For a 19:12 start the late slot is 19:05. Use actual UTC receipt times for elapsed delays.
 
-The extra game is the earliest start between one and five hours after the initial slot, breaking ties by event ID. The four-book [P01 test](prospective.md) stays fixed. Extra books cannot retroactively make a panel eligible. Offshore and international prices are market references only. The provider cautions that Pinnacle can be delayed.
+**Budget.** The [free plan](https://the-odds-api.com/) provides 500 monthly credits. A full day costs at most 15, including the possible two-credit score request. At most 31 late attempts per UTC month keep the scheduled ceiling at 465 even when the last February slate falls in March UTC and daylight saving time begins during March. Leave 25 credits in reserve. Each supplementary call checks the latest balance and protects the remaining primary and score requests that month. The near-start check has a separate reservation and a fresh free MLB discovery. It can run without an 18:50 attempt. After UTC midnight it protects all of the new UTC day's primary and score requests. The 100-attempt limit still applies to primary reservations only. Missed windows, manual use and other consumers of the same key can reduce coverage.
+
+**Earlier policy.** Receipts without the version marker retain the December 13 version 1 replay. That selection used the earliest start one to five hours after 18:00, with ties broken by event ID. The 18:05 supplement always covered BetUS, Bovada, LowVig, MyBookie, BetAnySports, Betsson, Coolbet, Unibet NL, William Hill and 1xBet. The original total-bases repeat ran at 18:50 if that event was still listed. Two manual validations of the named panels returned HTTP 200 and empty MLB arrays on December 13 at 21:04 UTC. Both cost zero, leaving 498. MLB, preseason and World Series futures were inactive. Participation varies by market and book. Offshore and international prices are market references only. The provider cautions that Pinnacle can be delayed.
+
+### Reading the version 2 player snapshots
+
+Use `prop_quotes` for accepted pairs at every receipt, including identical timestamps. This view is installed by the next collector run or the offline additive index sync. The separate `mlb_timeline` below filters repeated updates and covers primary, legacy and fallback panels only.
+
+```sh
+sqlite3 -readonly -header -column data/capture.sqlite3 \
+  "SELECT slot,role,received,updated,book,player,line,over_decimal,under_decimal
+   FROM prop_quotes WHERE market='batter_total_bases' AND line=1.5
+   ORDER BY received DESC LIMIT 20"
+```
+
+The [event odds endpoint](https://the-odds-api.com/liveapi/guides/v4/#get-event-odds) returns market-level clocks. Requests include source IDs and published limits where available. Neither establishes personal capacity. [Player prop updates](https://the-odds-api.com/sports-odds-data/update-intervals.html) are nominally one minute apart. The [provider guide](https://the-odds-api.com/liveapi/guides/v4/#get-odds) describes a stopped clock and eventual removal after a suspension or closure. Record absent books, markets, players, changed lines, one-sided quotes, invalid clocks and explicit status flags separately. A gap alone cannot establish its cause. The same event, original start and ordered teams must match. The delayed study requires a newer market clock on the original contract. Even a fresh quote cannot establish acceptance.
 
 ### Reading the MLB timeline
 

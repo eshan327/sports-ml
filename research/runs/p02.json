@@ -1,0 +1,38 @@
+{
+  "created": "2026-12-13T22:27:08.474846+00:00",
+  "signature": {
+    "code": {
+      "research/protocol-v18.md": "19f556bb3b679ef779cc78983ce13bbd344113ffc2964a067dd33731b01e0427",
+      "sportsml/capture.py": "acb5e18afddd0b97f464184d280c4dad17bd45565e6b7e22022a4af1f603ae97",
+      "sportsml/contracts.py": "e4f9057a0807eaedc611662cb70ec342adafa3871c66a1c3383a6958071da76e",
+      "sportsml/extra.py": "46cb7f13988839d3ce8b6214898460a6b1f5a0914340d42170e54ab01e33e55c",
+      "sportsml/form.py": "4edad4cb2255b531be04a365399a603026f9571ed9f1cb778b5728f1fb050377",
+      "sportsml/learning.py": "dda3cfb3aaa0153775a35ed60b48f558474bc0dec350cf72cb4b6fdcc28a9659",
+      "sportsml/paper.py": "38060b365528c34dfdfaf9c7d689a808472cf3c709c419ac524c6ebe002a1595",
+      "sportsml/playerfeed.py": "8c803e7fa1825043d049810b3c364eaf1620724d19021655d43ab982375b876d",
+      "sportsml/props.py": "1401bccb5bca74f89ffc859e1b6af0abfb855a9fdd89d79b98cc71f583671ab5",
+      "sportsml/propwatch.py": "46da5fd507d4558fbcb085bc52b8e2cf72fc68a238c2d9c05629e2d26573e061",
+      "sportsml/reconcile.py": "b25ca2e661940b2347c0ee883602e32a1e39060934b648539fe47a560563a820",
+      "sportsml/scoring.py": "e008bf35cbf1e7f13361d216c3d602d1b4169d28faf9f67afb3f1bd05b4fa188",
+      "sportsml/tbmarket.py": "ede81dd43c76b2cc4509310d5e0ec86627d813aa6505230c92622e2855fba9a0",
+      "sportsml/teams.py": "ea51a9e3ce27bbc48e86dfd7afcc1f61825fd0fa1d679a468f1b4cd314d3c894",
+      "uv.lock": "efe33cfc460232a8b1f9cf849a7e4b09832fe5ce77c22896453f7dbdc1682470"
+    },
+    "files": {
+      "2026form.joblib": "4c8e828b4663eaa52440eb87ae4e4b821f5ea3dbf47e1b29a1ac7ed13154e640",
+      "directory.json": "7f34ace61bbba0fb847c1a17571f9c1552389609c9007ff1cc8153c04b286131",
+      "market.json": "86a231fa3a3a11d8c8b3e1220ff1e83bd42882e2c631d68adccc5db2b5220ec1",
+      "model-2027.joblib": "26fcd5ad36572acfc0ced9640444687d657f1a5a92d49f6990ddada9d851a8fe",
+      "report.json": "ce2d70b946fe3c9d102a5e77b82a667c40b5ab02b0d9e2b2bbaf7d2323c808ec"
+    },
+    "packages": {
+      "duckdb": "1.5.6",
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0"
+    },
+    "version": "P02"
+  }
+}

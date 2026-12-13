@@ -12,6 +12,8 @@ from pathlib import Path
 import sqlite3
 from zoneinfo import ZoneInfo
 
+from . import credentials
+
 DB = Path(__file__).resolve().parents[1] / "data" / "capture.sqlite3"
 SPORTS = {"mlb": "baseball_mlb"}
 EAST = ZoneInfo("America/New_York")
@@ -134,7 +136,7 @@ def odds_path(sport):
             f"&markets={','.join(MARKETS)}&oddsFormat=decimal")
 
 
-def acquire(sport, key, started):
+def acquire(sport, key, started, *, probe_only=False):
     meta = {}
     raw, pairs, lines = None, [], []
 
@@ -170,10 +172,12 @@ def acquire(sport, key, started):
             if not isinstance(payload, list):
                 return finish("schema_error")
             if phase == "check":
-                if quota["remaining"] < RESERVE + len(MARKETS):
+                if quota["remaining"] < RESERVE + (1 if probe_only else len(MARKETS)):
                     return finish("reserve_reached")
                 if not any(s["key"] == SPORTS[sport] and s["active"] is True for s in payload):
                     return finish("offseason")
+                if probe_only:
+                    return finish("active")
             else:
                 meta["events"] = len(payload)
                 pairs, meta["rejected"] = normalize(payload, sport, received)
@@ -282,7 +286,12 @@ for table in ("shadow", "score_reads", "score_receipts", "extra_reads", "extra_r
 def capture(sport, mode):
     if sport not in SPORTS:
         raise ValueError("Unsupported sport")
+    from . import propwatch
     started = now()
+    if mode == "once" and propwatch.due(started):
+        return {"state": "duplicate"}
+    if mode == "late" and not propwatch.due(started):
+        return {"state": "not_due"}
     if mode == "tick" and started.astimezone(EAST).strftime("%H:%M") not in SLOTS:
         return {"state": "not_due"}
     key = os.environ.get("ODDS_API_KEY", "").strip()
@@ -291,7 +300,9 @@ def capture(sport, mode):
     DB.parent.mkdir(parents=True, exist_ok=True)
     slot = started.isoformat(timespec="minutes")
     with closing(sqlite3.connect(DB)) as db:
-        db.executescript(SCHEMA)
+        db.executescript(SCHEMA + propwatch.SCHEMA)
+        if mode == "late":
+            return {"state": propwatch.collect(db, parse(slot), "late", key)}
         # A crashed worker leaves a visible reservation. Never retry an ambiguous charge.
         with db:
             db.execute("BEGIN IMMEDIATE")
@@ -306,6 +317,8 @@ def capture(sport, mode):
                                  (sport, slot, started.isoformat(), mode)).lastrowid
 
         meta, raw, pairs, lines = acquire(sport, key, started)
+        if mode == "tick":
+            propwatch.stamp(meta, raw, parse(slot))
         with db:
             db.execute("INSERT INTO receipts VALUES(?,?,?)", (attempt, json.dumps(meta), raw))
             db.executemany("INSERT INTO pairs VALUES(?,?,?,?,?,?,?,?,?,?,?)",
@@ -333,7 +346,7 @@ def status():
     due = [(midnight + timedelta(days=day, hours=int(t[:2]), minutes=int(t[3:]))).astimezone(UTC)
            for day in (-1, 0, 1) for t in SLOTS]
     result = {"utc_month": month, "limit_each": MONTH_LIMIT, "key_set": bool(os.getenv("ODDS_API_KEY")),
-              "key_file_present": (Path.home() / ".config/sports-ml/odds-api-key").is_file()}
+              "key_file_present": credentials.present("odds")}
     if not DB.exists():
         return dict(result, state="no_history")
     with closing(sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)) as db:

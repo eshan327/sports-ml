@@ -90,12 +90,12 @@ def verified_copy(path, folder, day, now):
                 verified_mlb_payloads=check["verified_payloads"])
 
 
-def backup(path=capture.DB, *, drill=False):
+def backup(path=capture.DB, *, drill=False, late=False):
     """First successful snapshot per Eastern date. Drills have independent retention."""
     path = Path(path)
     if not path.is_file():
         return dict(state="error", restored=False, reason="missing_source")
-    folder = ROOT / ("restore-drills" if drill else "backups")
+    folder = ROOT / ("restore-drills" if drill else "late-backups" if late else "backups")
     now = capture.now()
     try:
         folder.mkdir(mode=0o700, exist_ok=True)

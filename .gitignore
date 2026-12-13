@@ -1,7 +1,13 @@
 /data/
 .venv/
+
+# Private provider credentials and environment files
+/.secrets/
 .env*
+*.env
+*.env.*
 *.key
+
 __pycache__/
 *.py[cod]
 .DS_Store

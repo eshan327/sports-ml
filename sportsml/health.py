@@ -210,6 +210,9 @@ def inspect(db, now):
         supplement = {"state": "replay_error"}
     if supplement["state"] not in {"awaiting_first_tick", "ok", "replay_error"}:
         issues.append("supplement_"+supplement["state"])
+    v2 = supplement.get("v2", {})
+    for role in v2.get("issues_last_week", {}):
+        issues.append(f"prop_{role}_incomplete")
     active = [a for a in attempts if "normalized" in a]
     recent = [a for a in active if a["slot"] >= now-7*DAY]
     schedule, stats = gaps(attempts, now), coverage(recent)

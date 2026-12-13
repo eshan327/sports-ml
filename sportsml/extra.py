@@ -92,6 +92,18 @@ def read(path, key, sent, clock, fetch, cost):
 
 
 def collect(db, ident, slot, odds, raw, key, clock, fetch):
+    if odds.get("prop_version") == 2:
+        from . import propwatch
+        local = slot.astimezone(c.EAST).strftime("%H:%M")
+        if local == c.SLOTS[-1]:
+            return
+        if propwatch.origin(db, slot):
+            role = "initial" if local == c.SLOTS[0] else "delay"
+            propwatch.collect(db, slot, role, key, odds["odds"])
+            return
+        # A day with no draw retains the separate secondary moneyline sweep.
+        if local != c.SLOTS[1] or propwatch.paused(db):
+            return
     last = db.execute("SELECT metadata FROM extra_receipts ORDER BY id DESC LIMIT 1").fetchone()
     if last and json.loads(last[0])["state"] in HALT:
         return
@@ -222,6 +234,10 @@ def replay(db, row, now):
     when, sent = c.parse(slot), c.parse(sent)
     parent = json.loads(text)
     expected = plan(db, when, primary)
+    if parent.get("prop_version") == 2:
+        from . import propwatch
+        if when.astimezone(c.EAST).strftime("%H:%M") != c.SLOTS[1] or propwatch.origin(db, when):
+            raise ValueError("unexpected_legacy_sweep")
     if (mode != "tick" or parent["state"] not in {"ok", "no_pairs"} or not expected
             or parent["odds"]["path"] != c.odds_path("mlb") or path != expected[0]
             or not when <= c.parse(parent["odds"]["received"]) <= sent < when+MINUTE
@@ -253,13 +269,13 @@ def replay(db, row, now):
 
 def sync(path=c.DB):
     """Append only missing successful receipts. Failure rolls back the batch."""
-    from . import health
+    from . import health, propwatch
 
     if not path.is_file():
         return 0
     with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=rw", uri=True)) as db, db:
         db.execute("PRAGMA foreign_keys=ON")
-        db.executescript("BEGIN IMMEDIATE;\n"+c.SCHEMA)
+        db.executescript("BEGIN IMMEDIATE;\n"+c.SCHEMA+propwatch.SCHEMA)
         now, count = c.now(), 0
         pending = READS + """ WHERE a.sport='mlb' AND json_extract(e.metadata,'$.state')='ok'
           AND NOT EXISTS (SELECT 1 FROM extra_index i WHERE i.id=a.id) ORDER BY a.id"""
@@ -270,7 +286,7 @@ def sync(path=c.DB):
             db.execute("INSERT INTO extra_index VALUES (?,?)", (row[0], json.dumps(summary, sort_keys=True)))
             db.executemany("INSERT INTO extra_pairs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)", pairs)
             count += 1
-        return count
+        return count + propwatch.sync(db)
 
 
 def audit(db, now):
@@ -303,7 +319,11 @@ def audit(db, now):
         state = "no_pairs"
     if timeline.get("supplement", 0) > paired.total():
         raise ValueError("supplement_count_mismatch")
-    return dict(state=state, states=states, latest=latest, raw_outcome_counts=quoted,
+    versioned = {}
+    if "prop_reads" in available:
+        from . import propwatch
+        versioned["v2"] = propwatch.audit(db, now)
+    return dict(**versioned, state=state, states=states, latest=latest, raw_outcome_counts=quoted,
                 pairs=paired.total(), by_book_market=paired, rejected=rejected,
                 timeline=timeline, suppressed_updates=paired.total()-timeline.get("supplement", 0))
 
