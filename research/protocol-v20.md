@@ -1,0 +1,9 @@
+# P03 · Pregame batting order observation
+
+December 13, 2026. H18 showed a small improvement relative to one PA control, no separation from the stronger stack, and no meaningful pricing improvement. The much stronger result with the actual slot uses hindsight. There is no independent pregame slot test yet.
+
+Freeze the same H18 slot law and stopping model on all eligible 2019–26 starts, using P02's 2027 boosted PA increment model. During the 2027 regular season, issue a separate distribution within the 18:00 Eastern decision minute, after the P02 initial batch and before its delayed observation. Use P02's frozen feature rows, paired quotes and identity gates unchanged. No extra odds requests, order decisions or changes to P02. No backfill.
+
+Require the last pre-minute SportsAPI Pro schedule and order receipt to agree on a unique MLB fixture, ordered clubs, start within 15 minutes of the quote, and the same schedule version. Exclude incomplete or superseded orders. Require confirmed, distinct positions 1–9 on each side and exactly one matching normalized batter name on the expected team. Never infer a batting order from array position. Retain the issued slot even if it changes later. Record skips and actual production times separately from provider clocks.
+
+On common P02 grades compare two identical PA recursions, one weighted by the inferred batting-slot probabilities and one conditioned on the received starting slot. Primary comparison is paired binary log loss of received minus inferred, with the H18 calendar-block method. Compare the received-slot probability to raw no-vig as a secondary hurdle. Report graded coverage and diagnostics, quarantine voids, missing and conflicting results, and treat pending feed grades as provisional until archive reconciliation. Review the primary comparison once after season resolution. Interim monitoring is descriptive. This experiment cannot establish attainable returns.

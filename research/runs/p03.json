@@ -1,0 +1,15 @@
+{
+  "created": "2026-12-13T22:53:46.383295+00:00",
+  "signature": {
+    "base": "4e674b9526748ab0e352466a6a9efd67d280a64aaaf9b55b866ec1a68d07b893",
+    "code": {
+      "research/protocol-v19.md": "493768585ad215b0e84ce2bc9318aef9c51105bc90485a08857f1115dae41f18",
+      "research/protocol-v20.md": "1c81f0b5d782f897308e41fd464a4c6a7e8ab66d149e9fd8410bcf17b3307b6c",
+      "sportsml/lineup_paper.py": "92acfb9402af3d873104aa3e91fe437451fd6f6e7b1264fac41649e61d5feeb1",
+      "sportsml/lineupfeed.py": "4bf325bc2aae2d9346fa738b138babdd97b54260cb58730842b43e1770ffecdc",
+      "sportsml/opportunity.py": "81d8db2ed011ff2371378cf4194d4ab1ee89a8facc9045a090bc68a390e0801b"
+    },
+    "model": "347c31f83a9ae725a4c4ccbe0dbcdb631b9e356849958561b501250789b4b8ba"
+  },
+  "starts": 321901
+}

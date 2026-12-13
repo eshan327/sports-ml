@@ -46,7 +46,7 @@ def _file(path, *, local, check_only):
 
 
 def file_key(provider, fallback=None, *, check_only=False):
-    if provider not in {"odds", "baseball", "fastball"}:
+    if provider not in {"odds", "baseball", "fastball", "sportsapi"}:
         raise ValueError("Unknown credential provider")
     name = provider + "-api-key"
     try:

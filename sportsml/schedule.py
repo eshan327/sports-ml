@@ -66,6 +66,13 @@ def tick(sport):
 def _tick(sport, current, late):
     if current.astimezone(capture.EAST).strftime("%H:%M") not in capture.SLOTS and not late:
         maintenance(current)
+        if current.year >= 2027:
+            from . import lineupfeed
+            try:
+                lineupfeed.tick(current)
+            except Exception:
+                # A failed independent lineup check cannot change a paper or odds decision.
+                return "lineup_error"
         return "idle"
     last = latest_attempt(sport)
     if last and paused(last, current.strftime("%Y-%m")):
@@ -74,7 +81,14 @@ def _tick(sport, current, late):
         return collect(sport, "late")
     if last and last["slot"] == current.isoformat(timespec="minutes"):
         return "duplicate"
-    return collect(sport, "tick")
+    state = collect(sport, "tick")
+    if state in {"ok", "no_pairs"} and current.astimezone(capture.EAST).strftime("%Y %H:%M") == "2027 18:00":
+        try:
+            from . import lineup_paper
+            print("P03", lineup_paper.observe(current), flush=True)
+        except Exception:
+            print("P03 observation failed", file=sys.stderr)
+    return state
 
 
 def maintenance(now):
@@ -128,6 +142,16 @@ def diagnostics(state, archive=False, late=False):
                    tick=state, health=audit, free_bytes=shutil.disk_usage(path.parent).free,
                    source="The Odds API v4", recovery="research/health.md",
                    experiments="research/README.md")
+    from . import lineupfeed
+    try:
+        summary["lineups"] = lineupfeed.status()
+    except Exception:
+        summary["lineups"] = {"state": "unavailable"}
+    try:
+        from . import lineup_paper
+        summary["lineup_forecasts"] = lineup_paper.status()
+    except Exception:
+        summary["lineup_forecasts"] = {"state": "unavailable"}
     summary["supplement"] = audit.pop("supplement", {"state": "no_history"})
     if indexed is not None:
         summary["supplement"]["indexed_this_run"] = indexed
