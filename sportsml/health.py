@@ -9,7 +9,7 @@ from pathlib import Path
 import sqlite3
 from statistics import median
 
-from . import capture
+from . import capture, extra
 
 DAY = timedelta(days=1)
 MINUTE = timedelta(minutes=1)
@@ -71,8 +71,7 @@ def audit(db, row, with_lines, now):
             if call["http"] != 200 or received >= start+MINUTE:
                 return "receipt_clock_or_http"
             quota = call["quota"]
-            if (quota["used"] + quota["remaining"] != 500 or
-                    not 0 <= quota["last"] <= (len(capture.MARKETS) if phase == "odds" else 0)):
+            if not capture.valid_quota(quota, len(capture.MARKETS) if phase == "odds" else 0):
                 return "quota_mismatch"
     if state != "network_error":
         result["received"] = received
@@ -204,6 +203,13 @@ def inspect(db, now):
                 item.pop("normalized", None)
                 item.pop("rejects", None)
             attempts.append(item)
+    try:
+        supplement = extra.audit(db, now)
+    except extra.REPLAY_ERRORS:
+        errors.append("supplement_replay_failed")
+        supplement = {"state": "replay_error"}
+    if supplement["state"] not in {"awaiting_first_tick", "ok", "replay_error"}:
+        issues.append("supplement_"+supplement["state"])
     active = [a for a in attempts if "normalized" in a]
     recent = [a for a in active if a["slot"] >= now-7*DAY]
     schedule, stats = gaps(attempts, now), coverage(recent)
@@ -232,7 +238,7 @@ def inspect(db, now):
                 latest_receipt=next((a["received"].isoformat() for a in reversed(attempts) if "received" in a), None),
                 latest_credits_remaining=next((a["remaining"] for a in reversed(attempts) if "remaining" in a), None),
                 median_request_seconds=median(elapsed) if elapsed else None,
-                schedule=schedule, coverage=stats, drift=drift(active, now))
+                schedule=schedule, coverage=stats, drift=drift(active, now), supplement=supplement)
 
 
 def report(path=capture.DB, now=None):

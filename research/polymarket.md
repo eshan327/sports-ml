@@ -22,3 +22,9 @@ The collector stores separate files for every attempt in `data/polymarket/YYYY-M
 - [Market WebSocket](https://docs.polymarket.com/api-reference/wss/market) samples up to 100 validated tokens, 100 frames or four seconds. Stream status is independent of the REST result. There is no cross-run order-book reconstruction. Request failures and coverage caps are recorded. Partial or failed REST runs exit nonzero. Empty discovery can be a legitimate result. The collector uses a 72-second internal time budget.
 
 Synthetic checks covered game and video-game classification, best-level selection, invalid and crossed prices and mismatched identities. Re-reading the second sample offline reproduced its summary and verified its digest. All raw data stays private.
+
+## Local normalized snapshots
+
+The [shared SQLite index](kalshi.md#shared-local-data-cleaning) updates after joint captures. Run `.venv/bin/python -B -m sportsml.exchanges clean` for a local catch-up. It joins each asset to that capture's Gamma event, market and named outcome, verifies the condition ID, and retains restriction status. The first three Polymarket captures contributed 438 REST and 300 WebSocket book snapshots, all futures. WebSocket snapshots can repeat REST information. Use `source='rest'` for one polling stream. Deltas never replace full books.
+
+The index keeps the provider clock separate from local receipt UTC, flagging future timestamps and book clocks older than an hour. It distinguishes missing, empty, one-sided, two-sided, invalid and crossed or locked states. Keep sparse and flagged rows for coverage analysis. Summary prices are for the named token only. A print requires a stable provider trade ID for deduplication. Unidentified last-trade messages are counted separately. A last price embedded in a book snapshot is never counted as a new trade. No Polymarket trade prints were observed in the first three captures.

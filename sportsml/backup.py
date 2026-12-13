@@ -12,15 +12,11 @@ from tempfile import TemporaryDirectory
 import time
 
 from . import capture, health
+from .fetch import checksum
 
 ROOT = Path(__file__).resolve().parents[1] / "data"
 NAME = re.compile(r"capture-(\d{4}-\d{2}-\d{2})-([0-9a-f]{64})\.sqlite3")
 KEEP = 7
-
-
-def digest(path):
-    with path.open("rb") as fp:
-        return hashlib.file_digest(fp, "sha256").hexdigest()
 
 
 def logical_digest(db):
@@ -57,7 +53,7 @@ def verified_copy(path, folder, day, now):
             continue
         if item.is_symlink() or not item.is_file() or item.samefile(path):
             raise ValueError("unsafe_archive")
-        if match[1] > day or digest(item) != match[2]:
+        if match[1] > day or checksum(item) != match[2]:
             raise ValueError("archive_date_or_digest_mismatch")
         managed.append(item)
 
@@ -72,7 +68,7 @@ def verified_copy(path, folder, day, now):
         else:
             image = Path(tmp) / "staged.sqlite3"
             copy_database(path, image)
-            archive = folder / f"capture-{day}-{digest(image)}.sqlite3"
+            archive = folder / f"capture-{day}-{checksum(image)}.sqlite3"
 
         restored = Path(tmp) / "restored.sqlite3"
         copy_database(image, restored)

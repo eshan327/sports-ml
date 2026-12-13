@@ -14,7 +14,7 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 from uuid import uuid4
 
-ROOT = Path("data/kalshi")
+ROOT = Path(__file__).resolve().parents[1] / "data/kalshi"
 BASE = "https://external-api.kalshi.com/trade-api/v2/"
 SERIES = {
     "games": ("KXMLBGAME", "KXMLBTOTAL", "KXMLBSPREAD", "KXMLBF5", "KXMLBF5TOTAL", "KXMLBF5SPREAD"),
@@ -189,11 +189,8 @@ def collect(session, summary):
     summary["files"] = {p.name: digest(p.read_bytes()) for p in session.folder.glob("*.jsonl")}
 
 
-def latest():
-    complete = sorted(p.parent for p in ROOT.glob("*/sha256"))
-    if not complete:
-        raise FileNotFoundError("No archived MLB snapshots")
-    folder = complete[-1]
+def verified(folder):
+    """Only consume completed files named by this receipt's local digests."""
     manifest = (folder / "manifest.json").read_bytes()
     if digest(manifest) != (folder / "sha256").read_text():
         raise ValueError("Stored manifest digest mismatch")
@@ -201,10 +198,53 @@ def latest():
     for request in record["requests"]:
         if "file" in request and digest(gzip.decompress((folder / request["file"]).read_bytes())) != request["sha256"]:
             raise ValueError("Stored response digest mismatch")
-    for name, expected in record["summary"].get("files", {}).items():
+    files = record["summary"].get("files", {})
+    if record["summary"]["status"] == "complete" and set(files) != {"books.jsonl", "trades.jsonl"}:
+        raise ValueError("Incomplete derived manifest")
+    for name, expected in files.items():
         if digest((folder / name).read_bytes()) != expected:
             raise ValueError("Derived file digest mismatch")
     return record["summary"]
+
+
+def latest():
+    folder = max((p.parent for p in ROOT.glob("*/sha256")), default=None)
+    if not folder:
+        raise FileNotFoundError("No archived MLB snapshots")
+    return verified(folder)
+
+
+def normalized(folder):
+    """Canonical outcomes with complementary asks. The listing update is not a book clock."""
+    markets = {}
+    with (folder / "books.jsonl").open() as f:
+        for line in f:
+            r = json.loads(line)
+            if (r["series"] not in SERIES[r["kind"]] or not r["event"].startswith(r["series"]+"-")
+                    or not r["ticker"].startswith(r["event"]+"-") or r["ticker"] in markets):
+                raise ValueError("Invalid Kalshi market identity")
+            meta = dict(scope=r["kind"], event=r["event"], market=r["ticker"])
+            markets[r["ticker"]] = meta
+            for outcome in ("yes", "no"):
+                side = r.get(outcome, {})
+                yield dict(**meta, asset=r["ticker"]+":"+outcome, outcome=outcome,
+                           source="rest", received=r["received"], timestamp=None,
+                           missing=r["state"]=="missing", restricted=None,
+                           bid=next(iter(side.get("bids", [])), None),
+                           ask=next(iter(side.get("asks", [])), None))
+    with (folder / "trades.jsonl").open() as f:
+        for line in f:
+            r = json.loads(line)
+            trade = r["trade"]
+            meta = markets[trade["ticker"]]
+            outcome = trade["taker_side"]
+            if (r["kind"] != meta["scope"] or outcome not in ("yes","no")
+                    or Decimal(trade["yes_price_dollars"])+Decimal(trade["no_price_dollars"]) != 1):
+                raise ValueError("Invalid Kalshi trade")
+            yield dict(**meta, asset=trade["ticker"]+":"+outcome, outcome=outcome,
+                       source="rest", received=r["received"], timestamp=trade["created_time"],
+                       trade_id=trade["trade_id"], price=trade[outcome+"_price_dollars"],
+                       size=trade["count_fp"], block=trade.get("is_block_trade"))
 
 
 def timeout(*_):
@@ -213,7 +253,7 @@ def timeout(*_):
 
 def run():
     session = Capture()
-    summary = dict(started=session.started, path=str(session.folder), groups={}, series={},
+    summary = dict(started=session.started, path=str(session.folder.relative_to(ROOT.parents[1])), groups={}, series={},
                    rejected=0, duplicates=0, page_cap=[], status="incomplete")
     signal.signal(signal.SIGALRM, timeout)
     signal.alarm(80)

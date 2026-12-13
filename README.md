@@ -1,5 +1,7 @@
 # MLB market research
 
+[Diamond Ledger](https://eshan327.github.io/sports-ml/) shows the historical results, cost scenarios, study register and data coverage. The public site is a snapshot. New observations stay on this Mac.
+
 Can a free local system find a repeatable advantage at prices someone could actually obtain? **No tested strategy has cleared that bar.** Start with the [research log](research/README.md) for the evidence, decisions, source archive and next studies.
 
 See the [chapter audit](research/brief-audit.md), [FanDuel and DraftKings catalog](research/catalog.md), [additional archive](research/archive.md) and [live data guide](research/markets.md). [Kalshi vs sportsbooks](research/crossvenue.md) covers 189 graded games. [Polymarket](research/polymarket.md) and [Kalshi](research/kalshi.md) have also returned public MLB futures and displayed depth.
@@ -8,7 +10,7 @@ See the [chapter audit](research/brief-audit.md), [FanDuel and DraftKings catalo
 
 ## Reproduce the work
 
-Run from the repository root. The first command installs the locked environment. The second rebuilds 20 historical reports, downloading missing public inputs and comparing results with the frozen summaries. Allow at least 3 GB plus the environment and ongoing captures. The tested setup uses Python 3.13, DuckDB, curl, system time zone data, Rscript with base R for H10 and c-blosc for the H14 weather archive. On a new Mac with Homebrew, install the latter with `brew install c-blosc`.
+Run from the repository root. The first command installs the locked environment. The second rebuilds 21 historical reports, downloading missing public inputs and comparing results with the frozen summaries. It also checks [H16](research/crossvenue.md) when the exchange archive is present, for 22 reports on this Mac. Allow at least 3 GB plus the environment and ongoing captures. The tested setup uses Python 3.13, DuckDB, curl, system time zone data, Rscript with base R for H10 and c-blosc for the H14 weather archive. On a new Mac with Homebrew, install the latter with `brew install c-blosc`.
 
 ```sh
 uv sync --locked --python 3.13
@@ -20,8 +22,6 @@ On this machine the inputs and environment are already present. These commands r
 ```sh
 .venv/bin/python -m sportsml --offline
 .venv/bin/python -m sportsml --verify-only
-.venv/bin/python -m sportsml.crossvenue
-cmp data/exchange_history/report.json research/runs/crossvenue.json
 .venv/bin/python -m sportsml.schedule report mlb
 .venv/bin/python -m sportsml.exchanges status
 ```
@@ -29,6 +29,10 @@ cmp data/exchange_history/report.json research/runs/crossvenue.json
 The full run rebuilds derived files under `data/` and appends a verification record only on success. The quick comparison checks existing summary JSON only. For new vintages keep the original inputs and reports separate. The historical pipeline never requests live odds or submits wagers.
 
 Experiment checks stay local and run separately. The optional `.venv/bin/python -m research.check_cases` audits the 28 fabricated cases from the supplied brief.
+
+## Update the website
+
+Run `.venv/bin/python -m sportsml.site` after the offline rebuild. This checks C01 input hashes and reconciles the individual and combined results before writing daily totals. Review the study text in `site/app.js` and the snapshot date and credits in `site/index.html` when updating the evidence. Publish only `index.html`, `style.css`, `app.js` and `summary.json` from `data/site/` at the root of the existing `gh-pages` branch. Keep the research files, raw data and credentials local.
 
 ## What the studies found
 
@@ -48,6 +52,7 @@ Experiment checks stay local and run separately. The optional `.venv/bin/python 
 | [Weekend timing](research/weekends.md) and [adaptation](research/adaptation.md) | Neither supported changing the baseline. |
 | [Economic audit](research/economics.md) | Two overlapping strategies lost 27.03 units on 623 simulated stakes before extra costs. |
 | [Kalshi comparison](research/crossvenue.md) | Midpoint forecasts scored slightly better than the two-book mean, with the interval spanning zero. |
+| [Calibration and ranking](research/outside-projects.md) | Even an optimistic rescaling of Elo with all 6,083 outcomes known trailed raw consensus. |
 
 ## Prospective observations
 

@@ -4,6 +4,8 @@
 
 ## Resume here
 
+[Diamond Ledger](https://eshan327.github.io/sports-ml/) displays the public snapshot of H01–H16. Its return chart covers H03 and H11 only. See the [build instructions](../README.md#update-the-website) before refreshing it.
+
 The [chapter audit](brief-audit.md) maps every numbered section of the original brief to the work and gaps. Use the [sportsbook catalog](catalog.md) for FanDuel and DraftKings queries, the [archive extension](archive.md) for separate vintages, and [market collection guide](markets.md) for all three feeds.
 
 1. Run `.venv/bin/python -m sportsml --verify-only` from the repository root to compare local summaries. Run `.venv/bin/python -m sportsml --offline` to reproduce them with cached inputs. For a new checkout see the [project guide](../README.md).
@@ -33,6 +35,7 @@ The [chapter audit](brief-audit.md) maps every numbered section of the original 
 | H16 | Do exchange prices improve on two sportsbooks? | [Kalshi comparison](crossvenue.md) uses the 191 games with both DraftKings and FanDuel prices. On 189 graded games the Brier difference was −0.000455, with uncertainty spanning zero. |
 | C01 | How much did overlapping positions risk? | [Portfolio audit](economics.md) found 26 games shared by H03 and H11. Net −27.03 units, maximum day-end drawdown 51.87. |
 | A01 | Does fitting the Elo share more frequently help? | [Updating test](adaptation.md) on H02 data missed the threshold. Keep the raw benchmark. |
+| D01 | Could a better probability scale close the gap? | [Cross-sport methods and diagnostic](outside-projects.md) reused H02. Even a hindsight calibration of Elo lost to consensus. Look for information that changes the ordering of games. |
 | P01 | Can we observe the original signal, later price and grade? | [Prospective record](prospective.md) is installed. The simulation passed. Waiting for real games. |
 
 The [first protocol](protocol-v1.md) followed archive and schema inspection. [H04](protocol-v2.md) and [H05](protocol-v3.md) followed observed results. These are local records, not independent registrations. H01 and H04 use overlapping games. H02, H03 and H05 share historical data. Multiple sensitivity checks have already spent some of the evidence. Do not select the best variant as confirmation. The [settlement library](contracts.md) uses explicit fabricated rules. A dated, location-specific rule and accepted price would still be needed for any actual economic claim.

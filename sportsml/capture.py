@@ -47,6 +47,16 @@ def indexed(rows, key, rejected):
             yield k, row
 
 
+def valid_quota(quota, maximum):
+    return (isinstance(quota, dict) and set(quota) == {"last", "used", "remaining"}
+            and all(type(x) is int and x >= 0 for x in quota.values())
+            and quota["used"] + quota["remaining"] == 500 and quota["last"] <= maximum)
+
+
+def positive_price(price):
+    return type(price) in (float, int) and 1 < price and math.isfinite(price)
+
+
 def normalize(events, sport, received, kind="h2h", books=BOOKS):
     if kind not in MARKETS:
         raise ValueError("Unknown contract")
@@ -75,8 +85,7 @@ def normalize(events, sport, received, kind="h2h", books=BOOKS):
                 prices = {x["name"]: x["price"] for x in outcomes}
                 first, second = ("Over", "Under") if kind == "totals" else (home, away)
                 if (len(outcomes) != 2 or set(prices) != {first, second}
-                        or any(type(p) not in (float, int) or not math.isfinite(p)
-                               or p <= 1 for p in prices.values())):
+                        or not all(positive_price(p) for p in prices.values())):
                     raise ValueError()
                 if kind == "h2h":
                     if any("point" in x for x in outcomes):
@@ -120,6 +129,11 @@ def fetch(path, key):
         return response.status, quota, body
 
 
+def odds_path(sport):
+    return (f"/v4/sports/{SPORTS[sport]}/odds/?bookmakers={','.join(sorted(BOOKS))}"
+            f"&markets={','.join(MARKETS)}&oddsFormat=decimal")
+
+
 def acquire(sport, key, started):
     meta = {}
     raw, pairs, lines = None, [], []
@@ -129,8 +143,7 @@ def acquire(sport, key, started):
 
     for phase, path in [
         ("check", "/v4/sports/"),
-        ("odds", f"/v4/sports/{SPORTS[sport]}/odds/?bookmakers={','.join(sorted(BOOKS))}"
-                 f"&markets={','.join(MARKETS)}&oddsFormat=decimal"),
+        ("odds", odds_path(sport)),
     ]:
         sent = now()
         meta[phase] = {"path": path, "sent": sent.isoformat()}
@@ -150,9 +163,7 @@ def acquire(sport, key, started):
             meta.update(sha256=hashlib.sha256(raw).hexdigest(), size=len(raw))
         if not started <= sent <= received < started + timedelta(minutes=1):
             return finish("clock_or_late")
-        if (set(quota) != {"last", "used", "remaining"}
-                or quota["used"] + quota["remaining"] != 500
-                or quota["last"] > (len(MARKETS) if phase == "odds" else 0)):
+        if not valid_quota(quota, len(MARKETS) if phase == "odds" else 0):
             return finish("unexpected_quota")
         try:
             payload = json.loads(body)
@@ -225,8 +236,44 @@ CREATE TABLE IF NOT EXISTS extra_reads (
 CREATE TABLE IF NOT EXISTS extra_receipts (
     id INTEGER PRIMARY KEY REFERENCES extra_reads, metadata TEXT NOT NULL, raw BLOB
 );
+CREATE TABLE IF NOT EXISTS extra_index (
+    id INTEGER PRIMARY KEY REFERENCES extra_receipts, summary TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS extra_pairs (
+    id INTEGER NOT NULL REFERENCES extra_index, event TEXT NOT NULL,
+    scheduled TEXT NOT NULL, home TEXT NOT NULL, away TEXT NOT NULL, book TEXT NOT NULL,
+    market TEXT NOT NULL, player TEXT NOT NULL, line REAL NOT NULL,
+    first_decimal REAL NOT NULL CHECK(first_decimal>1),
+    second_decimal REAL NOT NULL CHECK(second_decimal>1), updated TEXT NOT NULL,
+    update_level TEXT NOT NULL, age_seconds REAL NOT NULL CHECK(age_seconds BETWEEN 0 AND 300),
+    PRIMARY KEY(id,event,book,market,player,line)
+);
+CREATE VIEW IF NOT EXISTS mlb_timeline AS
+    WITH observations AS (
+        SELECT id,slot,received,event,scheduled,home,away,book,'h2h' AS market,
+               NULL AS player,NULL AS line,home_decimal AS first_decimal,
+               away_decimal AS second_decimal,updated,update_level,age_seconds,'primary' AS panel
+        FROM quotes WHERE sport='mlb'
+        UNION ALL
+        SELECT id,slot,json_extract(metadata,'$.odds.received'),event,scheduled,home,away,
+               book,market,NULL,line,first_decimal,second_decimal,updated,update_level,
+               age_seconds,'primary'
+        FROM lines JOIN attempts USING(id) JOIN receipts USING(id) WHERE sport='mlb'
+        UNION ALL
+        SELECT id,slot,json_extract(metadata,'$.received'),event,scheduled,home,away,
+               book,market,nullif(player,''),CASE WHEN market!='h2h' THEN line END,
+               first_decimal,second_decimal,updated,update_level,age_seconds,'supplement'
+        FROM extra_pairs JOIN attempts USING(id) JOIN extra_receipts USING(id) WHERE sport='mlb'
+    ), ordered AS (
+        SELECT *, max(updated) OVER (
+            PARTITION BY event,scheduled,home,away,book,market,player,line
+            ORDER BY received,id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+        ) AS prior_update FROM observations
+    )
+    SELECT * FROM ordered WHERE prior_update IS NULL OR updated>prior_update;
 """
-for table in ("shadow", "score_reads", "score_receipts", "extra_reads", "extra_receipts"):
+for table in ("shadow", "score_reads", "score_receipts", "extra_reads", "extra_receipts",
+              "extra_index", "extra_pairs"):
     for op in ("UPDATE", "DELETE"):
         SCHEMA += f"""CREATE TRIGGER IF NOT EXISTS fixed_{table}_{op} BEFORE {op} ON {table}
             BEGIN SELECT RAISE(ABORT, 'append only'); END;"""
@@ -325,6 +372,9 @@ def main():
         commands.add_parser(mode).add_argument("sport", choices=SPORTS)
     args = parser.parse_args()
     result = status() if args.mode == "status" else capture(args.sport, args.mode)
+    if args.mode == "tick" and result["state"] in {"ok", "no_pairs"}:
+        from .extra import sync
+        sync(DB)
     print(json.dumps(result, sort_keys=True))
     return int(args.mode != "status" and result["state"] not in
                {"ok", "not_due", "duplicate", "offseason"})

@@ -1,7 +1,6 @@
 """Reproduce H02 and H03 from the local Parquet releases and Retrosheet benchmark."""
 
 import csv
-import hashlib
 import json
 import math
 import random
@@ -14,7 +13,7 @@ import duckdb
 
 from .baseball import CREDIT, logloss
 from .contracts import american_to_decimal, devig, grade
-
+from .fetch import checksum
 from .teams import TEAMS
 
 DATA = Path("data/history")
@@ -296,7 +295,7 @@ def main():
     inputs = ["data/raw/" + name + ".parquet" for name in ("games", "bookmaker_odds", "line_history")]
     inputs += ["data/baseball/forecasts.csv", "research/protocol-v1.md"]
     report = dict(credit=CREDIT, source="archangel0x01/mlb-sportsbook-odds-and-results v4",
-                  sha256={p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in inputs},
+                  sha256={p: checksum(Path(p)) for p in inputs},
                   coverage=coverage, h02=summary2, h03=summary3)
     (DATA / "summary.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(CREDIT)

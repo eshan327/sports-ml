@@ -6,11 +6,9 @@ from pathlib import Path
 import plistlib
 import shutil
 import socket
-import sqlite3
 import stat
 import sys
 from tempfile import NamedTemporaryFile
-import time
 
 from . import capture
 
@@ -84,24 +82,32 @@ def diagnostics(state, archive=False):
 
     path = capture.DB.with_name("status.json")
     path.parent.mkdir(parents=True, exist_ok=True)
+    indexed = None
+    if state != "manual_report":
+        try:
+            indexed = extra.sync(capture.DB)
+        except extra.REPLAY_ERRORS:
+            indexed = "failed"
     audit = health.report(capture.DB)
     summary = dict(host=socket.gethostname(), checked=capture.now().isoformat(),
                    tick=state, health=audit, free_bytes=shutil.disk_usage(path.parent).free,
                    source="The Odds API v4", recovery="research/health.md",
                    experiments="research/README.md")
+    summary["supplement"] = audit.pop("supplement", {"state": "no_history"})
+    if indexed is not None:
+        summary["supplement"]["indexed_this_run"] = indexed
     if audit["integrity_ok"]:
         summary["collector"] = capture.status()
         try:
             summary["prospective"] = shadow.report(capture.DB)
-        except (ValueError, LookupError, TypeError, OverflowError, sqlite3.Error):
+        except extra.REPLAY_ERRORS:
             summary["prospective"] = {"state": "replay_error"}
-        try:
-            summary["supplement"] = extra.report(capture.DB)
-        except (ValueError, LookupError, TypeError, AttributeError, OverflowError, sqlite3.Error):
-            summary["supplement"] = {"state": "replay_error"}
-        if archive and all(summary[k].get("state") != "replay_error"
-                           for k in ("prospective", "supplement")):
+        if archive and indexed != "failed" and summary["prospective"].get("state") != "replay_error":
             summary["backup"] = backup.backup(capture.DB)
+    summary["diagnostics_ok"] = (
+        audit["integrity_ok"] and indexed != "failed"
+        and summary.get("prospective", {}).get("state") != "replay_error"
+        and summary.get("backup", {}).get("state") != "error")
     with NamedTemporaryFile("w", dir=path.parent, delete=False) as f:
         json.dump(summary, f, indent=2, sort_keys=True, allow_nan=False)
         f.write("\n")
@@ -111,12 +117,13 @@ def diagnostics(state, archive=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["run", "tick", "plist", "once", "report"])
+    parser.add_argument("action", choices=["tick", "plist", "once", "report"])
     parser.add_argument("sport", choices=capture.SPORTS)
     args = parser.parse_args()
     if args.action == "report":
-        print(json.dumps(diagnostics("manual_report"), indent=2, sort_keys=True))
-        return 0
+        result = diagnostics("manual_report")
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return 0 if result["diagnostics_ok"] else 2
     if args.action == "once":
         state = collect(args.sport, "once")
         print(state)
@@ -124,16 +131,15 @@ def main():
     if args.action == "plist":
         sys.stdout.buffer.write(plist(args.sport))
         return 0
-    while True:
-        local = capture.now().astimezone(capture.EAST).strftime("%H:%M")
-        state = tick(args.sport)
-        if local in capture.SLOTS:
-            diagnostics(state, archive=local == capture.SLOTS[-1])
-        if state not in {"idle", "duplicate", "not_due"}:
-            print(state, flush=True)
-        if args.action == "tick":
-            return int(state not in {"idle", "duplicate", "not_due", "ok", "offseason"})
-        time.sleep(60 - time.time() % 60)
+    local = capture.now().astimezone(capture.EAST).strftime("%H:%M")
+    state = tick(args.sport)
+    if local in capture.SLOTS:
+        result = diagnostics(state, archive=local == capture.SLOTS[-1])
+        if not result["diagnostics_ok"]:
+            state = "diagnostics_failed"
+    if state not in {"idle", "duplicate", "not_due"}:
+        print(state, flush=True)
+    return int(state not in {"idle", "duplicate", "not_due", "ok", "offseason"})
 
 
 if __name__ == "__main__":

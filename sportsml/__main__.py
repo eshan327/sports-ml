@@ -32,6 +32,7 @@ REPORTS = {
     "batters": "data/batters/report.json",
     "catalog": "data/catalog/report.json",
     "archive": "data/archive/archive.json",
+    "diagnostic": "data/diagnostic/report.json",
 }
 
 
@@ -39,8 +40,8 @@ def run(*args):
     subprocess.run([sys.executable, "-B", "-m", *args], check=True)
 
 
-def verify(name):
-    current = Path(REPORTS[name])
+def verify(name, path):
+    current = Path(path)
     original = Path("research/runs") / (name + ".json")
     if json.loads(current.read_bytes()) != json.loads(original.read_bytes()):
         raise SystemExit(f"Result drift in {current}. Compare with {original} before proceeding.")
@@ -54,23 +55,28 @@ def main():
     args = parser.parse_args()
     if not Path("research/price-inputs.json").exists():
         parser.error("Run from the sports-ml project root.")
-    if args.verify_only:
-        for name in REPORTS:
-            verify(name)
-        return
-    prepare(offline=args.offline)
-    for name in REPORTS:
+    reports = REPORTS.copy()
+    if Path("data/exchange_history/live-00.json").is_file():
+        reports["crossvenue"] = "data/exchange_history/report.json"
+    else:
+        print("H16 archive absent. Use sportsml.crossvenue --download after building the catalog.")
+    if not args.verify_only:
+        prepare(offline=args.offline)
+    for name, path in reports.items():
         extra = []
         if args.offline and name in {"baseball", "deployment", "lineups", "props", "reversal",
                                      "weather", "batters", "archive"}:
             extra = ["--offline"]
         if name == "coverage":
             extra = ["historical"]
-        run("sportsml." + name, *extra)
-        verify(name)
+        if not args.verify_only:
+            run("sportsml." + name, *extra)
+        verify(name, path)
+    if args.verify_only:
+        return
     paths = [*Path("sportsml").glob("*.py"), *Path("sportsml").glob("*.R"),
              *Path("research").glob("protocol-*.md"), Path("uv.lock"),
-             Path("research/price-inputs.json"), *map(Path, REPORTS.values())]
+             Path("research/price-inputs.json"), *map(Path, reports.values())]
     entry = dict(completed_utc=datetime.now(UTC).isoformat(), python=platform.python_version(),
                  duckdb=duckdb.__version__, offline=args.offline,
                  sha256={str(p): checksum(p) for p in sorted(paths)})

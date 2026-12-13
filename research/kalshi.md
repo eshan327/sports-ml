@@ -22,3 +22,34 @@ The first command appends a new private snapshot under `data/kalshi/<UTC-time>-<
 * **Sampling.** Rank within group by published 24-hour volume then ticker. Take at most 600 game books, 200 prop books, 60 spring books and 180 futures books. Read [multiple books](https://docs.kalshi.com/api-reference/market/get-multiple-market-orderbooks) in batches of 30 with repeated ticker parameters. Preserve all returned levels, exact decimal strings, absent or one-sided states and flags for locked or crossed books. Kalshi's [book documentation](https://docs.kalshi.com/api-reference/market/get-market-orderbook) defines the complementary asks and identical quantities. A missing side gets no invented price.
 * **Trades.** Read one [public trade page](https://docs.kalshi.com/api-reference/market/get-trades) per selected ticker, at most 100 prints since 24 hours before collection started. Sample at most eight game, three prop, three spring and six futures tickers. Check partial pages. Deduplicate overlapping snapshots by trade ID before aggregation. Preserve block flags and exchange creation times. These are other participants' prints, with no queue priority or fill inference for this project.
 * **Clocks.** Each manifest records local send and receipt UTC, HTTP Date, response size, URL, status and SHA-256. The book has a client receipt time, without a verified exchange snapshot creation timestamp. The listing's updated time is a separate field. All calls are sequential with at least 250 ms between starts, an eight-second request timeout and an 80-second process alarm on this Mac. The API is read via `external-api.kalshi.com/trade-api/v2`. Keep archived JSON, rules and derived records local. Public access alone establishes no general redistribution rights.
+
+## Shared local data cleaning
+
+`sportsml.exchanges tick` and `once` incrementally index finalized captures from both venues after sampling. Direct venue commands only append raw captures. To import those or catch up without network activity, run the following from the project root.
+
+```sh
+.venv/bin/python -B -m sportsml.exchanges clean
+.venv/bin/python -B -m sportsml.exchanges status
+```
+
+The private `data/exchanges/clean.sqlite3` index is derived. Preserve original receipts and manifests. Import verifies new receipt digests, validates identities, prices and quantities, then commits each receipt in one transaction. A failed parse leaves the receipt unindexed for review. Incomplete Kalshi attempts contribute no quotes. Re-running skips previously indexed receipts. A routine catch-up does not rehash every earlier file.
+
+| Table or view | Meaning |
+|---|---|
+| `receipts` | Relative capture marker, provider result, snapshot and trade row counts, and trade messages without sufficient identity. |
+| `snapshots` | One best bid and ask with sizes per observed outcome. Keep venue, scope, event, market, asset, outcome, source and capture together. Repeated snapshots are observations, never trades. |
+| `trades` | One row per venue and provider trade ID. Keeps first receipt time, last observation time, repeat count, block flag where known and conflict indicator. |
+| `unique_trades` | Excludes reused IDs with conflicting terms and future-dated prints. Filter on `received_utc` for information available to the collector. |
+
+The initial offline check used two Kalshi and three [Polymarket](polymarket.md) receipts. Kalshi's 60 binary book observations became 120 outcome rows. Both snapshots covered the same 64 public prints. The index reduced 128 trade rows to 64 IDs, each with two observations. Re-import added no rows. An in-memory check verified conflicts, first-observed order, duplicate IDs across venues, crossed books and clock flags.
+
+For Kalshi the asset key is ticker plus YES or NO. A trade price corresponds to the recorded taker's outcome. The complementary book sides mirror each other and cannot be added as independent depth. `clock_flag='unknown'` is expected for Kalshi books because their exchange observation time is absent. `received_utc` remains available. Restriction status is unknown when null. Quote prices and sizes are numeric for analysis, with original precision retained in the source files. Neither common field names nor the `games`, `props`, `spring` and `futures` groups establish identical contracts or settlement across venues.
+
+```sql
+SELECT venue, scope, source, state, clock_flag, count(*) AS observations
+FROM snapshots
+GROUP BY venue, scope, source, state, clock_flag;
+
+SELECT venue, count(*) AS prints, sum(observations) AS archived_rows
+FROM unique_trades GROUP BY venue;
+```

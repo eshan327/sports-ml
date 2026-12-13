@@ -33,6 +33,12 @@ sqlite3 -readonly -header -column data/capture.sqlite3 \
   "SELECT received,book,home,away,home_decimal,away_decimal,home_handicap,home_cover,away_cover,total,over_price,under_price FROM boards ORDER BY received DESC LIMIT 8"
 ```
 
+## Supplemental observations
+
+After each due minute's collection, the scheduler runs an offline transaction that adds only missing successful supplemental receipts. It catches up after interrupted indexing without repeating the network call. `extra_reads` and `extra_receipts` hold the request and response, `extra_index` records parser counts even for an empty result and `extra_pairs` stores each accepted contract once per receipt. The [MLB timeline](markets.md#reading-the-mlb-timeline) combines these with the original primary pairs and lines. The [health report](health.md) replays both panels and surfaces discrepancies. No extra API quota is needed for normalization.
+
+Use `.venv/bin/python -m sportsml.extra` for read-only inspection. After restoring an older database or an interrupted parse, `.venv/bin/python -m sportsml.extra --sync` installs missing tables and views and indexes pending receipts offline. It never replaces a previous parse. Preserve a copy first when investigating an integrity failure. On December 13 the migration ran on a trial copy and then the local database, preserving every original attempt, receipt, moneyline and line row. There were no eligible MLB pairs to backfill.
+
 ## Pause and resume
 
 Use `launchctl bootout "gui/$(id -u)/local.sports-ml.mlb"` to unload. Move the plist out of `~/Library/LaunchAgents` to keep it from loading on the next login. To resume after restoring the plist, run `launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.sports-ml.mlb.plist"`. If the project or interpreter moves, regenerate the file with `.venv/bin/python -m sportsml.schedule plist mlb` and lint it with `plutil` before loading. See Apple's [agent documentation](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html) and [scheduling behavior](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html).

@@ -1,7 +1,7 @@
 """H05. Separate a late-inning workload mechanism from any price advantage."""
-from collections import Counter, defaultdict
+from collections import Counter
 import csv
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 import io
 import json
 from pathlib import Path

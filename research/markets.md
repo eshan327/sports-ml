@@ -23,7 +23,28 @@ launchctl list | grep local.sports-ml
 
 A complete active day costs at most 15 credits. A full 31-day schedule uses at most 465 of 500, leaving 35. Supplementary calls require capacity for remaining primary odds and scores plus a 25-credit reserve. Manual reads and other consumers can reduce coverage. The 100-attempt monthly cap applies to primary odds reservations. Extra and score reads have separate, unique reservations tied to scheduled attempts. No live odds calls fire during an inactive league discovery. Two manual validations of the named panels returned HTTP 200 and empty MLB arrays on December 13 at 21:04 UTC. Both cost zero, leaving 498. MLB, preseason and World Series futures were all inactive on that provider. No claim that 20 books will all quote a game.
 
-The extra game is the earliest start between one and five hours after the initial slot, breaking ties by event ID. We retain [player market](https://the-odds-api.com/sports-odds-data/betting-markets.html) responses and supplementary moneylines as separate raw observations. Use `extra_reads` and `extra_receipts` joined by id. Outcome counts include unmatched and stale sides. Require player identity, side, line, timing and contract checks before using them. The four-book [P01 test](prospective.md) stays fixed. Extra books cannot retroactively make a panel eligible. Offshore and international prices are market references only. The provider cautions that Pinnacle can be delayed.
+The extra game is the earliest start between one and five hours after the initial slot, breaking ties by event ID. The four-book [P01 test](prospective.md) stays fixed. Extra books cannot retroactively make a panel eligible. Offshore and international prices are market references only. The provider cautions that Pinnacle can be delayed.
+
+### Reading the MLB timeline
+
+Use the `mlb_timeline` view in `data/capture.sqlite3` for first sightings of provider updates. The scheduled job adds normalized pairs after each collection window. The earlier discovery checks found MLB inactive, so the initial local timeline on December 13 contains zero observations. The manually validated empty arrays were outside this scheduled series.
+
+```sh
+sqlite3 -readonly -header -column data/capture.sqlite3 \
+  "SELECT received,updated,panel,book,event,market,player,line,first_decimal,second_decimal
+   FROM mlb_timeline WHERE book IN ('draftkings','fanduel')
+   ORDER BY received DESC,id DESC LIMIT 20"
+```
+
+| Market | First side | Second side | Line |
+|---|---|---|---|
+| Moneyline | Home | Away | Empty |
+| Spread | Home | Away | Signed home handicap |
+| Total, total bases, strikeouts | Over | Under | Shared threshold |
+
+Use UTC `received` for availability. `updated` comes from the provider, with `update_level` indicating market or book scope. The view keeps the first observation and then only strictly newer provider timestamps within the same event ID, teams, scheduled start, book, market, player description and threshold. A fresh update may carry unchanged prices. Later repeats, backward timestamps and changes bearing the same timestamp stay available in the receipt-level tables for auditing. No interpolation or imputed availability across gaps. Restrict by `received` before comparing books. A shared slot or request ID does not establish simultaneous availability.
+
+Supplementary moneylines must match the primary event and pass its two-sided price and clock filters. [Player markets](https://the-odds-api.com/sports-odds-data/betting-markets.html) require an exact Over and Under on the same player description and positive integer or half-point line. Repeated sides, conflicting spelling within the same case-folded group, invalid decimal payouts and absent market timestamps are rejected. An update must be at most 300 seconds old and the game must start more than two minutes after receipt. These observations use provider descriptions. Assigning MLB player IDs, checking participation and verifying book-specific settlement rules remain necessary before grading.
 
 I found no documented free direct retail sportsbook API for these two priority books. [FanDuel](https://www.fanduel.com/terms) restricts automated access without permission and [DraftKings Sportsbook](https://sportsbook.draftkings.com/legal/us-terms-of-use) restricts automated collection. This system uses an authenticated data provider and downloadable research archives. It never signs into betting accounts or scrapes retail sites. Historical access starts with the [DuckDB catalog](catalog.md) and [additional archives](archive.md).
 

@@ -5,13 +5,15 @@ from collections import Counter
 from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
 import gzip
-import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import time
 from urllib.parse import urlencode
 from uuid import uuid4
+
+from .fetch import checksum
 
 ROOT = Path(__file__).resolve().parents[1] / "data/polymarket"
 EVENTS = "https://gamma-api.polymarket.com/events/keyset"
@@ -240,8 +242,7 @@ def capture():
                     status["websocket"] = sample(write, stats, tokens, deadline, assets)
                 except Exception as exc:
                     status["websocket"] = type(exc).__name__
-    with path.open("rb") as f:
-        status.update(finished=now(), sha256=hashlib.file_digest(f,"sha256").hexdigest())
+    status.update(finished=now(), sha256=checksum(path))
     # Publish a completion marker only after the compressed receipt closes.
     temp = folder/(key+".tmp")
     with temp.open("x") as f:
@@ -250,18 +251,63 @@ def capture():
     return status
 
 
-def latest():
-    path = max(ROOT.glob("????-??-??/*.json"),default=None)
-    if not path:
-        return {"result":"no_captures"}
+def verified(path):
     status = json.loads(path.read_text())
-    with path.with_suffix(".jsonl.gz").open("rb") as f:
-        if hashlib.file_digest(f,"sha256").hexdigest() != status["sha256"]:
-            raise ValueError("Receipt digest mismatch")
+    if checksum(path.with_suffix(".jsonl.gz")) != status["sha256"]:
+        raise ValueError("Receipt digest mismatch")
     return status
 
 
+def latest():
+    path = max(ROOT.glob("????-??-??/*.json"),default=None)
+    return verified(path) if path else {"result":"no_captures"}
+
+
+def normalized(path):
+    """Only full book snapshots and identified trade prints, never price-change deltas."""
+    assets = {}
+    with gzip.open(path.with_suffix(".jsonl.gz"), "rt") as f:
+        for line in f:
+            r = json.loads(line)
+            if r["source"] == "gamma":
+                event = r["event"]
+                if classify(event) != r["kind"]:
+                    raise ValueError("Invalid MLB event")
+                for market in event["markets"]:
+                    if not market.get("clobTokenIds") or not market.get("outcomes"):
+                        continue
+                    for token, outcome in zip(array(market["clobTokenIds"]), array(market["outcomes"]), strict=True):
+                        meta = dict(scope=r["kind"]+"s", event=str(event["id"]), market=str(market["id"]),
+                                    asset=token, outcome=outcome, restricted=event.get("restricted") or market.get("restricted"))
+                        value = (market["conditionId"], meta)
+                        if assets.setdefault(token, value) != value:
+                            raise ValueError("Repeated asset identity")
+                continue
+            ws = r["source"] == "market_ws"
+            book = r["event"] if ws else r["book"]
+            kind = book.get("event_type") if ws else "book"
+            if kind not in ("book", "last_trade_price"):
+                continue
+            condition, meta = assets[book["asset_id"]]
+            if book["market"] != condition:
+                raise ValueError("Mismatched condition")
+            row = dict(**meta, source="ws" if ws else "rest", received=r["received"],
+                       timestamp=datetime.fromtimestamp(int(book["timestamp"])/1000, UTC).isoformat())
+            if kind == "last_trade_price":
+                yield dict(row, trade_id=book.get("trade_id"), price=book["price"], size=book["size"])
+                continue
+            try:
+                top = depth(book)
+            except (KeyError, TypeError, ValueError, InvalidOperation):
+                yield dict(row, invalid=True)
+                continue
+            def level(side):
+                return (top[side]["price"], top[side]["size"]) if side in top else None
+            yield dict(row, bid=level("bids"), ask=level("asks"))
+
+
 if __name__ == "__main__":
+    os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", help="Read the latest completed receipt")
     args = parser.parse_args()

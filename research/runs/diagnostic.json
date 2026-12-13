@@ -1,0 +1,176 @@
+{
+  "annual": {
+    "2021": {
+      "brier": {
+        "additive": 0.2390553691596179,
+        "elo": 0.24048080649744122,
+        "p_60": 0.23904211866855832,
+        "plus_elo": 0.2389005642265953,
+        "plus_elo_drift": 0.23889969039089917,
+        "power": 0.23906768240041182,
+        "prior_pav": 0.24028610331756592,
+        "recalibrated": 0.23923669905942058
+      },
+      "games": 2161,
+      "train": 5010,
+      "train_blocks": 26
+    },
+    "2022": {
+      "brier": {
+        "additive": 0.2370945835094264,
+        "elo": 0.2403753778810125,
+        "p_60": 0.2371067747157359,
+        "plus_elo": 0.23729780993447303,
+        "plus_elo_drift": 0.23733731112143025,
+        "power": 0.23709361954151711,
+        "prior_pav": 0.23724655701346573,
+        "recalibrated": 0.2371077943840016
+      },
+      "games": 2198,
+      "train": 7171,
+      "train_blocks": 24
+    },
+    "2023": {
+      "brier": {
+        "additive": 0.24219564984952477,
+        "elo": 0.24408689873277956,
+        "p_60": 0.24213514077731055,
+        "plus_elo": 0.24223166391198553,
+        "plus_elo_drift": 0.2422424527858207,
+        "power": 0.24223411273604356,
+        "prior_pav": 0.2418958951610468,
+        "recalibrated": 0.24226910352248968
+      },
+      "games": 1724,
+      "train": 9369,
+      "train_blocks": 25
+    }
+  },
+  "credit": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+  "dates": 498,
+  "games": 6083,
+  "metrics": {
+    "additive": {
+      "blocks": 19,
+      "brier": 0.23923686464708765,
+      "delta_vs_p_60": {
+        "mean": 1.7451205031869588e-05,
+        "week_ci95": [
+          -4.033748396929025e-05,
+          7.846911835786428e-05
+        ]
+      },
+      "discrimination": 0.011133857146797294,
+      "hindsight_brier": 0.2375994241923976,
+      "miscalibration": 0.0016374404546900534,
+      "uncertainty": 0.2487332813391949
+    },
+    "elo": {
+      "blocks": 19,
+      "brier": 0.24146472412275982,
+      "delta_vs_p_60": {
+        "mean": 0.00224531068070401,
+        "week_ci95": [
+          0.0008311299580769195,
+          0.003744027298865122
+        ]
+      },
+      "discrimination": 0.008561081150888605,
+      "hindsight_brier": 0.2401722001883063,
+      "miscalibration": 0.0012925239344535322,
+      "uncertainty": 0.2487332813391949
+    },
+    "p_60": {
+      "blocks": 18,
+      "brier": 0.2392194134420558,
+      "discrimination": 0.011172512363024883,
+      "hindsight_brier": 0.23756076897617,
+      "miscalibration": 0.001658644465885789,
+      "uncertainty": 0.2487332813391949
+    },
+    "plus_elo": {
+      "blocks": 22,
+      "brier": 0.23926550947129827,
+      "delta_vs_p_60": {
+        "mean": 4.609602924246475e-05,
+        "week_ci95": [
+          -0.00021641894171454902,
+          0.0003019623301020349
+        ]
+      },
+      "discrimination": 0.011044244361220146,
+      "hindsight_brier": 0.23768903697797475,
+      "miscalibration": 0.0015764724933235164,
+      "uncertainty": 0.2487332813391949
+    },
+    "plus_elo_drift": {
+      "blocks": 22,
+      "brier": 0.23928252990011373,
+      "delta_vs_p_60": {
+        "mean": 6.31164580579169e-05,
+        "week_ci95": [
+          -0.00020260008477466154,
+          0.0003288415969434878
+        ]
+      },
+      "discrimination": 0.011033503040800557,
+      "hindsight_brier": 0.23769977829839434,
+      "miscalibration": 0.0015827516017193899,
+      "uncertainty": 0.2487332813391949
+    },
+    "power": {
+      "blocks": 17,
+      "brier": 0.2392517915134775,
+      "delta_vs_p_60": {
+        "mean": 3.237807142168436e-05,
+        "week_ci95": [
+          -5.4644164719090886e-05,
+          0.00012414702780775487
+        ]
+      },
+      "discrimination": 0.011125599501246308,
+      "hindsight_brier": 0.2376076818379486,
+      "miscalibration": 0.0016441096755289153,
+      "uncertainty": 0.2487332813391949
+    },
+    "prior_pav": {
+      "blocks": 14,
+      "brier": 0.23964404485328003,
+      "delta_vs_p_60": {
+        "mean": 0.0004246314112242117,
+        "week_ci95": [
+          -0.00019820571647762703,
+          0.0010545836486818537
+        ]
+      },
+      "discrimination": 0.010539918922491787,
+      "hindsight_brier": 0.2381933624167031,
+      "miscalibration": 0.0014506824365769222,
+      "uncertainty": 0.2487332813391949
+    },
+    "recalibrated": {
+      "blocks": 15,
+      "brier": 0.23932687377876305,
+      "delta_vs_p_60": {
+        "mean": 0.00010746033670725862,
+        "week_ci95": [
+          -7.119163919471814e-05,
+          0.0002885943836257547
+        ]
+      },
+      "discrimination": 0.011208264050425909,
+      "hindsight_brier": 0.23752501728876899,
+      "miscalibration": 0.0018018564899940637,
+      "uncertainty": 0.2487332813391949
+    }
+  },
+  "sha256": {
+    "data/baseball/forecasts.csv": "8c9e490cab8bdf2e10932e7ab033fe45a54d7d474c80e3f14d081fcf52582e0c",
+    "data/raw/bookmaker_odds.parquet": "bccf9822c0c7d97137c788a8ae187b29268679fa86d9732554cc3d5b8733f0fc",
+    "data/raw/games.parquet": "0bfa4128fd262cc628843e46dc60b4790e8a68c7e303e306a6452bc4fd5b2f36",
+    "data/raw/line_history.parquet": "3afdc4771f7a0bc5f15028bb7a74d66fd19a04d3e633c009dc0a4ad632fdde88",
+    "research/protocol-v1.md": "c1c902316cba780b0927f39b5ba283ae8aadce719ddf2a498c8c7766e81de0d7"
+  },
+  "source": "archangel0x01/mlb-sportsbook-odds-and-results v4",
+  "weeks": 75
+}

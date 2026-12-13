@@ -2,7 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 from contextlib import closing
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 import json
 from pathlib import Path
 import sqlite3
