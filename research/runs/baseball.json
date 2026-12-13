@@ -1,0 +1,280 @@
+{
+  "credit": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+  "sources": {
+    "https://www.retrosheet.org/gamelogs/gl2010_19.zip": {
+      "sha256": "fdbff5e70facdb1a339efb27640753e5d66861fe0f96227f02ec7281097fe316",
+      "rows": {
+        "gl2010.txt": 2430,
+        "gl2011.txt": 2429,
+        "gl2012.txt": 2430,
+        "gl2013.txt": 2431,
+        "gl2014.txt": 2430,
+        "gl2015.txt": 2429,
+        "gl2016.txt": 2428,
+        "gl2017.txt": 2430,
+        "gl2018.txt": 2431,
+        "gl2019.txt": 2429
+      }
+    },
+    "https://www.retrosheet.org/gamelogs/gl2020_25.zip": {
+      "sha256": "23f4bb079696ce7c931fdc31cff704eb1f669d624fc51259801bea51f830e12c",
+      "rows": {
+        "gl2020.txt": 898,
+        "gl2021.txt": 2429,
+        "gl2022.txt": 2430,
+        "gl2023.txt": 2430,
+        "gl2024.txt": 2429,
+        "gl2025.txt": 2430
+      }
+    },
+    "https://www.retrosheet.org/gamelogs/gl2026.zip": {
+      "sha256": "b1ee33ecb6d6ab8d57f08e5b9a33b4e6bb5337e7faf32bfca625907c350823f2",
+      "rows": {
+        "gl2026.txt": 2429
+      }
+    }
+  },
+  "forecasts_sha256": "8c9e490cab8bdf2e10932e7ab033fe45a54d7d474c80e3f14d081fcf52582e0c",
+  "model": {
+    "home_prior": 0.535,
+    "elo_k": 5.5,
+    "carry": 0.55,
+    "lag_days": 2
+  },
+  "seasons": {
+    "2010": {
+      "games": 2430,
+      "excluded": 0,
+      "weeks": 27,
+      "home_rate": 0.5592592592592592,
+      "mean_p": 0.5342479601029171,
+      "brier": 0.24493732827704878,
+      "baseline_brier": 0.24707685185185185,
+      "log_loss": 0.6829369197260187,
+      "baseline_log_loss": 0.6872933158480912,
+      "paired_delta": -0.004356396122072495,
+      "week_cluster_se": 0.002288124606765884
+    },
+    "2011": {
+      "games": 2429,
+      "excluded": 0,
+      "weeks": 27,
+      "home_rate": 0.5257307533964595,
+      "mean_p": 0.5346921467102831,
+      "brier": 0.24562600357273162,
+      "baseline_brier": 0.2494238472622478,
+      "log_loss": 0.6843435425639429,
+      "baseline_log_loss": 0.6919949961402948,
+      "paired_delta": -0.007651453576351865,
+      "week_cluster_se": 0.0023952546690954434
+    },
+    "2012": {
+      "games": 2430,
+      "excluded": 0,
+      "weeks": 28,
+      "home_rate": 0.5329218106995884,
+      "mean_p": 0.5352304658853811,
+      "brier": 0.24395518495607113,
+      "baseline_brier": 0.2489204732510288,
+      "log_loss": 0.6809390802720651,
+      "baseline_log_loss": 0.6909865989113643,
+      "paired_delta": -0.010047518639299181,
+      "week_cluster_se": 0.002852428800545217
+    },
+    "2013": {
+      "games": 2431,
+      "excluded": 0,
+      "weeks": 28,
+      "home_rate": 0.5380501851090086,
+      "mean_p": 0.5341426384988024,
+      "brier": 0.24383007020354908,
+      "baseline_brier": 0.24856148704236938,
+      "log_loss": 0.6806521778066977,
+      "baseline_log_loss": 0.690267450345947,
+      "paired_delta": -0.009615272539249441,
+      "week_cluster_se": 0.0032495698622848164
+    },
+    "2014": {
+      "games": 2430,
+      "excluded": 0,
+      "weeks": 28,
+      "home_rate": 0.5300411522633744,
+      "mean_p": 0.5344292696552362,
+      "brier": 0.24736857219751365,
+      "baseline_brier": 0.2491221193415638,
+      "log_loss": 0.6878521378956991,
+      "baseline_log_loss": 0.6913905517464097,
+      "paired_delta": -0.0035384138507106016,
+      "week_cluster_se": 0.00216557650370052
+    },
+    "2015": {
+      "games": 2429,
+      "excluded": 0,
+      "weeks": 27,
+      "home_rate": 0.5413750514615068,
+      "mean_p": 0.534391189101506,
+      "brier": 0.24603546909328372,
+      "baseline_brier": 0.2483287463976945,
+      "log_loss": 0.6851889278657621,
+      "baseline_log_loss": 0.6898012065273971,
+      "paired_delta": -0.004612278661634885,
+      "week_cluster_se": 0.0025037938832052267
+    },
+    "2016": {
+      "games": 2427,
+      "excluded": 1,
+      "weeks": 27,
+      "home_rate": 0.5302843016069221,
+      "mean_p": 0.5347210662807829,
+      "brier": 0.24650954168903025,
+      "baseline_brier": 0.24910509888751545,
+      "log_loss": 0.6861887505965134,
+      "baseline_log_loss": 0.6913564550741245,
+      "paired_delta": -0.0051677044776110665,
+      "week_cluster_se": 0.002842002204725256
+    },
+    "2017": {
+      "games": 2430,
+      "excluded": 0,
+      "weeks": 27,
+      "home_rate": 0.5399176954732511,
+      "mean_p": 0.533103775407578,
+      "brier": 0.24504535782664597,
+      "baseline_brier": 0.24843076131687242,
+      "log_loss": 0.683141359620026,
+      "baseline_log_loss": 0.6900055705976824,
+      "paired_delta": -0.006864210977656338,
+      "week_cluster_se": 0.0020318991604707463
+    },
+    "2018": {
+      "games": 2431,
+      "excluded": 0,
+      "weeks": 28,
+      "home_rate": 0.5277663512957631,
+      "mean_p": 0.5347876730847112,
+      "brier": 0.24086006597629206,
+      "baseline_brier": 0.24928135540929658,
+      "log_loss": 0.6745921165253002,
+      "baseline_log_loss": 0.6917095455877061,
+      "paired_delta": -0.017117429062405973,
+      "week_cluster_se": 0.003709489355560314
+    },
+    "2019": {
+      "games": 2429,
+      "excluded": 0,
+      "weeks": 28,
+      "home_rate": 0.5294359818855496,
+      "mean_p": 0.5340146172868977,
+      "brier": 0.23789657885457308,
+      "baseline_brier": 0.2491644812680115,
+      "log_loss": 0.6684536871650623,
+      "baseline_log_loss": 0.6914754143898717,
+      "paired_delta": -0.023021727224809312,
+      "week_cluster_se": 0.003236205047311448
+    },
+    "2020": {
+      "games": 898,
+      "excluded": 0,
+      "weeks": 10,
+      "home_rate": 0.5567928730512249,
+      "mean_p": 0.5359068602151242,
+      "brier": 0.24365511235482618,
+      "baseline_brier": 0.24724949888641423,
+      "log_loss": 0.6803570333940058,
+      "baseline_log_loss": 0.6876391755614566,
+      "paired_delta": -0.00728214216745074,
+      "week_cluster_se": 0.00517195398631534
+    },
+    "2021": {
+      "games": 2429,
+      "excluded": 0,
+      "weeks": 27,
+      "home_rate": 0.5389048991354467,
+      "mean_p": 0.5334725543409164,
+      "brier": 0.24053095801737465,
+      "baseline_brier": 0.24850165706051872,
+      "log_loss": 0.6738388001319803,
+      "baseline_log_loss": 0.6901475943610124,
+      "paired_delta": -0.016308794229032204,
+      "week_cluster_se": 0.0033300309323425637
+    },
+    "2022": {
+      "games": 2430,
+      "excluded": 0,
+      "weeks": 27,
+      "home_rate": 0.5333333333333333,
+      "mean_p": 0.5344318781470312,
+      "brier": 0.24050625231904324,
+      "baseline_brier": 0.24889166666666665,
+      "log_loss": 0.6739745216576607,
+      "baseline_log_loss": 0.6909288913635006,
+      "paired_delta": -0.016954369705839845,
+      "week_cluster_se": 0.0023762221559814434
+    },
+    "2023": {
+      "games": 2430,
+      "excluded": 0,
+      "weeks": 27,
+      "home_rate": 0.5209876543209877,
+      "mean_p": 0.5339740009694925,
+      "brier": 0.24392937378922613,
+      "baseline_brier": 0.24975586419753085,
+      "log_loss": 0.6808417571236726,
+      "baseline_log_loss": 0.6926601177994098,
+      "paired_delta": -0.011818360675737287,
+      "week_cluster_se": 0.002820031647562423
+    },
+    "2024": {
+      "games": 2429,
+      "excluded": 0,
+      "weeks": 29,
+      "home_rate": 0.521613832853026,
+      "mean_p": 0.5344575289405137,
+      "brier": 0.24399891369949195,
+      "baseline_brier": 0.2497120317002882,
+      "log_loss": 0.680959882321116,
+      "baseline_log_loss": 0.6925723091963205,
+      "paired_delta": -0.011612426875204454,
+      "week_cluster_se": 0.002609926947120793
+    },
+    "2025": {
+      "games": 2430,
+      "excluded": 0,
+      "weeks": 28,
+      "home_rate": 0.5427983539094651,
+      "mean_p": 0.5342376257596233,
+      "brier": 0.2437272121539517,
+      "baseline_brier": 0.24822911522633742,
+      "log_loss": 0.6803274523797839,
+      "baseline_log_loss": 0.6896016177626368,
+      "paired_delta": -0.009274165382852953,
+      "week_cluster_se": 0.003139894585567887
+    },
+    "2026": {
+      "games": 2429,
+      "excluded": 0,
+      "weeks": 27,
+      "home_rate": 0.5286125977768629,
+      "mean_p": 0.534356153639345,
+      "brier": 0.2456309812789245,
+      "baseline_brier": 0.24922211815561957,
+      "log_loss": 0.68433220282826,
+      "baseline_log_loss": 0.6915908770010767,
+      "paired_delta": -0.007258674172816702,
+      "week_cluster_se": 0.0027409839357477035
+    }
+  },
+  "since_2016": {
+    "games": 25192,
+    "excluded": 1,
+    "weeks": 285,
+    "home_rate": 0.5322721498888536,
+    "mean_p": 0.5342180806432781,
+    "brier": 0.24289136183799453,
+    "baseline_brier": 0.24896594950778023,
+    "log_loss": 0.6787245889976615,
+    "baseline_log_loss": 0.6910777004189276,
+    "paired_delta": -0.012353111421266123,
+    "week_cluster_se": 0.000952992686245059
+  }
+}

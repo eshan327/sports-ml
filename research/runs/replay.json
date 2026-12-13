@@ -1,0 +1,340 @@
+{
+  "audit": {
+    "raw_rows": 149734016,
+    "raw_ids": 565,
+    "multiple_starts": 100,
+    "invalid_times": 0,
+    "target_rows_with_size": 0,
+    "filtered_rows": {
+      "betmgm": 18430,
+      "caesars": 31039,
+      "draftkings": 14449,
+      "fanatics": 17608,
+      "fanduel": 27130
+    },
+    "eligibility": {
+      "kept": 390,
+      "schedule_changed": 100,
+      "unknown_team": 2,
+      "duplicate_matchup": 73
+    },
+    "labels": {
+      "matched": 382,
+      "nonstandard_finish": 1,
+      "missing_or_doubleheader": 7
+    },
+    "panel_target_states": {
+      "open": 1325,
+      "stale": 587,
+      "deleted": 3,
+      "absent": 35
+    }
+  },
+  "variants": {
+    "primary": {
+      "games": 390,
+      "eligible": 277,
+      "diagnostic": {
+        "no_change_mse": 9.246858522595045e-05,
+        "half_gap_mse": 8.619894179831638e-05,
+        "mse_change": {
+          "n": 209,
+          "days": 31,
+          "mean": -6.269643427634064e-06,
+          "day_bootstrap_95": [
+            -1.9316111033094495e-05,
+            3.6443231718051996e-06
+          ]
+        },
+        "slope_through_zero": 0.46351562178466776
+      },
+      "signals": 5,
+      "signal_proxy": {
+        "n": 5,
+        "days": 3,
+        "mean": 0.019594891138916416
+      },
+      "delays": {
+        "0": {
+          "states": {
+            "survived": 5
+          },
+          "ungraded": 0,
+          "new_picked_side_tick": 0,
+          "carry_only": 5,
+          "total_net": -2.77,
+          "roi": {
+            "n": 5,
+            "days": 3,
+            "mean": -0.554
+          },
+          "closing_value": {
+            "n": 5,
+            "days": 3,
+            "mean": -0.000996333542879846
+          },
+          "roi_after_1pct": {
+            "n": 5,
+            "days": 3,
+            "mean": -0.5640000000000001
+          }
+        },
+        "60": {
+          "states": {
+            "survived": 5
+          },
+          "ungraded": 0,
+          "new_picked_side_tick": 0,
+          "carry_only": 5,
+          "total_net": -2.77,
+          "roi": {
+            "n": 5,
+            "days": 3,
+            "mean": -0.554
+          },
+          "closing_value": {
+            "n": 5,
+            "days": 3,
+            "mean": -0.000996333542879846
+          },
+          "roi_after_1pct": {
+            "n": 5,
+            "days": 3,
+            "mean": -0.5640000000000001
+          }
+        },
+        "300": {
+          "states": {
+            "survived": 5
+          },
+          "ungraded": 0,
+          "new_picked_side_tick": 1,
+          "carry_only": 4,
+          "total_net": -2.77,
+          "roi": {
+            "n": 5,
+            "days": 3,
+            "mean": -0.554
+          },
+          "closing_value": {
+            "n": 5,
+            "days": 3,
+            "mean": -0.000996333542879846
+          },
+          "roi_after_1pct": {
+            "n": 5,
+            "days": 3,
+            "mean": -0.5640000000000001
+          }
+        }
+      }
+    },
+    "fresh": {
+      "games": 390,
+      "eligible": 133,
+      "diagnostic": {
+        "no_change_mse": 0.00010281554709971786,
+        "half_gap_mse": 0.00010428920496470503,
+        "mse_change": {
+          "n": 84,
+          "days": 24,
+          "mean": 1.473657864987168e-06,
+          "day_bootstrap_95": [
+            -2.2699676022468186e-05,
+            1.8655822296427906e-05
+          ]
+        },
+        "slope_through_zero": 0.19895623135951332
+      },
+      "signals": 3,
+      "signal_proxy": {
+        "n": 3,
+        "days": 2,
+        "mean": 0.020835934579722066
+      },
+      "delays": {
+        "0": {
+          "states": {
+            "survived": 3
+          },
+          "ungraded": 0,
+          "new_picked_side_tick": 0,
+          "carry_only": 3,
+          "total_net": -3,
+          "roi": {
+            "n": 3,
+            "days": 2,
+            "mean": -1.0
+          },
+          "closing_value": {
+            "n": 0,
+            "days": 0,
+            "mean": null
+          },
+          "roi_after_1pct": {
+            "n": 3,
+            "days": 2,
+            "mean": -1.01
+          }
+        },
+        "60": {
+          "states": {
+            "survived": 3
+          },
+          "ungraded": 0,
+          "new_picked_side_tick": 0,
+          "carry_only": 3,
+          "total_net": -3,
+          "roi": {
+            "n": 3,
+            "days": 2,
+            "mean": -1.0
+          },
+          "closing_value": {
+            "n": 0,
+            "days": 0,
+            "mean": null
+          },
+          "roi_after_1pct": {
+            "n": 3,
+            "days": 2,
+            "mean": -1.01
+          }
+        },
+        "300": {
+          "states": {
+            "survived": 3
+          },
+          "ungraded": 0,
+          "new_picked_side_tick": 1,
+          "carry_only": 2,
+          "total_net": -3,
+          "roi": {
+            "n": 3,
+            "days": 2,
+            "mean": -1.0
+          },
+          "closing_value": {
+            "n": 0,
+            "days": 0,
+            "mean": null
+          },
+          "roi_after_1pct": {
+            "n": 3,
+            "days": 2,
+            "mean": -1.01
+          }
+        }
+      }
+    },
+    "power": {
+      "games": 390,
+      "eligible": 277,
+      "diagnostic": {
+        "no_change_mse": 0.00010439293901753762,
+        "half_gap_mse": 9.600028011697636e-05,
+        "mse_change": {
+          "n": 209,
+          "days": 31,
+          "mean": -8.392658900561254e-06,
+          "day_bootstrap_95": [
+            -2.3137413976225586e-05,
+            2.8491271079869964e-06
+          ]
+        },
+        "slope_through_zero": 0.504580521244472
+      },
+      "signals": 5,
+      "signal_proxy": {
+        "n": 5,
+        "days": 4,
+        "mean": 0.01499602701274969
+      },
+      "delays": {
+        "0": {
+          "states": {
+            "survived": 5
+          },
+          "ungraded": 0,
+          "new_picked_side_tick": 0,
+          "carry_only": 5,
+          "total_net": -0.98875,
+          "roi": {
+            "n": 5,
+            "days": 4,
+            "mean": -0.19775
+          },
+          "closing_value": {
+            "n": 5,
+            "days": 4,
+            "mean": 0.007582504595690054
+          },
+          "roi_after_1pct": {
+            "n": 5,
+            "days": 4,
+            "mean": -0.20775000000000002
+          }
+        },
+        "60": {
+          "states": {
+            "survived": 5
+          },
+          "ungraded": 0,
+          "new_picked_side_tick": 0,
+          "carry_only": 5,
+          "total_net": -0.98875,
+          "roi": {
+            "n": 5,
+            "days": 4,
+            "mean": -0.19775
+          },
+          "closing_value": {
+            "n": 5,
+            "days": 4,
+            "mean": 0.007582504595690054
+          },
+          "roi_after_1pct": {
+            "n": 5,
+            "days": 4,
+            "mean": -0.20775000000000002
+          }
+        },
+        "300": {
+          "states": {
+            "below_limit": 1,
+            "survived": 3,
+            "stale": 1
+          },
+          "ungraded": 0,
+          "new_picked_side_tick": 0,
+          "carry_only": 3,
+          "total_net": 1.01125,
+          "roi": {
+            "n": 3,
+            "days": 3,
+            "mean": 0.33708333333333335
+          },
+          "closing_value": {
+            "n": 3,
+            "days": 3,
+            "mean": 0.009328138636107042
+          },
+          "roi_after_1pct": {
+            "n": 3,
+            "days": 3,
+            "mean": 0.32708333333333334
+          }
+        }
+      }
+    }
+  },
+  "manifest": "0bb9e7dccbc20960fc49e7566d14a524a5a1fba28abc084186ad6d1d28dfe004",
+  "forecasts": "8c9e490cab8bdf2e10932e7ab033fe45a54d7d474c80e3f14d081fcf52582e0c",
+  "protocol": "c1c902316cba780b0927f39b5ba283ae8aadce719ddf2a498c8c7766e81de0d7",
+  "ledgers": {
+    "fresh.jsonl": "ac2496bfcfc984c16b9ad107bf7e006f5255cdbe4eb0df9e87575441bf27b014",
+    "power.jsonl": "e75b888e2b128c8c1c783be873838c9e21c98967691dde01a7836ce5606ad012",
+    "primary.jsonl": "fa7febe9d140c5add75464bbd8b18b5ad226db21c8142e46d74123aa75b7cc62",
+    "universe.jsonl": "7f799962815c6c5a8fbcda1eca3b5d432562041cdea44cb72cf709c8abbe04ae"
+  }
+}

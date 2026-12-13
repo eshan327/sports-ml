@@ -1,0 +1,22 @@
+{
+  "source": "historical",
+  "counts": {
+    "games": 103,
+    "target_at_start": 71,
+    "complete_at_start": 38,
+    "signals": 1,
+    "survived": 1,
+    "missing_after_signal": 0,
+    "target_after_five_minutes": 37
+  },
+  "median_delay_seconds": 300.0,
+  "half_gap_minus_no_change_mse": {
+    "n": 34,
+    "days": 16,
+    "mean": 1.1500154144324907e-05,
+    "day_bootstrap_95": [
+      4.2582448935202166e-06,
+      1.9671620437425132e-05
+    ]
+  }
+}

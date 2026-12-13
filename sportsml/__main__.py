@@ -1,0 +1,69 @@
+"""Rebuild the December 2026 research runs and compare with frozen summaries."""
+import argparse
+from datetime import UTC, datetime
+import json
+from pathlib import Path
+import platform
+import subprocess
+import sys
+
+import duckdb
+
+from .fetch import checksum, prepare
+
+REPORTS = {
+    "baseball": "data/baseball/benchmark.json",
+    "replay": "data/replay/report.json",
+    "history": "data/history/summary.json",
+    "coverage": "data/coverage.json",
+    "workload": "data/workload/report.json",
+}
+
+
+def run(*args):
+    subprocess.run([sys.executable, "-B", "-m", *args], check=True)
+
+
+def verify(name):
+    current = Path(REPORTS[name])
+    original = Path("research/runs") / (name + ".json")
+    if json.loads(current.read_bytes()) != json.loads(original.read_bytes()):
+        raise SystemExit(f"Result drift in {current}. Compare with {original} before proceeding.")
+    print(f"Reproduced {name}  {checksum(current)}", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", action="store_true", help="Require all historical inputs cached")
+    parser.add_argument("--verify-only", action="store_true", help="Compare existing summary reports only")
+    args = parser.parse_args()
+    if not Path("research/price-inputs.json").exists():
+        parser.error("Run from the sports-ml project root.")
+    if args.verify_only:
+        for name in REPORTS:
+            verify(name)
+        return
+    run("unittest", "discover")
+    prepare(offline=args.offline)
+    for name in REPORTS:
+        extra = []
+        if name == "baseball" and args.offline:
+            extra = ["--offline"]
+        if name == "coverage":
+            extra = ["historical"]
+        run("sportsml." + name, *extra)
+        verify(name)
+    paths = [*Path("sportsml").glob("*.py"), *Path("tests").glob("*.py"),
+             *Path("research").glob("protocol-*.md"), Path("uv.lock"),
+             Path("research/price-inputs.json"), *map(Path, REPORTS.values())]
+    entry = dict(completed_utc=datetime.now(UTC).isoformat(), python=platform.python_version(),
+                 duckdb=duckdb.__version__, offline=args.offline,
+                 sha256={str(p): checksum(p) for p in sorted(paths)})
+    with Path("data/verified-runs.jsonl").open("a") as f:
+        print(json.dumps(entry), file=f)
+    print("Verified all historical runs. Prospective collector status follows.")
+    run("sportsml.capture", "status")
+
+
+if __name__ == "__main__":
+    main()

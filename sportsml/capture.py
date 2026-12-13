@@ -1,0 +1,261 @@
+"""Prospective observations of US two-way prices from The Odds API v4."""
+import argparse
+from collections import Counter
+from contextlib import closing
+from datetime import UTC, datetime, timedelta
+import hashlib
+from http.client import HTTPSConnection, HTTPException
+import json
+import math
+import os
+from pathlib import Path
+import sqlite3
+from zoneinfo import ZoneInfo
+
+DB = Path(__file__).resolve().parents[1] / "data" / "capture.sqlite3"
+SPORTS = {"mlb": "baseball_mlb", "nba": "basketball_nba"}
+EAST = ZoneInfo("America/New_York")
+SLOTS = ("18:00", "18:05", "18:50")
+MONTH_LIMIT = 100  # Per sport. Even a timeout burns its local slot.
+RESERVE = 25
+BOOKS = {"draftkings", "fanduel", "betmgm", "betrivers"}
+
+
+def now():
+    return datetime.now(UTC)
+
+
+def parse(value):
+    stamp = datetime.fromisoformat(value)
+    if stamp.tzinfo is None:
+        raise ValueError("naive time")
+    return stamp.astimezone(UTC)
+
+
+def indexed(rows, key, rejected):
+    """Reject both conflicting identities instead of picking a convenient row."""
+    if not isinstance(rows, list):
+        raise ValueError("expected list")
+    keys = [r.get(key) if isinstance(r, dict) else None for r in rows]
+    counts = Counter(k for k in keys if isinstance(k, str))
+    for row, k in zip(rows, keys):
+        if not isinstance(k, str) or not k.strip() or counts[k] != 1:
+            rejected["invalid_or_duplicate_" + key] += 1
+        else:
+            yield k, row
+
+
+def normalize(events, sport, received):
+    pairs, rejected = [], Counter()
+    for event_id, event in indexed(events, "id", rejected):
+        try:
+            home, away = event["home_team"], event["away_team"]
+            if (event["sport_key"] != SPORTS[sport] or home == away
+                    or not all(isinstance(x, str) and x.strip() for x in (home, away))
+                    or not isinstance(event["bookmakers"], list)):
+                raise ValueError()
+            start = parse(event["commence_time"])
+        except (ValueError, TypeError, KeyError, OverflowError):
+            rejected["event_schema"] += 1
+            continue
+        if start <= received + timedelta(minutes=2):
+            rejected["started_or_too_close"] += 1
+            continue
+        for name, book in indexed(event["bookmakers"], "key", rejected):
+            if name not in BOOKS:
+                rejected["other_book"] += 1
+                continue
+            try:
+                market, = [m for m in book["markets"] if m["key"] == "h2h"]
+                outcomes = market["outcomes"]
+                prices = {x["name"]: x["price"] for x in outcomes}
+                if (len(outcomes) != 2 or set(prices) != {home, away}
+                        or any("point" in x for x in outcomes)
+                        or any(type(p) not in (float, int) or not math.isfinite(p)
+                               or p <= 1 for p in prices.values())):
+                    raise ValueError()
+                level = "market" if "last_update" in market else "book"
+                updated = parse((market if level == "market" else book)["last_update"])
+            except (KeyError, TypeError, ValueError, OverflowError):
+                rejected["invalid_pair"] += 1
+                continue
+            age = (received - updated).total_seconds()
+            if not 0 <= age <= 300:
+                rejected["stale_or_future"] += 1
+                continue
+            pairs.append((event_id, start.isoformat(), home, away, name,
+                          prices[home], prices[away], updated.isoformat(), level, age))
+    return pairs, dict(rejected)
+
+
+def fetch(path, key):
+    # A fixed TLS host, no redirects, no credentials in query strings.
+    with closing(HTTPSConnection("api.the-odds-api.com", timeout=12)) as conn:
+        conn.request("GET", path, headers={"x-api-key": key})
+        response = conn.getresponse()
+        body = response.read()
+        quota = {}
+        for field in ("remaining", "used", "last"):
+            value = response.getheader("x-requests-" + field, "")
+            if value.isascii() and value.isdecimal() and len(value) <= 9:
+                quota[field] = int(value)
+        return response.status, quota, body
+
+
+def acquire(sport, key, started):
+    meta = {}
+    raw, pairs = None, []
+
+    def finish(state):
+        return dict(meta, state=state, pairs=len(pairs)), raw, pairs
+
+    for phase, path in [
+        ("check", "/v4/sports/"),
+        ("odds", f"/v4/sports/{SPORTS[sport]}/odds/?regions=us&markets=h2h&oddsFormat=decimal"),
+    ]:
+        sent = now()
+        meta[phase] = {"path": path, "sent": sent.isoformat()}
+        try:
+            status, quota, body = fetch(path, key)
+        except (OSError, HTTPException, ValueError):
+            meta[phase]["failed"] = now().isoformat()
+            return finish("network_error")
+        received = now()
+        meta[phase].update(received=received.isoformat(), http=status, quota=quota)
+        if status != 200:
+            return finish("http_error")
+        if key.encode() in body:
+            return finish("credential_echo")
+        if phase == "odds":
+            raw = body
+            meta.update(sha256=hashlib.sha256(raw).hexdigest(), size=len(raw))
+        if not started <= sent <= received < started + timedelta(minutes=1):
+            return finish("clock_or_late")
+        if (set(quota) != {"last", "used", "remaining"}
+                or quota["used"] + quota["remaining"] != 500
+                or quota["last"] > int(phase == "odds")):
+            return finish("unexpected_quota")
+        try:
+            payload = json.loads(body)
+            if not isinstance(payload, list):
+                return finish("schema_error")
+            if phase == "check":
+                if quota["remaining"] <= RESERVE:
+                    return finish("reserve_reached")
+                if not any(s["key"] == SPORTS[sport] and s["active"] is True for s in payload):
+                    return finish("offseason")
+            else:
+                meta["events"] = len(payload)
+                pairs, meta["rejected"] = normalize(payload, sport, received)
+        except (ValueError, TypeError, KeyError, RecursionError):
+            return finish("schema_error")
+    return finish("ok" if pairs else "no_pairs")
+
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS attempts (
+    id INTEGER PRIMARY KEY, sport TEXT NOT NULL, slot TEXT NOT NULL,
+    started TEXT NOT NULL, mode TEXT NOT NULL, UNIQUE(sport, slot)
+);
+CREATE TABLE IF NOT EXISTS receipts (
+    id INTEGER PRIMARY KEY REFERENCES attempts, metadata TEXT NOT NULL, raw BLOB
+);
+CREATE TABLE IF NOT EXISTS pairs (
+    id INTEGER REFERENCES receipts, event TEXT, scheduled TEXT, home TEXT, away TEXT,
+    book TEXT, home_decimal REAL, away_decimal REAL, updated TEXT, update_level TEXT,
+    age_seconds REAL, PRIMARY KEY(id, event, book)
+);
+CREATE VIEW IF NOT EXISTS quotes AS
+    SELECT sport, slot, json_extract(metadata,'$.odds.received') AS received, pairs.*
+    FROM attempts JOIN receipts USING (id) JOIN pairs USING (id);
+CREATE TRIGGER IF NOT EXISTS fixed_update BEFORE UPDATE ON receipts
+    BEGIN SELECT RAISE(ABORT, 'append only'); END;
+CREATE TRIGGER IF NOT EXISTS fixed_delete BEFORE DELETE ON receipts
+    BEGIN SELECT RAISE(ABORT, 'append only'); END;
+"""
+
+
+def capture(sport, mode):
+    started = now()
+    if mode == "tick" and started.astimezone(EAST).strftime("%H:%M") not in SLOTS:
+        return {"state": "not_due"}
+    key = os.environ.get("ODDS_API_KEY", "").strip()
+    if not key or not key.isascii() or not key.isalnum():
+        return {"state": "missing_or_invalid_key"}
+    DB.parent.mkdir(parents=True, exist_ok=True)
+    slot = started.isoformat(timespec="minutes")
+    with closing(sqlite3.connect(DB)) as db:
+        db.executescript(SCHEMA)
+        # A crashed worker leaves a visible reservation. Never retry an ambiguous charge.
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            used, duplicate = db.execute(
+                "SELECT count(*), max(slot=?) FROM attempts WHERE sport=? AND slot LIKE ?",
+                (slot, sport, slot[:7] + "%")).fetchone()
+            if duplicate:
+                return {"state": "duplicate"}
+            if used >= MONTH_LIMIT:
+                return {"state": "monthly_limit"}
+            attempt = db.execute("INSERT INTO attempts VALUES(NULL,?,?,?,?)",
+                                 (sport, slot, started.isoformat(), mode)).lastrowid
+
+        meta, raw, pairs = acquire(sport, key, started)
+        with db:
+            db.execute("INSERT INTO receipts VALUES(?,?,?)", (attempt, json.dumps(meta), raw))
+            db.executemany("INSERT INTO pairs VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                           ((attempt, *row) for row in pairs))
+    return dict(meta, sport=sport, slot=slot, id=attempt)
+
+
+def status():
+    current = now()
+    month = current.strftime("%Y-%m")
+    midnight = current.astimezone(EAST).replace(hour=0, minute=0, second=0, microsecond=0)
+    due = [(midnight + timedelta(days=day, hours=int(t[:2]), minutes=int(t[3:]))).astimezone(UTC)
+           for day in (-1, 0, 1) for t in SLOTS]
+    result = {"utc_month": month, "limit_each": MONTH_LIMIT, "key_set": bool(os.getenv("ODDS_API_KEY"))}
+    if not DB.exists():
+        return dict(result, state="no_history")
+    with closing(sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)) as db:
+        for sport in SPORTS:
+            counts = Counter()
+            seen = set()
+            first_tick = None
+            latest = last_good = None
+            for slot, mode, metadata in db.execute(
+                "SELECT slot, mode, metadata FROM attempts LEFT JOIN receipts USING(id) "
+                "WHERE sport=? ORDER BY slot", (sport,)):
+                seen.add(slot)
+                if mode == "tick" and first_tick is None:
+                    first_tick = parse(slot)
+                latest = dict(json.loads(metadata), slot=slot) if metadata else dict(slot=slot, state="unfinished")
+                if slot.startswith(month):
+                    counts[latest["state"]] += 1
+                if latest["state"] == "ok":
+                    last_good = latest["odds"]["received"]
+            missing = [d.isoformat(timespec="minutes") for d in due
+                       if first_tick and first_tick <= d and current-timedelta(days=1) <= d
+                       and d+timedelta(minutes=1) <= current and d.isoformat(timespec="minutes") not in seen]
+            result[sport] = dict(
+                month_counts=dict(counts), slots_left=MONTH_LIMIT - counts.total(),
+                latest=latest, last_good=last_good, missing_last_24h=missing,
+                next_slot=next(d for d in due if d > current).isoformat(timespec="minutes"),
+            )
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="mode", required=True)
+    commands.add_parser("status", help="read local history, no network")
+    for mode in ("once", "tick"):
+        commands.add_parser(mode).add_argument("sport", choices=SPORTS)
+    args = parser.parse_args()
+    result = status() if args.mode == "status" else capture(args.sport, args.mode)
+    print(json.dumps(result, sort_keys=True))
+    return int(args.mode != "status" and result["state"] not in
+               {"ok", "not_due", "duplicate", "offseason"})
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

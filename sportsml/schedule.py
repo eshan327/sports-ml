@@ -1,0 +1,93 @@
+"""Optional local wake-up loop and macOS LaunchAgent renderer."""
+import argparse
+import os
+from pathlib import Path
+import plistlib
+import stat
+import sys
+import time
+
+from . import capture
+
+SECRET = Path.home() / ".config/sports-ml/odds-api-key"
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def plist(sport):
+    # Five-minute boundaries also cover local zones offset by 15, 30 or 45 minutes.
+    return plistlib.dumps({
+        "Label": f"local.sports-ml.{sport}",
+        "WorkingDirectory": str(ROOT),
+        "ProgramArguments": [sys.executable, "-B", "-m", "sportsml.schedule", "tick", sport],
+        "StartCalendarInterval": [{"Minute": m} for m in range(0, 60, 5)],
+    })
+
+
+def file_key():
+    if SECRET.resolve().is_relative_to(ROOT):
+        raise PermissionError()
+    fd = os.open(SECRET, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as handle:
+        info = os.fstat(fd)
+        if (info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o600
+                or not stat.S_ISREG(info.st_mode) or info.st_size > 512):
+            raise PermissionError()
+        key = handle.read(513).decode("ascii").strip()
+        if not key.isalnum() or len(key) > 512:
+            raise ValueError()
+        return key
+
+
+def paused(latest, month):
+    if latest["state"] in {"unexpected_quota", "credential_echo", "schema_error"}:
+        return True
+    if latest["state"] == "reserve_reached":
+        return latest["slot"].startswith(month)
+    return any(latest.get(phase, {}).get("http") in (400, 401, 402, 403)
+               for phase in ("check", "odds"))
+
+
+def tick(sport):
+    current = capture.now()
+    if current.astimezone(capture.EAST).strftime("%H:%M") not in capture.SLOTS:
+        return "idle"
+    history = capture.status()
+    last = history.get(sport, {}).get("latest")
+    if last and paused(last, history["utc_month"]):
+        return "paused"
+    if last and last["slot"] == current.isoformat(timespec="minutes"):
+        return "duplicate"
+    if "ODDS_API_KEY" in os.environ:
+        return capture.capture(sport, "tick")["state"]
+    try:
+        os.environ["ODDS_API_KEY"] = file_key()
+    except (OSError, ValueError, RuntimeError):
+        return "missing_or_unsafe_key_file"
+    try:
+        return capture.capture(sport, "tick")["state"]
+    finally:
+        del os.environ["ODDS_API_KEY"]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=["run", "tick", "plist"])
+    parser.add_argument("sport", choices=capture.SPORTS)
+    args = parser.parse_args()
+    if args.action == "plist":
+        sys.stdout.buffer.write(plist(args.sport))
+        return 0
+    while True:
+        state = tick(args.sport)
+        if state not in {"idle", "duplicate", "not_due"}:
+            print(state, flush=True)
+        if args.action == "tick":
+            return int(state not in {"idle", "duplicate", "not_due", "ok", "offseason"})
+        time.sleep(60 - time.time() % 60)
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except KeyboardInterrupt:
+        pass
