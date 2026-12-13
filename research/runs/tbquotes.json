@@ -1,0 +1,90 @@
+{
+  "attribution": "SmartStake and PropLine (2026), CC BY 4.0. Derived price and identity coverage.",
+  "coverage": {
+    "september": {
+      "by_month": {
+        "2026-09": 765
+      },
+      "contracts": 830,
+      "dates": 8,
+      "drift": 0,
+      "events": 104,
+      "excluded": {
+        "ambiguous_name": 8,
+        "clock_conflict": 4,
+        "multiple_fixtures": 35,
+        "no_fixture": 8,
+        "unknown_name": 10
+      },
+      "games": 94,
+      "no_pair": 0,
+      "paired": 830,
+      "peers": {
+        "betmgm": 5,
+        "hardrock": 7
+      },
+      "prior_day": 224,
+      "selected": 765,
+      "with_peer": 12
+    },
+    "smart": {
+      "by_month": {
+        "2026-03": 112,
+        "2026-04": 1115,
+        "2026-05": 1523,
+        "2026-06": 923
+      },
+      "contracts": 12833,
+      "dates": 84,
+      "drift": 1399,
+      "events": 961,
+      "excluded": {
+        "ambiguous_name": 99,
+        "clock_conflict": 14,
+        "fixture_collision": 188,
+        "multiple_fixtures": 46,
+        "no_fixture": 20,
+        "unknown_name": 12
+      },
+      "games": 765,
+      "no_pair": 8781,
+      "paired": 4052,
+      "peers": {
+        "betmgm": 65,
+        "hard_rock": 1004,
+        "pinnacle": 1487
+      },
+      "prior_day": 0,
+      "selected": 3673,
+      "with_peer": 1840
+    }
+  },
+  "credit": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+  "inputs": {
+    "data/archive/mlb_graded_props_14d_part1.csv.gz": "a0791c1659bf4efd0425fd7000a39803c401a5f061772e3ba3d0f18e3c39775e",
+    "data/archive/mlb_graded_props_14d_part2.csv.gz": "caf4648845938367ad6a8e80b67af32fe9794b25ba4dbacb25bc1420f33a4d4a",
+    "data/batters/batters.parquet": "4cb4c7c411fab4e273ab4432db3472c7d5df5116a072c72b47158f6de8e60299",
+    "data/batters/players.parquet": "aa67972301019d7a8ad314e89f497be08206fb353075056a844cda7bac447d92",
+    "data/props/mon=2026-03-part-000.parquet": "c1058237807fbd39306a3b5091460cf4c02e63948e457e3c0a2a3b1aa4e0fba3",
+    "data/props/mon=2026-04-part-000.parquet": "d3eb5e15fa0309ea5b1e698daf40d32d9f6376b0600eb60a07451a12668ceebd",
+    "data/props/mon=2026-04-part-001.parquet": "af9938e78c3bf9ee5cda96cd646da7671e547bfbf1763f3c14c8ef53bdd97aad",
+    "data/props/mon=2026-04-part-002.parquet": "aab964eb77b573a3f1552ae89b0e9447fd9bb8b342370d2578f51c3ebabfa2b4",
+    "data/props/mon=2026-04-part-003.parquet": "e96441885d057603d4b88ede94e676a3d4cbe56e720b370a3d094e59327f4b92",
+    "data/props/mon=2026-04-part-004.parquet": "69b645f171c5824ae8f2f5cc6a24b652a7436d7d6a805b0b0b70310080c33188",
+    "data/props/mon=2026-05-part-000.parquet": "89ae9088c8e9b4c5c836dea3c7b974bb88c09b88448d69273f2aa28dcbaaa24f",
+    "data/props/mon=2026-05-part-001.parquet": "f501494c33f392d741a249a9b2343a9541fd2670ecd9856612d92586ab5c8dce",
+    "data/props/mon=2026-05-part-002.parquet": "e30429626ff7a67de411747e1aa71a1831ed2f6b00cebdf187a339d6fdc4cdd1",
+    "data/props/mon=2026-05-part-003.parquet": "cf3d3e6d53bff65265e81463cb9d5d57a27017d691ded4fe285bdc3896dd8dd1",
+    "data/props/mon=2026-05-part-004.parquet": "1e977f189be9d0e3c1cc080db71fb21d259d2f67376d864302ef7c8aef33a5bf",
+    "data/props/mon=2026-05-part-005.parquet": "76b125153f7fa69bdcabd454d7160dc1df0fcd8f239aabc76e9160c081e41949",
+    "data/props/mon=2026-05-part-006.parquet": "a4e6015c7eb73b6e55120d5d3ed4ed99743ca217b4d81b72c5503c09b7dcf016",
+    "data/props/mon=2026-06-part-000.parquet": "616dccd4e06c3138942236eed2531ade8db7d13c93f5f6babca504be40aba7d6",
+    "data/props/mon=2026-06-part-001.parquet": "dc9c09351caf0976bbc46990713a8c37c62ed14a42fdea71202fb9ada827bb74",
+    "data/props/mon=2026-06-part-002.parquet": "1b5db24a71e7a237f2f76bab0bbb619602b0693cac801766b13e2ac90562c37c",
+    "data/props/mon=2026-06-part-003.parquet": "c9e1138e9b4776fbe635b4bde94fa6bf01ea09e3a35f553fa706b2e3d545ebd1",
+    "data/raw/games.parquet": "0bfa4128fd262cc628843e46dc60b4790e8a68c7e303e306a6452bc4fd5b2f36"
+  },
+  "quotes_sha256": "893f7d0a216a07c0ff75511c51fd76a8c34f0873695cb729ef65d9c43de3690b",
+  "september": "https://huggingface.co/datasets/propline/graded-player-props-sample/tree/f37857bfdc67ac4e3ecb2851eb274aee7601057d/",
+  "smart": "https://huggingface.co/datasets/SmartStake/mlb-player-props/tree/7cedfd3fe29f2de4f675039410a48160739323fc"
+}

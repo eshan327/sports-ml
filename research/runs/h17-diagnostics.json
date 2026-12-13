@@ -1,0 +1,865 @@
+{
+  "date_audit": {
+    "development": {
+      "conflicting_result": {
+        "games": 20,
+        "n": 42,
+        "next_match": 39,
+        "next_unique": 42,
+        "opposite_side": 23,
+        "panel_over": 17,
+        "prior_match": 6,
+        "prior_unique": 35,
+        "provider_over": 22
+      },
+      "missing_result": {
+        "games": 5,
+        "n": 5,
+        "next_unique": 5,
+        "panel_over": 3,
+        "prior_unique": 3
+      },
+      "next_utc": {
+        "intentions": 0,
+        "n": 257,
+        "status": {
+          "conflicting_result": 39,
+          "graded": 217,
+          "void": 1
+        }
+      },
+      "same_utc": {
+        "intentions": 5,
+        "n": 950,
+        "status": {
+          "conflicting_result": 3,
+          "graded": 934,
+          "missing_result": 5,
+          "nonstandard": 1,
+          "unverified_participation": 6,
+          "void": 1
+        }
+      }
+    },
+    "test": {
+      "conflicting_result": {
+        "games": 82,
+        "n": 308,
+        "next_match": 292,
+        "next_unique": 300,
+        "opposite_side": 185,
+        "panel_over": 172,
+        "prior_match": 52,
+        "prior_unique": 221,
+        "provider_over": 141
+      },
+      "missing_result": {
+        "games": 27,
+        "n": 73,
+        "next_unique": 17,
+        "panel_over": 26,
+        "prior_unique": 47
+      },
+      "next_utc": {
+        "actual": 0.33691756,
+        "baseball": 0.40122454,
+        "baseball_graded": 0.39584405,
+        "gap": [
+          -0.01390678,
+          -0.00409438,
+          -0.00052049
+        ],
+        "graded": 279,
+        "intentions": 5,
+        "n": 627,
+        "q": 0.43512102,
+        "q_graded": 0.42607473,
+        "status": {
+          "conflicting_result": 291,
+          "graded": 279,
+          "missing_result": 52,
+          "unverified_participation": 3,
+          "void": 2
+        }
+      },
+      "same_utc": {
+        "actual": 0.40417136,
+        "baseball": 0.38818668,
+        "baseball_graded": 0.38789867,
+        "gap": [
+          0.0013034,
+          -0.000651,
+          -5e-05
+        ],
+        "graded": 1774,
+        "intentions": 0,
+        "n": 1819,
+        "q": 0.42200672,
+        "q_graded": 0.42158279,
+        "status": {
+          "conflicting_result": 17,
+          "graded": 1774,
+          "missing_result": 21,
+          "nonstandard": 1,
+          "unverified_participation": 4,
+          "void": 2
+        }
+      }
+    }
+  },
+  "gap_order": [
+    "baseball minus raw",
+    "full minus raw",
+    "full minus market"
+  ],
+  "ledger_sha256": "fd96da415821660881f4492abd11051d2bba121f52e29b2d3260cc3a2a2513bf",
+  "retrosheet_only": {
+    "september": {
+      "added": {
+        "actual": 0.4,
+        "baseball": 0.4288258,
+        "baseball_graded": 0.4288258,
+        "gap": [
+          -0.01143439,
+          -0.00434027,
+          -0.00125651
+        ],
+        "graded": 5,
+        "n": 5,
+        "q": 0.41391608,
+        "q_graded": 0.41391608
+      },
+      "games": 94,
+      "log_loss": {
+        "baseball": 0.67912227,
+        "full": 0.67922264,
+        "market": 0.67959502,
+        "peer": 0.67950984,
+        "raw": 0.67921511,
+        "recal": 0.67948023
+      },
+      "players": 204,
+      "summary": {
+        "actual": 0.41944848,
+        "baseball": 0.40315015,
+        "baseball_graded": 0.40425559,
+        "gap": [
+          -9.284e-05,
+          7.53e-06,
+          -0.00037238
+        ],
+        "graded": 689,
+        "n": 765,
+        "q": 0.41179049,
+        "q_graded": 0.41243868
+      }
+    },
+    "test": {
+      "added": {
+        "actual": 0.51968504,
+        "baseball": 0.40452478,
+        "baseball_graded": 0.40452478,
+        "gap": [
+          0.02174369,
+          0.00503933,
+          0.00053178
+        ],
+        "graded": 381,
+        "n": 381,
+        "q": 0.4420909,
+        "q_graded": 0.4420909
+      },
+      "delayed": {
+        "bounds": [
+          0.12,
+          0.12
+        ],
+        "drawdown": 1.0,
+        "expected_net": 0.04786007,
+        "graded": 2,
+        "graded_dates": 2,
+        "graded_games": 2,
+        "intentions": 5,
+        "late_marks": 0,
+        "mean_clv": null,
+        "mean_intended_ev": 0.02026774,
+        "net": 0.12,
+        "net_cost": 0.1,
+        "net_per_candidate": 4.906e-05,
+        "peak_date": 1,
+        "peak_game": 1,
+        "refreshed": 3,
+        "roi": {
+          "14": {
+            "blocks": 1
+          },
+          "7": {
+            "blocks": 1
+          },
+          "dates": 2,
+          "mean": 0.06,
+          "n": 2
+        },
+        "sides": {
+          "under": 5
+        },
+        "stress": 0.0776,
+        "survived": 2,
+        "unresolved": 0,
+        "void": 0
+      },
+      "games": 461,
+      "instant": {
+        "bounds": [
+          -2.88,
+          -2.88
+        ],
+        "expected": 0.10133869,
+        "graded": 5,
+        "n": 5,
+        "net": -2.88,
+        "unresolved": 0,
+        "void": 0
+      },
+      "log_loss": {
+        "baseball": 0.6797045,
+        "full": 0.67679004,
+        "market": 0.6768029,
+        "peer": 0.6768031,
+        "raw": 0.67694502,
+        "recal": 0.67666034
+      },
+      "next_utc": {
+        "actual": 0.43890675,
+        "baseball": 0.40122454,
+        "baseball_graded": 0.40122169,
+        "gap": [
+          0.00629347,
+          0.00113661,
+          8.468e-05
+        ],
+        "graded": 622,
+        "n": 627,
+        "q": 0.43512102,
+        "q_graded": 0.435324
+      },
+      "players": 298,
+      "same_utc": {
+        "actual": 0.40618102,
+        "baseball": 0.38818668,
+        "baseball_graded": 0.38804458,
+        "gap": [
+          0.00154638,
+          -0.00059834,
+          -4.635e-05
+        ],
+        "graded": 1812,
+        "n": 1819,
+        "q": 0.42200672,
+        "q_graded": 0.42186966
+      },
+      "summary": {
+        "actual": 0.41454396,
+        "baseball": 0.39152876,
+        "baseball_graded": 0.39141194,
+        "gap": [
+          0.00275948,
+          -0.00015498,
+          -1.287e-05
+        ],
+        "graded": 2434,
+        "n": 2446,
+        "q": 0.42536839,
+        "q_graded": 0.42530787
+      }
+    },
+    "training_sensitivity": {
+      "baseball_weight": 0.13712222,
+      "deletion_weights": [
+        0.14222534,
+        0.00586714,
+        0.21011701,
+        0.08998861,
+        0.16146011,
+        0.17398161
+      ],
+      "n": 1198,
+      "september": {
+        "graded": 689,
+        "log_loss": {
+          "full": 0.6790514,
+          "market": 0.67952881,
+          "raw": 0.67921511,
+          "recal": 0.67942643
+        },
+        "weekly_range_median": 0.01419572,
+        "weekly_range_p90": 0.01739317
+      },
+      "test": {
+        "economics": {
+          "bounds": [
+            0.12,
+            0.12
+          ],
+          "drawdown": 1.0,
+          "expected_net": 0.06553568,
+          "graded": 2,
+          "graded_dates": 2,
+          "graded_games": 2,
+          "intentions": 10,
+          "late_marks": 0,
+          "mean_clv": null,
+          "mean_intended_ev": 0.01850466,
+          "net": 0.12,
+          "net_cost": 0.1,
+          "net_per_candidate": 4.906e-05,
+          "peak_date": 1,
+          "peak_game": 1,
+          "refreshed": 3,
+          "roi": {
+            "14": {
+              "blocks": 1
+            },
+            "7": {
+              "blocks": 1
+            },
+            "dates": 2,
+            "mean": 0.06,
+            "n": 2
+          },
+          "sides": {
+            "under": 10
+          },
+          "stress": 0.0776,
+          "survived": 2,
+          "unresolved": 0,
+          "void": 0
+        },
+        "graded": 2434,
+        "log_loss": {
+          "full": 0.67686907,
+          "market": 0.67687123,
+          "raw": 0.67694502,
+          "recal": 0.67664954
+        },
+        "original_intent_stability": [
+          4,
+          2,
+          3,
+          4,
+          4
+        ],
+        "weekly_range_median": 0.01485975,
+        "weekly_range_p90": 0.02283647
+      }
+    }
+  },
+  "september": {
+    "favors_over": {
+      "actual": 0.45454545,
+      "baseball": 0.41941123,
+      "baseball_graded": 0.42025205,
+      "gap": [
+        0.00030972,
+        0.0008061,
+        -0.00086883
+      ],
+      "graded": 286,
+      "n": 317,
+      "q": 0.39978695,
+      "q_graded": 0.40045539
+    },
+    "favors_under": {
+      "actual": 0.39447236,
+      "baseball": 0.39164399,
+      "baseball_graded": 0.39245197,
+      "gap": [
+        -0.00023963,
+        -0.00051169,
+        -4.52e-06
+      ],
+      "graded": 398,
+      "n": 448,
+      "q": 0.42028407,
+      "q_graded": 0.42103123
+    },
+    "grade_bounds": [
+      [
+        -0.00431581,
+        0.00512709
+      ],
+      [
+        -0.00077163,
+        0.00111433
+      ],
+      [
+        -0.00097581,
+        0.00013439
+      ]
+    ],
+    "high": {
+      "actual": 0.42857143,
+      "baseball": 0.48083408,
+      "baseball_graded": 0.48248979,
+      "gap": [
+        -0.00727939,
+        -0.00396658,
+        7.51e-06
+      ],
+      "gap_contribution": [
+        -0.00037248,
+        -0.00020297,
+        3.8e-07
+      ],
+      "graded": 35,
+      "n": 36,
+      "q": 0.5137993,
+      "q_graded": 0.51402016
+    },
+    "low": {
+      "actual": 0.42982456,
+      "baseball": 0.38119633,
+      "baseball_graded": 0.38153422,
+      "gap": [
+        0.00990367,
+        0.00124914,
+        9.443e-05
+      ],
+      "gap_contribution": [
+        0.00165061,
+        0.00020819,
+        1.574e-05
+      ],
+      "graded": 114,
+      "n": 134,
+      "q": 0.37551916,
+      "q_graded": 0.37548478
+    },
+    "middle": {
+      "actual": 0.41682243,
+      "baseball": 0.40339417,
+      "baseball_graded": 0.4037494,
+      "gap": [
+        -0.00164679,
+        4.359e-05,
+        -0.00048844
+      ],
+      "gap_contribution": [
+        -0.00128806,
+        3.409e-05,
+        -0.00038204
+      ],
+      "graded": 535,
+      "n": 595,
+      "q": 0.4137872,
+      "q_graded": 0.41365365
+    },
+    "players": {
+      "at_least_two": 154,
+      "equal_player_gap": [
+        1.43e-06,
+        -0.00020058,
+        -0.00034725
+      ],
+      "leave_one_player_out_gap": [
+        [
+          -0.0006984,
+          0.00050338
+        ],
+        [
+          -0.00011233,
+          0.00014539
+        ],
+        [
+          -0.00045712,
+          -0.00027241
+        ]
+      ],
+      "max_rows": 7,
+      "unique": 202
+    },
+    "score": {
+      "actual": 0.41959064,
+      "baseball": 0.40315015,
+      "baseball_graded": 0.40407598,
+      "gap": [
+        -9.93e-06,
+        3.932e-05,
+        -0.00036592
+      ],
+      "graded": 684,
+      "n": 765,
+      "q": 0.41179049,
+      "q_graded": 0.41242788
+    },
+    "seen": {
+      "actual": 0.39705882,
+      "baseball": 0.40941721,
+      "baseball_graded": 0.41056118,
+      "gap": [
+        -0.00145902,
+        -0.00044036,
+        -0.0001234
+      ],
+      "graded": 544,
+      "n": 606,
+      "q": 0.41415627,
+      "q_graded": 0.41481083
+    },
+    "status": {
+      "graded": 684,
+      "missing_result": 5,
+      "unverified_participation": 63,
+      "void": 13
+    },
+    "unseen": {
+      "actual": 0.50714286,
+      "baseball": 0.37926437,
+      "baseball_graded": 0.37887636,
+      "gap": [
+        0.00562081,
+        0.00190318,
+        -0.00130825
+      ],
+      "graded": 140,
+      "n": 159,
+      "q": 0.40277376,
+      "q_graded": 0.40316841
+    }
+  },
+  "tail_cutoffs": [
+    0.38216561,
+    0.47933437
+  ],
+  "test": {
+    "direction": {
+      "baseball": {
+        "away": 112,
+        "closer_after_move": 122,
+        "mean_signed_change": 0.00028661,
+        "toward": 123
+      },
+      "down": 111,
+      "flat": 376,
+      "full": {
+        "away": 116,
+        "closer_after_move": 102,
+        "mean_signed_change": 0.00022784,
+        "toward": 119
+      },
+      "market": {
+        "away": 122,
+        "closer_after_move": 104,
+        "mean_signed_change": 1.61e-05,
+        "toward": 113
+      },
+      "up": 124
+    },
+    "execution": {
+      "both": {
+        "delayed": {
+          "bounds": [
+            -2.0,
+            2.34
+          ],
+          "expected": 0.0,
+          "graded": 0,
+          "n": 2,
+          "net": 0.0,
+          "unresolved": 2,
+          "void": 0
+        },
+        "instant": {
+          "bounds": [
+            -5.0,
+            5.38457944
+          ],
+          "expected": 0.0,
+          "graded": 0,
+          "n": 5,
+          "net": 0.0,
+          "unresolved": 5,
+          "void": 0
+        },
+        "unobserved": {
+          "bounds": [
+            -2.0,
+            2.04457944
+          ],
+          "expected": 0.0,
+          "graded": 0,
+          "n": 2,
+          "net": 0.0,
+          "unresolved": 2,
+          "void": 0
+        },
+        "worse": {
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "expected": 0.0,
+          "graded": 0,
+          "n": 1,
+          "net": 0.0,
+          "unresolved": 1,
+          "void": 0
+        }
+      },
+      "over": {
+        "delayed": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "expected": 0.0,
+          "graded": 0,
+          "n": 0,
+          "net": 0.0,
+          "unresolved": 0,
+          "void": 0
+        },
+        "instant": {
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "expected": 0.0,
+          "graded": 0,
+          "n": 0,
+          "net": 0.0,
+          "unresolved": 0,
+          "void": 0
+        }
+      },
+      "under": {
+        "delayed": {
+          "bounds": [
+            -2.0,
+            2.34
+          ],
+          "expected": 0.0,
+          "graded": 0,
+          "n": 2,
+          "net": 0.0,
+          "unresolved": 2,
+          "void": 0
+        },
+        "instant": {
+          "bounds": [
+            -5.0,
+            5.38457944
+          ],
+          "expected": 0.0,
+          "graded": 0,
+          "n": 5,
+          "net": 0.0,
+          "unresolved": 5,
+          "void": 0
+        }
+      }
+    },
+    "favors_over": {
+      "actual": 0.38834951,
+      "baseball": 0.41704496,
+      "baseball_graded": 0.41394759,
+      "gap": [
+        0.00145942,
+        3.268e-05,
+        0.00010437
+      ],
+      "graded": 309,
+      "n": 386,
+      "q": 0.40252201,
+      "q_graded": 0.39904879
+    },
+    "favors_under": {
+      "actual": 0.3962156,
+      "baseball": 0.38674757,
+      "baseball_graded": 0.38455443,
+      "gap": [
+        -0.00115753,
+        -0.001323,
+        -0.00015262
+      ],
+      "graded": 1744,
+      "n": 2060,
+      "q": 0.42964932,
+      "q_graded": 0.42629395
+    },
+    "grade_bounds": [
+      [
+        -0.01285302,
+        0.01540213
+      ],
+      [
+        -0.00476807,
+        0.00361198
+      ],
+      [
+        -0.00120942,
+        0.00096001
+      ]
+    ],
+    "high": {
+      "actual": 0.46470588,
+      "baseball": 0.44166578,
+      "baseball_graded": 0.43994823,
+      "gap": [
+        -0.00226434,
+        -0.00254902,
+        -0.00039914
+      ],
+      "gap_contribution": [
+        -0.0001875,
+        -0.00021107,
+        -3.305e-05
+      ],
+      "graded": 170,
+      "n": 257,
+      "q": 0.50604797,
+      "q_graded": 0.50265736
+    },
+    "low": {
+      "actual": 0.3580786,
+      "baseball": 0.35851006,
+      "baseball_graded": 0.35879276,
+      "gap": [
+        0.00071207,
+        -0.00105163,
+        3.328e-05
+      ],
+      "gap_contribution": [
+        7.943e-05,
+        -0.0001173,
+        3.71e-06
+      ],
+      "graded": 229,
+      "n": 260,
+      "q": 0.37443011,
+      "q_graded": 0.37423177
+    },
+    "middle": {
+      "actual": 0.3929867,
+      "baseball": 0.38929945,
+      "baseball_graded": 0.38791898,
+      "gap": [
+        -0.00081372,
+        -0.00098129,
+        -0.00010501
+      ],
+      "gap_contribution": [
+        -0.00065557,
+        -0.00079058,
+        -8.46e-05
+      ],
+      "graded": 1654,
+      "n": 1929,
+      "q": 0.42148519,
+      "q_graded": 0.42056342
+    },
+    "no_repeat": {
+      "actual": 0.38980807,
+      "baseball": 0.39199514,
+      "baseball_graded": 0.389737,
+      "gap": [
+        -0.00166041,
+        -0.00142565,
+        -0.00012246
+      ],
+      "graded": 1511,
+      "n": 1835,
+      "q": 0.42482484,
+      "q_graded": 0.42159198
+    },
+    "players": {
+      "at_least_two": 236,
+      "equal_player_gap": [
+        -0.00189695,
+        -0.00201029,
+        -0.00024851
+      ],
+      "leave_one_player_out_gap": [
+        [
+          -0.00127695,
+          -0.00038833
+        ],
+        [
+          -0.00123007,
+          -0.00100031
+        ],
+        [
+          -0.00013976,
+          -8.43e-05
+        ]
+      ],
+      "max_rows": 25,
+      "unique": 282
+    },
+    "repeat": {
+      "actual": 0.4095941,
+      "baseball": 0.39012809,
+      "baseball_graded": 0.38686371,
+      "gap": [
+        0.00173638,
+        -0.00026394,
+        -9.019e-05
+      ],
+      "graded": 542,
+      "n": 611,
+      "q": 0.42700083,
+      "q_graded": 0.42386945
+    },
+    "score": {
+      "actual": 0.39503166,
+      "baseball": 0.39152876,
+      "baseball_graded": 0.38897844,
+      "gap": [
+        -0.00076365,
+        -0.00111895,
+        -0.00011394
+      ],
+      "graded": 2053,
+      "n": 2446,
+      "q": 0.42536839,
+      "q_graded": 0.42219324
+    },
+    "seen": {
+      "actual": 0.3986711,
+      "baseball": 0.3963912,
+      "baseball_graded": 0.39372537,
+      "gap": [
+        -0.00072979,
+        -0.00100367,
+        -8.693e-05
+      ],
+      "graded": 1806,
+      "n": 2147,
+      "q": 0.42697319,
+      "q_graded": 0.423932
+    },
+    "status": {
+      "conflicting_result": 308,
+      "graded": 2053,
+      "missing_result": 73,
+      "nonstandard": 1,
+      "unverified_participation": 7,
+      "void": 4
+    },
+    "unseen": {
+      "actual": 0.36842105,
+      "baseball": 0.35661354,
+      "baseball_graded": 0.3542701,
+      "gap": [
+        -0.00101118,
+        -0.00196186,
+        -0.00031143
+      ],
+      "graded": 247,
+      "n": 299,
+      "q": 0.41384503,
+      "q_graded": 0.40947985
+    }
+  },
+  "training_rows": 1207
+}
