@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Explore historical simulations and forecast accuracy across 16 MLB market studies.">
+  <title>Diamond Ledger · MLB market research</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="#overview">
+      <svg viewBox="0 0 48 44" aria-hidden="true"><path d="M3 21Q24 -9 45 21L24 41Z" stroke-width="3.3"/><path d="M16 33Q24 21 32 33M4 20l3-1 2 3-3 2m38-4-3-1-2 3 3 2M22 27l2-2 2 2-2 2Z"/></svg>Diamond Ledger
+    </a>
+    <nav aria-label="Main"><a href="#overview">Overview</a><a href="#studies">Studies</a><a href="#data">Data</a></nav>
+    <button id="export" disabled><svg viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Export CSV</button>
+  </div></header>
+  <main>
+    <p id="notice" role="status">Loading verified results…</p>
+    <section id="overview" hidden>
+      <div class="row intro"><div>
+        <h1>MLB market research</h1>
+        <p>Historical simulations · 2026 regular season</p>
+      </div>
+      <label class="select">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="17" rx="2"/><path d="M7 2v5m10-5v5M2 10h20M8 14h1m5 0h1m-7 3h1"/></svg>
+        <select id="period" aria-label="Period"><option value="">Full season</option></select>
+        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </label></div>
+      <dl id="stats" aria-live="polite"></dl>
+      <div class="chart">
+        <div class="row"><h2>Cumulative return</h2>
+        <div class="tabs" role="group" aria-label="Cost scenario">
+          <button aria-pressed="true">Base</button><button aria-pressed="false">With costs</button><button aria-pressed="false">Stress</button>
+        </div></div>
+        <div id="plot" role="slider" aria-label="Daily cumulative simulated return, use arrow keys to inspect" tabindex="0" aria-valuemin="0"></div>
+        <div id="legend" role="group" aria-label="Visible series"></div>
+        <p id="scenario" hidden></p>
+      </div>
+    </section>
+    <section id="studies" hidden>
+      <div class="row"><h2>Study register</h2>
+        <div class="tools">
+          <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><input id="search" type="search" placeholder="Search studies…" aria-label="Search studies"></label>
+          <label class="select"><svg viewBox="0 0 24 24"><path d="M2 4h20l-8 9v7l-4-2v-5Z"/></svg>
+            <select aria-label="Filter by status" id="filter"><option value="">Filter</option><option>Inconclusive</option><option>Retired</option><option>Informative</option></select>
+          </label>
+        </div>
+      </div>
+      <table><thead><tr id="columns"></tr></thead><tbody id="entries"></tbody></table>
+      <p id="empty" hidden>No studies match. <button>Clear filters</button></p>
+      <p class="note">Select a study for its method and limitations. “Informative” marks a useful measurement. No strategy has demonstrated a repeatable net profit.</p>
+    </section>
+    <section id="data" hidden>
+      <h1>Data coverage</h1>
+      <p>Research snapshot · December 13, 2026</p>
+      <h2>Historical price archive</h2>
+      <table><thead><tr><th>Dataset</th><th>Records</th><th>Providers</th><th>Coverage</th></tr></thead><tbody id="sources"></tbody></table>
+      <div class="notes">
+        <h2>Reading the simulation</h2>
+        <p>The chart combines the moneyline fade (H03) and run-line model (H11). Each risks one simulated unit per selection. Across 2,376 eligible games, the strategies chose 597 distinct games and overlapped on 26. Positions use published closing prices. Actual access and stake limits are unknown.</p>
+        <p>ROI divides net return by units risked. Drawdown measures the largest decline from a previous day-end peak, starting at zero. Each date range starts fresh. “With costs” deducts 1% of each stake. “Stress” also removes 2% of each winning profit. These are sensitivity checks.</p>
+        <h2>Sources and limits</h2>
+        <p>The first three sources are derived from SmartStake’s <a href="https://huggingface.co/datasets/SmartStake/mlb-mainlines">mainlines</a>, <a href="https://huggingface.co/datasets/SmartStake/mlb-player-props">player props</a> and <a href="https://huggingface.co/datasets/SmartStake/mlb-lineup-reactions">lineup reactions</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We grouped records, paired quotes and calculated forecast comparisons. The final two sources and the closing simulation use <a href="https://www.kaggle.com/datasets/archangel0x01/mlb-sportsbook-odds-and-results/versions/4">Archangel0x01’s archive v4</a>.</p>
+        <p>Records include repeated offers on the same games. They cannot be added together to count independent observations. Additional studies use <a href="https://docs.kalshi.com/getting_started/historical_data">Kalshi history</a>, <a href="https://mesowest.utah.edu/html/hrrr/zarr_documentation/html/python_data_loading.html">NOAA HRRR forecasts</a> and <a href="https://github.com/marcoblume/pinnacle.data">Pinnacle data</a>. This site presents aggregate results from a fixed snapshot. Live prices and private research files stay off the site.</p>
+      </div>
+    </section>
+    <footer><p>Diamond Ledger · Historical research · December 13, 2026</p><p id="credit"></p></footer>
+  </main>
+</body></html>
