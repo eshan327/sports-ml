@@ -2,6 +2,8 @@
 
 **Current decision — keep the raw market probability as the benchmark. No strategy has earned deployment.** The question is whether repeatable net returns are attainable on a free, local system at realistically available prices and sizes. The strategy studies are retrospective. MLB is the only active research market. No price was submitted, no personal limit was observed, and no dollar capacity is known.
 
+**December 13, 2026 · [Review of 21 repositories](repository-review.md).** In [H19](h19.md), a control using only the presence of an eligible hit quote slightly beat the model that also used the price. No paper decision changed. Keep P02 and P03 fixed. The [D02 audit](slot-audit.md) found that 31,631 of 32,354 missing fifth appearances in the H18 risk set reflected a slot with no further turn. Test team opportunities before adding managerial detail.
+
 **December 13, 2026 · Lineup update.** [H18](h18.md) integrated nine possible batting slots through the PA model. It improved on the original boosted PA control and tied the stronger ensemble. Across 2,434 graded quotes it failed to beat market controls. Keep P02 unchanged and measure whether [P03](p03.md) actually receives useful batting orders before the decision. The [performance review](performance.md) covers the same day's pipeline changes.
 
 **Earlier December 13 update.** [H17](h17.md) makes plate appearances and continuation the first ML study of DraftKings 1.5 batter bases. The stack improved log loss by .000151 relative to direct logistic across 87,426 forward starts, with uncertainty spanning zero. In the price sample, [a probable vendor grade date error](h17-diagnostics.md) materially affected the result. Using same-game Retrosheet totals shrank the full model's gain over market controls to .000013. [P02](p02.md) is frozen and awaiting new observations. This motivated the subsequent H18 study.
@@ -16,7 +18,8 @@ The [chapter audit](brief-audit.md) maps every numbered section of the original 
 2. Run `.venv/bin/python -m sportsml.schedule report mlb` and `.venv/bin/python -m sportsml.exchanges status`. These local audits check [scheduled MLB prices](capture.md) and the public [Kalshi](kalshi.md) and [Polymarket](polymarket.md) archives. Sportsbook discovery reported the offseason. Exchange futures were available. Check actual receipts before assessing current coverage.
 3. Run `.venv/bin/python -m sportsml.study verify` for the separate [H17 snapshot](runs/h17.json) and [grade diagnosis](runs/h17-diagnostics.json). Run `.venv/bin/python -m sportsml.study audit` for the P02 version and live replay. Neither command contacts providers.
 4. Run `.venv/bin/python -m sportsml.lineup_study verify` for H18 and the exploratory price diagnostic. Check P03 with `.venv/bin/python -m sportsml.lineup_paper status`. Both are offline.
-5. Consult the register below before proposing variants. Give the next study a new ID, date the design and record the data already examined. Save the outcome, including failures, in a new report. Keep old protocols and snapshots unchanged. The current checks compare against the original runs.
+5. After H17 and H18, run `.venv/bin/python -m sportsml.hit_market verify` to check H19 and `.venv/bin/python -m sportsml.slot_audit` to check D02. Use the [build instructions](../README.md#plate-appearances-pricing-and-paper-research) if the local H19 models are absent.
+6. Consult the register below before proposing variants. Give the next study a new ID, date the design and record the data already examined. Save the outcome, including failures, in a new report. Keep old protocols and snapshots unchanged. The current checks compare against the original runs.
 
 ## Experiment register
 
@@ -41,9 +44,11 @@ The [chapter audit](brief-audit.md) maps every numbered section of the original 
 | H16 | Do exchange prices improve on two sportsbooks? | [Kalshi comparison](crossvenue.md) uses the 191 games with both DraftKings and FanDuel prices. On 189 graded games the Brier difference was −0.000455, with uncertainty spanning zero. |
 | H17 | Does modeling successive PAs improve total-bases prices? | [Results](h17.md) show little gain over price controls and zero verified delayed settlements. Retain as a baseline only. |
 | H18 | Does uncertainty about the batting slot explain batter opportunity and price? | [Results](h18.md) show a small PA gain and no incremental economic evidence. [Hindsight response](h18-response.md) is exploratory. |
+| H19 | Can other books’ hit prices improve the probability of two total bases? | [Results](h19.md) show a .000250 loss improvement over the baseline but .000252 from the presence-only control. No change in simulated net. |
 | C01 | How much did overlapping positions risk? | [Portfolio audit](economics.md) found 26 games shared by H03 and H11. Net −27.03 units, maximum day-end drawdown 51.87. |
 | A01 | Does fitting the Elo share more frequently help? | [Updating test](adaptation.md) on H02 data missed the threshold. Keep the raw benchmark. |
 | D01 | Could a better probability scale close the gap? | [Cross-sport methods and diagnostic](outside-projects.md) reused H02. Even a hindsight calibration of Elo lost to consensus. Look for information that changes the ordering of games. |
+| D02 | Did the slot return after four appearances, and who took the turn? | [Slot audit](slot-audit.md) reconstructed all 43,855 at-risk starts. The starter took 94.09% of returning turns. |
 | P01 | Can we observe the original signal, later price and grade? | [Prospective record](prospective.md) is installed. The simulation passed. Waiting for real games. |
 | P02 | Do those predictions and available prices survive prospectively? | [Paper version](p02.md) frozen. Both [player keys](playerfeed.md) checked. Synthetic season passed, no in-season record yet. |
 | P03 | Does the order received before 18:00 improve the PA forecast? | [Frozen comparison](p03.md) uses P02 features and grades. Confirmed-slot timing and coverage remain open. |
@@ -73,6 +78,7 @@ The original files remain in Downloads. The working copies have been narrowed to
 | Reproducibility | [First complete offline verification](runs/verification.json) | `data/verified-runs.jsonl` appends software versions and code, protocol and report digests after a complete match |
 | New price and baseball inputs | [Catalog](runs/catalog.json), [archive inventory](runs/archive.json), [batters](runs/batters.json), [NOAA](runs/weather.json) | `data/catalog/mlb.duckdb`, `data/archive/`, `data/batters/`, `data/weather/` |
 | PA models, prices and grading | [Input pins](h17-inputs.json), [quote audit](runs/tbquotes.json), [P02 manifest](runs/p02.json) | `data/study/`, `data/paper/P02/`, `data/playerfeed/`, paper tables in the odds database |
+| Batting slots and related prices | [H18](runs/h18.json), [D02](runs/slot-audit.json), [H19](runs/h19.json) | `data/lineup_study/`, `data/hit_study/` |
 | Observations on this Mac | [Health and recovery](health.md), [market feeds](markets.md), [cross-venue results](runs/crossvenue.json) | `data/capture.sqlite3`, `data/kalshi/`, `data/polymarket/`, `data/exchanges/`, `data/exchange_history/` |
 
 Keep raw data, per-game outputs and any future receipts local. Back up irreplaceable receipts separately using SQLite backup. Upstream sources can change. When a fingerprint differs, save a new vintage and reconcile it against the baseline before combining results.

@@ -52,6 +52,14 @@ These studies run separately from the earlier reports. After the historical buil
 .venv/bin/python -m sportsml.lineup_paper status
 ```
 
+The [review of 21 open-source projects](research/repository-review.md) led to two optional offline studies. [H19](research/h19.md) checks whether hits at other books help forecast total bases. The availability of a paired quote accounted for the apparent gain. [D02](research/slot-audit.md) separates fifth turns in the batting order from substitutions. After building H17 and H18, run the following commands. Only the first refits models.
+
+```sh
+.venv/bin/python -m sportsml.hit_market run
+.venv/bin/python -m sportsml.hit_market verify
+.venv/bin/python -m sportsml.slot_audit
+```
+
 See the [performance review](research/performance.md) for rebuild timings, resource tradeoffs and checks.
 
 ## Update the website
