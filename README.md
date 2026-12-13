@@ -43,6 +43,17 @@ These studies run separately from the earlier reports. After the historical buil
 .venv/bin/python -m sportsml.study audit
 ```
 
+[H18](research/h18.md) estimates the batting order before simulating subsequent plate appearances. Its modest gain over a PA-only control did not translate into an advantage at market prices. [P03](research/p03.md) records the value of confirmed batting orders separately. These commands follow H17 and use local data only.
+
+```sh
+.venv/bin/python -m sportsml.lineup_study run
+.venv/bin/python -m sportsml.lineup_study verify
+.venv/bin/python -m sportsml.lineupfeed
+.venv/bin/python -m sportsml.lineup_paper status
+```
+
+See the [performance review](research/performance.md) for rebuild timings, resource tradeoffs and checks.
+
 ## Update the website
 
 Run `.venv/bin/python -m sportsml.site` after the offline rebuild. This checks C01 input hashes and reconciles the individual and combined results before writing daily totals. Review the study text in `site/app.js` and the snapshot date and credits in `site/index.html` when updating the evidence. Publish only `index.html`, `style.css`, `app.js` and `summary.json` from `data/site/` at the root of the existing `gh-pages` branch. Keep the research files, raw data and credentials local.
@@ -71,7 +82,7 @@ Run `.venv/bin/python -m sportsml.site` after the offline rebuild. This checks C
 
 The [sportsbook collector](research/capture.md) checks The Odds API at 6:00, 6:05 and 6:50 PM Eastern while logged in and awake. The [prospective study](research/prospective.md) freezes the original four-book comparison. Additional price panels and selected player props stay separate. The provider reported the offseason. A separate [exchange sampler](research/markets.md) requests six sets of public MLB observations daily. No in-season live comparison has been verified. Both jobs require a logged-in, awake Mac.
 
-[P02](research/p02.md) freezes a separate 2027 paper forecast at the initial observation, checks the same total-bases contract five minutes later and samples it again shortly before the game. It runs on the existing MLB scheduler. The [player feed](research/playerfeed.md) collects regular-season results and PA logs, advances available player histories and reconciles grades. Credentials belong in the ignored `.secrets/` directory with mode 0700. Use owner-only files (0600) named `odds-api-key`, `baseball-api-key` and `fastball-api-key`. Keep the directory out of archives and deployments. There is no real-money execution.
+[P02](research/p02.md) freezes a separate 2027 paper forecast at the initial observation, checks the same total-bases contract five minutes later and samples it again shortly before the game. It runs on the existing MLB scheduler. The [player feed](research/playerfeed.md) collects regular-season results and PA logs, advances available player histories and reconciles grades. Credentials belong in the ignored `.secrets/` directory with mode 0700. Use owner-only files (0600) named `odds-api-key`, `baseball-api-key`, `fastball-api-key` and `sportsapi-api-key`. Keep the directory out of archives and deployments. There is no real-money execution.
 
 ## Sources
 

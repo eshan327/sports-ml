@@ -1,0 +1,156 @@
+{
+  "decision": {
+    "games": 461,
+    "raw": {
+      "14": {
+        "blocks": 5
+      },
+      "7": {
+        "blocks": 9
+      },
+      "dates": 49,
+      "mean": 0.000294527,
+      "n": 2434
+    }
+  },
+  "h18": "089e8ec2a9d3d0f01ed76fa330b5ae97f604c473012aa0991bb5dde810ea3eb6",
+  "months": {
+    "05": {
+      "after_minus_before": {
+        "14": {
+          "blocks": 3
+        },
+        "7": {
+          "blocks": 5
+        },
+        "dates": 25,
+        "mean": 0.000163184,
+        "n": 585
+      },
+      "games": 118,
+      "post_price": {
+        "14": {
+          "blocks": 3
+        },
+        "7": {
+          "blocks": 5
+        },
+        "dates": 25,
+        "mean": -0.000705295,
+        "n": 585
+      },
+      "pre": {
+        "14": {
+          "blocks": 3
+        },
+        "7": {
+          "blocks": 5
+        },
+        "dates": 25,
+        "mean": -0.000868479,
+        "n": 585
+      }
+    },
+    "06": {
+      "after_minus_before": {
+        "14": {
+          "blocks": 3
+        },
+        "7": {
+          "blocks": 4
+        },
+        "dates": 12,
+        "mean": 0.000164829,
+        "n": 173
+      },
+      "games": 44,
+      "post_price": {
+        "14": {
+          "blocks": 3
+        },
+        "7": {
+          "blocks": 4
+        },
+        "dates": 12,
+        "mean": -0.000160708,
+        "n": 173
+      },
+      "pre": {
+        "14": {
+          "blocks": 3
+        },
+        "7": {
+          "blocks": 4
+        },
+        "dates": 12,
+        "mean": -0.000325537,
+        "n": 173
+      }
+    }
+  },
+  "paired": {
+    "after_minus_before": {
+      "14": {
+        "blocks": 5
+      },
+      "7": {
+        "blocks": 8
+      },
+      "dates": 37,
+      "mean": 0.000163559,
+      "n": 758
+    },
+    "games": 162,
+    "post_price": {
+      "14": {
+        "blocks": 5
+      },
+      "7": {
+        "blocks": 8
+      },
+      "dates": 37,
+      "mean": -0.000581003,
+      "n": 758
+    },
+    "pre": {
+      "14": {
+        "blocks": 5
+      },
+      "7": {
+        "blocks": 8
+      },
+      "dates": 37,
+      "mean": -0.000744562,
+      "n": 758
+    }
+  },
+  "posted": {
+    "games": 386,
+    "raw": {
+      "14": {
+        "blocks": 5
+      },
+      "7": {
+        "blocks": 8
+      },
+      "dates": 45,
+      "mean": 0.000489071,
+      "n": 1929
+    }
+  },
+  "protocol": "1236369cc2e6bbb2b1b34a07856a78fa5a19e02b6acc23ce69df19bdab55a211",
+  "unobserved": {
+    "games": 114,
+    "raw": {
+      "14": {
+        "blocks": 5
+      },
+      "7": {
+        "blocks": 9
+      },
+      "dates": 41,
+      "mean": -0.000448593,
+      "n": 505
+    }
+  }
+}

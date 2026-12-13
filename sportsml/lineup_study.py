@@ -8,6 +8,7 @@ from pathlib import Path
 
 import duckdb
 import numpy as np
+from scipy.special import expit, logit
 from threadpoolctl import threadpool_limits
 
 from . import fetch, gradeaudit, lineupclock, opportunity, scoring, study, tbmarket
@@ -309,7 +310,7 @@ def market(ref, clock):
                 **clock[key],
             )
         )
-    return {
+    report = {
         "artifacts": artifacts,
         "restored_training": restored,
         "restored_test": len(added),
@@ -331,6 +332,45 @@ def market(ref, clock):
         },
     }
 
+    return report, test
+
+
+def price_response(test):
+    """After H18, ask if the same hindsight slot adjustment helps prices less after publication."""
+
+    def score(rows, paired_marks):
+        days = [date.fromisoformat(r["day"]).toordinal() for r in rows]
+        y = np.array([r["bases"] >= 2 for r in rows], dtype=bool)
+        adjustment = np.array([logit(r["oracle"]) - logit(r["mixture"]) for r in rows])
+        result = {"games": len({r["gid"] for r in rows})}
+        differences = {}
+        for key in ("pre", "post_price") if paired_marks else ("raw",):
+            p = np.array([r[key] for r in rows])
+            shifted = expit(logit(p) + adjustment)
+            differences[key] = loss(y, shifted) - loss(y, p)
+            result[key] = paired(days, differences[key])
+        if paired_marks:
+            result["after_minus_before"] = paired(
+                days, differences["post_price"] - differences["pre"]
+            )
+        return result
+
+    marks = [r for r in test if r["pre"] is not None and r["post_price"] is not None]
+    return study.rounded(
+        {
+            "protocol": fetch.checksum(Path("research/h18-response.md")),
+            "h18": fetch.checksum(RUN),
+            "paired": score(marks, True),
+            "months": {
+                m: score([r for r in marks if r["day"][5:7] == m], True)
+                for m in ("05", "06")
+            },
+            "decision": score(test, False),
+            "posted": score([r for r in test if r["posted"]], False),
+            "unobserved": score([r for r in test if not r["posted"]], False),
+        }
+    )
+
 
 def evaluate():
     manifest = json.loads((OUT / "manifest.json").read_bytes())
@@ -342,7 +382,7 @@ def evaluate():
     clock = json.loads(lineupclock.CLOCK.read_bytes())
     with threadpool_limits(limits=1):
         results = baseball()
-        prices = market(ref, clock)
+        prices, paired_rows = market(ref, clock)
     test = results["pooled"]["comparisons"]
     p = prices["test"]["differences"]
     tests = {
@@ -362,6 +402,7 @@ def evaluate():
         }
     )
     save(OUT / "report.json", report)
+    save(OUT / "response.json", price_response(paired_rows))
     print(
         json.dumps(
             {
@@ -389,7 +430,15 @@ def main():
         if args.action == "verify":
             if report != json.loads(RUN.read_bytes()):
                 raise ValueError("H18 differs from saved results")
-            print("Reproduced H18 forecasts, comparison scores and replay.")
+            if json.loads((OUT / "response.json").read_bytes()) != json.loads(
+                RUN.with_name("h18-response.json").read_bytes()
+            ):
+                raise ValueError(
+                    "Exploratory lineup response differs from saved results"
+                )
+            print(
+                "Reproduced H18 forecasts, comparison scores, replay and separate response diagnostic."
+            )
 
 
 if __name__ == "__main__":

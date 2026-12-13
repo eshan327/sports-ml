@@ -6,8 +6,12 @@ December 13, 2026. Use these commands from the repository root. They inspect loc
 .venv/bin/python -m sportsml.schedule report mlb
 .venv/bin/python -m sportsml.exchanges status
 .venv/bin/python -m sportsml.extra
+.venv/bin/python -m sportsml.lineupfeed
+.venv/bin/python -m sportsml.lineup_paper status
 launchctl list | grep local.sports-ml
 ```
+
+[Confirmed lineup receipts and P03](p03.md) use the same scheduled process and an independent free quota. Only the idle branch polls SportsAPI Pro. The forecast comparison reads receipts that were already present before the scheduled decision minute.
 
 ## Sportsbook coverage
 
