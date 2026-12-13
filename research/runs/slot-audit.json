@@ -1,0 +1,163 @@
+{
+  "all": {
+    "actual_slot_forecast": 0.287546987,
+    "at_risk": 43855,
+    "inferred_slot_forecast": 0.286591584,
+    "observed_continuation": 0.262250599,
+    "replaced_when_reached": 723,
+    "retention_given_reached": 0.940854058,
+    "slot_not_reached": 31631,
+    "slot_reach_rate": 0.278736746,
+    "slot_reached": 12224,
+    "starter_continued": 11501
+  },
+  "away": {
+    "actual_slot_forecast": 0.320582318,
+    "at_risk": 22773,
+    "inferred_slot_forecast": 0.319659032,
+    "observed_continuation": 0.312255741,
+    "replaced_when_reached": 408,
+    "retention_given_reached": 0.945737465,
+    "slot_not_reached": 15254,
+    "slot_reach_rate": 0.330171695,
+    "slot_reached": 7519,
+    "starter_continued": 7111
+  },
+  "before_cyclic_check": 43855,
+  "by_slot": {
+    "1": {
+      "actual_slot_forecast": 0.451477313,
+      "at_risk": 5725,
+      "inferred_slot_forecast": 0.402742764,
+      "observed_continuation": 0.478253275,
+      "replaced_when_reached": 133,
+      "retention_given_reached": 0.953674678,
+      "slot_not_reached": 2854,
+      "slot_reach_rate": 0.501484716,
+      "slot_reached": 2871,
+      "starter_continued": 2738
+    },
+    "2": {
+      "actual_slot_forecast": 0.423442826,
+      "at_risk": 5667,
+      "inferred_slot_forecast": 0.363727267,
+      "observed_continuation": 0.396682548,
+      "replaced_when_reached": 110,
+      "retention_given_reached": 0.953350297,
+      "slot_not_reached": 3309,
+      "slot_reach_rate": 0.416093171,
+      "slot_reached": 2358,
+      "starter_continued": 2248
+    },
+    "3": {
+      "actual_slot_forecast": 0.354326198,
+      "at_risk": 5506,
+      "inferred_slot_forecast": 0.333791086,
+      "observed_continuation": 0.327460952,
+      "replaced_when_reached": 100,
+      "retention_given_reached": 0.947451393,
+      "slot_not_reached": 3603,
+      "slot_reach_rate": 0.345622957,
+      "slot_reached": 1903,
+      "starter_continued": 1803
+    },
+    "4": {
+      "actual_slot_forecast": 0.281918559,
+      "at_risk": 5540,
+      "inferred_slot_forecast": 0.286034474,
+      "observed_continuation": 0.252888087,
+      "replaced_when_reached": 91,
+      "retention_given_reached": 0.939008043,
+      "slot_not_reached": 4048,
+      "slot_reach_rate": 0.269314079,
+      "slot_reached": 1492,
+      "starter_continued": 1401
+    },
+    "5": {
+      "actual_slot_forecast": 0.233850978,
+      "at_risk": 5298,
+      "inferred_slot_forecast": 0.254879723,
+      "observed_continuation": 0.208946772,
+      "replaced_when_reached": 73,
+      "retention_given_reached": 0.938135593,
+      "slot_not_reached": 4118,
+      "slot_reach_rate": 0.222725557,
+      "slot_reached": 1180,
+      "starter_continued": 1107
+    },
+    "6": {
+      "actual_slot_forecast": 0.19325547,
+      "at_risk": 4919,
+      "inferred_slot_forecast": 0.232957839,
+      "observed_continuation": 0.169343362,
+      "replaced_when_reached": 77,
+      "retention_given_reached": 0.915384615,
+      "slot_not_reached": 4009,
+      "slot_reach_rate": 0.184996951,
+      "slot_reached": 910,
+      "starter_continued": 833
+    },
+    "7": {
+      "actual_slot_forecast": 0.175321581,
+      "at_risk": 4369,
+      "inferred_slot_forecast": 0.215304637,
+      "observed_continuation": 0.141908904,
+      "replaced_when_reached": 60,
+      "retention_given_reached": 0.911764706,
+      "slot_not_reached": 3689,
+      "slot_reach_rate": 0.155642023,
+      "slot_reached": 680,
+      "starter_continued": 620
+    },
+    "8": {
+      "actual_slot_forecast": 0.170249162,
+      "at_risk": 3770,
+      "inferred_slot_forecast": 0.200509133,
+      "observed_continuation": 0.119363395,
+      "replaced_when_reached": 39,
+      "retention_given_reached": 0.920245399,
+      "slot_not_reached": 3281,
+      "slot_reach_rate": 0.129708223,
+      "slot_reached": 489,
+      "starter_continued": 450
+    },
+    "9": {
+      "actual_slot_forecast": 0.168533383,
+      "at_risk": 3061,
+      "inferred_slot_forecast": 0.191501689,
+      "observed_continuation": 0.098333878,
+      "replaced_when_reached": 40,
+      "retention_given_reached": 0.882697947,
+      "slot_not_reached": 2720,
+      "slot_reach_rate": 0.111401503,
+      "slot_reached": 341,
+      "starter_continued": 301
+    }
+  },
+  "excluded_team_order_mismatch_starts": 0,
+  "home": {
+    "actual_slot_forecast": 0.251861872,
+    "at_risk": 21082,
+    "inferred_slot_forecast": 0.250871775,
+    "observed_continuation": 0.208234513,
+    "replaced_when_reached": 315,
+    "retention_given_reached": 0.933049947,
+    "slot_not_reached": 16377,
+    "slot_reach_rate": 0.223176169,
+    "slot_reached": 4705,
+    "starter_continued": 4390
+  },
+  "sha256": {
+    "data/lineup_study/forecast-2024.npz": "09eb1fb4134c0827e70e752239e06100620a35e55eb140cb790cb355dad6419b",
+    "data/lineup_study/forecast-2025.npz": "86c94a22139a664c91ed3a5d6b9c79a852df3ca219831a7dcddb478c3c934df9",
+    "data/study/history.parquet": "36a1d20484ec956653e541a52c2ff49f78fdb79a75d352142b6027674489eac2",
+    "data/study/plays.parquet": "4bd96c9e8f9bc1eb5904d6a4736397bffd7aa65612391c1b5c9d86c07f5d6d40",
+    "data/study/pred-2024.npz": "62f0cdf78438218600660a894700c0f94d0fd462040d8f9e63cc143eb29fed5f",
+    "data/study/pred-2025.npz": "57b3b173444b5fe1005a55c72bab8687d1cf6e31fa260283c119d5d3c0387d1a"
+  },
+  "study": "D02",
+  "years": [
+    2024,
+    2025
+  ]
+}
