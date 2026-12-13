@@ -13,12 +13,13 @@ import sqlite3
 from zoneinfo import ZoneInfo
 
 DB = Path(__file__).resolve().parents[1] / "data" / "capture.sqlite3"
-SPORTS = {"mlb": "baseball_mlb", "nba": "basketball_nba"}
+SPORTS = {"mlb": "baseball_mlb"}
 EAST = ZoneInfo("America/New_York")
 SLOTS = ("18:00", "18:05", "18:50")
 MONTH_LIMIT = 100  # Per sport. Even a timeout burns its local slot.
 RESERVE = 25
 BOOKS = {"draftkings", "fanduel", "betmgm", "betrivers"}
+MARKETS = ("h2h", "spreads", "totals")
 
 
 def now():
@@ -45,7 +46,9 @@ def indexed(rows, key, rejected):
             yield k, row
 
 
-def normalize(events, sport, received):
+def normalize(events, sport, received, kind="h2h"):
+    if kind not in MARKETS:
+        raise ValueError("Unknown contract")
     pairs, rejected = [], Counter()
     for event_id, event in indexed(events, "id", rejected):
         try:
@@ -66,14 +69,27 @@ def normalize(events, sport, received):
                 rejected["other_book"] += 1
                 continue
             try:
-                market, = [m for m in book["markets"] if m["key"] == "h2h"]
+                market, = [m for m in book["markets"] if m["key"] == kind]
                 outcomes = market["outcomes"]
                 prices = {x["name"]: x["price"] for x in outcomes}
-                if (len(outcomes) != 2 or set(prices) != {home, away}
-                        or any("point" in x for x in outcomes)
+                first, second = ("Over", "Under") if kind == "totals" else (home, away)
+                if (len(outcomes) != 2 or set(prices) != {first, second}
                         or any(type(p) not in (float, int) or not math.isfinite(p)
                                or p <= 1 for p in prices.values())):
                     raise ValueError()
+                if kind == "h2h":
+                    if any("point" in x for x in outcomes):
+                        raise ValueError()
+                else:
+                    points = {x["name"]: x["point"] for x in outcomes}
+                    if any(type(x) not in (float, int) or not math.isfinite(x) or x % .5
+                           for x in points.values()):
+                        raise ValueError()
+                    line = points[first]
+                    if kind == "spreads" and line != -points[second]:
+                        raise ValueError()
+                    if kind == "totals" and (line <= 0 or line != points[second]):
+                        raise ValueError()
                 level = "market" if "last_update" in market else "book"
                 updated = parse((market if level == "market" else book)["last_update"])
             except (KeyError, TypeError, ValueError, OverflowError):
@@ -83,8 +99,9 @@ def normalize(events, sport, received):
             if not 0 <= age <= 300:
                 rejected["stale_or_future"] += 1
                 continue
-            pairs.append((event_id, start.isoformat(), home, away, name,
-                          prices[home], prices[away], updated.isoformat(), level, age))
+            pair = (event_id, start.isoformat(), home, away, name,
+                    prices[first], prices[second], updated.isoformat(), level, age)
+            pairs.append(pair if kind == "h2h" else (*pair, kind, line))
     return pairs, dict(rejected)
 
 
@@ -104,14 +121,14 @@ def fetch(path, key):
 
 def acquire(sport, key, started):
     meta = {}
-    raw, pairs = None, []
+    raw, pairs, lines = None, [], []
 
     def finish(state):
-        return dict(meta, state=state, pairs=len(pairs)), raw, pairs
+        return dict(meta, state=state, pairs=len(pairs), line_pairs=len(lines)), raw, pairs, lines
 
     for phase, path in [
         ("check", "/v4/sports/"),
-        ("odds", f"/v4/sports/{SPORTS[sport]}/odds/?regions=us&markets=h2h&oddsFormat=decimal"),
+        ("odds", f"/v4/sports/{SPORTS[sport]}/odds/?regions=us&markets={','.join(MARKETS)}&oddsFormat=decimal"),
     ]:
         sent = now()
         meta[phase] = {"path": path, "sent": sent.isoformat()}
@@ -133,20 +150,24 @@ def acquire(sport, key, started):
             return finish("clock_or_late")
         if (set(quota) != {"last", "used", "remaining"}
                 or quota["used"] + quota["remaining"] != 500
-                or quota["last"] > int(phase == "odds")):
+                or quota["last"] > (len(MARKETS) if phase == "odds" else 0)):
             return finish("unexpected_quota")
         try:
             payload = json.loads(body)
             if not isinstance(payload, list):
                 return finish("schema_error")
             if phase == "check":
-                if quota["remaining"] <= RESERVE:
+                if quota["remaining"] < RESERVE + len(MARKETS):
                     return finish("reserve_reached")
                 if not any(s["key"] == SPORTS[sport] and s["active"] is True for s in payload):
                     return finish("offseason")
             else:
                 meta["events"] = len(payload)
                 pairs, meta["rejected"] = normalize(payload, sport, received)
+                for kind in MARKETS[1:]:
+                    entries, rejected = normalize(payload, sport, received, kind)
+                    meta[kind] = dict(pairs=len(entries), rejected=rejected)
+                    lines.extend(entries)
         except (ValueError, TypeError, KeyError, RecursionError):
             return finish("schema_error")
     return finish("ok" if pairs else "no_pairs")
@@ -168,6 +189,20 @@ CREATE TABLE IF NOT EXISTS pairs (
 CREATE VIEW IF NOT EXISTS quotes AS
     SELECT sport, slot, json_extract(metadata,'$.odds.received') AS received, pairs.*
     FROM attempts JOIN receipts USING (id) JOIN pairs USING (id);
+CREATE TABLE IF NOT EXISTS lines (
+    id INTEGER REFERENCES receipts, event TEXT, scheduled TEXT, home TEXT, away TEXT,
+    book TEXT, first_decimal REAL, second_decimal REAL, updated TEXT, update_level TEXT,
+    age_seconds REAL, market TEXT, line REAL, PRIMARY KEY(id, event, book, market)
+);
+CREATE VIEW IF NOT EXISTS boards AS
+    SELECT q.*, s.line AS home_handicap, s.first_decimal AS home_cover,
+           s.second_decimal AS away_cover, s.updated AS spread_updated,
+           t.line AS total, t.first_decimal AS over_price, t.second_decimal AS under_price,
+           t.updated AS total_updated
+    FROM quotes AS q
+    JOIN lines AS s USING (id,event,scheduled,home,away,book)
+    JOIN lines AS t USING (id,event,scheduled,home,away,book)
+    WHERE s.market='spreads' AND t.market='totals' AND q.sport='mlb';
 CREATE TRIGGER IF NOT EXISTS fixed_update BEFORE UPDATE ON receipts
     BEGIN SELECT RAISE(ABORT, 'append only'); END;
 CREATE TRIGGER IF NOT EXISTS fixed_delete BEFORE DELETE ON receipts
@@ -176,6 +211,8 @@ CREATE TRIGGER IF NOT EXISTS fixed_delete BEFORE DELETE ON receipts
 
 
 def capture(sport, mode):
+    if sport not in SPORTS:
+        raise ValueError("Unsupported sport")
     started = now()
     if mode == "tick" and started.astimezone(EAST).strftime("%H:%M") not in SLOTS:
         return {"state": "not_due"}
@@ -199,11 +236,13 @@ def capture(sport, mode):
             attempt = db.execute("INSERT INTO attempts VALUES(NULL,?,?,?,?)",
                                  (sport, slot, started.isoformat(), mode)).lastrowid
 
-        meta, raw, pairs = acquire(sport, key, started)
+        meta, raw, pairs, lines = acquire(sport, key, started)
         with db:
             db.execute("INSERT INTO receipts VALUES(?,?,?)", (attempt, json.dumps(meta), raw))
             db.executemany("INSERT INTO pairs VALUES(?,?,?,?,?,?,?,?,?,?,?)",
                            ((attempt, *row) for row in pairs))
+            db.executemany("INSERT INTO lines VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                           ((attempt, *row) for row in lines))
     return dict(meta, sport=sport, slot=slot, id=attempt)
 
 
@@ -213,7 +252,8 @@ def status():
     midnight = current.astimezone(EAST).replace(hour=0, minute=0, second=0, microsecond=0)
     due = [(midnight + timedelta(days=day, hours=int(t[:2]), minutes=int(t[3:]))).astimezone(UTC)
            for day in (-1, 0, 1) for t in SLOTS]
-    result = {"utc_month": month, "limit_each": MONTH_LIMIT, "key_set": bool(os.getenv("ODDS_API_KEY"))}
+    result = {"utc_month": month, "limit_each": MONTH_LIMIT, "key_set": bool(os.getenv("ODDS_API_KEY")),
+              "key_file_present": (Path.home() / ".config/sports-ml/odds-api-key").is_file()}
     if not DB.exists():
         return dict(result, state="no_history")
     with closing(sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)) as db:

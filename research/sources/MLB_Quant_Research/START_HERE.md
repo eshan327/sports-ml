@@ -37,7 +37,6 @@ Use the chapters selectively as background material. Read the sections relevant 
 | How can we catch implementation errors cheaply? | 12_cases.md and cases.jsonl |
 | How can the research keep working on a free local setup? | 13_operations.md |
 | How do we update, compare and retire models? | 14_adaptation.md |
-| Which additional sport is worth a look if the evidence changes? | alt_soccer.md |
 | Which primary sources should we revisit? | sources.csv |
 
 The chapter files, machine-readable examples and source index are in the ZIP. The single-document edition embeds the examples and places references next to the relevant discussion. No live credentials, downloaded proprietary datasets, picks, or claimed PnL are included.

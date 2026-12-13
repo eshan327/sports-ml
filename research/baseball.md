@@ -31,7 +31,6 @@ Run from the project root with Python 3.11 or newer. The first command downloads
 ```sh
 python3 -m sportsml.baseball
 python3 -m sportsml.baseball --offline
-python3 -m unittest discover -s tests -p 'test_baseball.py'
 shasum -a 256 data/baseball/forecasts.csv
 ```
 

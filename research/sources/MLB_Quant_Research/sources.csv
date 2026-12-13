@@ -5,7 +5,6 @@ arxiv.org,confidence sequences,https://arxiv.org/abs/1810.08240,09_inference.md,
 arxiv.org,Comparing Sequential Forecasters,https://arxiv.org/abs/2110.00115,09_inference.md | 14_adaptation.md,2026-12-13
 arxiv.org,Online logistic recalibration research,https://arxiv.org/abs/2110.06866,14_adaptation.md,2026-12-13
 arxiv.org,A Bayesian analysis of the times-through-order penalty,https://arxiv.org/abs/2210.06724,07_baseball_models.md,2026-12-13
-arxiv.org,Kaunitz and colleagues,https://arxiv.org/pdf/1710.02824,10_economics.md | 11_reading.md,2026-12-13
 arxiv.org,open paper,https://arxiv.org/pdf/2306.01740,11_reading.md,2026-12-13
 assets.kalshi.com,Kalshi developer agreement,https://assets.kalshi.com/Kalshi-Developer-Agreement.pdf,04_contracts.md,2026-12-13
 baseballapi.net,Baseball Data API,https://baseballapi.net/,03_baseball.md,2026-12-13
@@ -27,17 +26,12 @@ docs.astral.sh,uv's locking guide,https://docs.astral.sh/uv/concepts/projects/sy
 docs.github.com,GitHub Actions,https://docs.github.com/en/actions/how-tos/troubleshoot-workflows,13_operations.md,2026-12-13
 docs.github.com,current included compute and storage,https://docs.github.com/en/billing/concepts/product-billing/github-actions,13_operations.md,2026-12-13
 docs.github.com,revoke or rotate it first,https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret,13_operations.md,2026-12-13
-doi.org,"Elaad, Reade and Singleton (2020)",https://doi.org/10.1016/j.frl.2019.09.006,11_reading.md | alt_soccer.md,2026-12-13
 doi.org,Clegg and Cartlidge (2025),https://doi.org/10.1016/j.ijforecast.2024.06.012,11_reading.md,2026-12-13
-doi.org,"Hegarty and Whelan, International Journal of Forecasting, 2025",https://doi.org/10.1016/j.ijforecast.2024.06.013,alt_soccer.md,2026-12-13
-doi.org,Dixon and Coles,https://doi.org/10.1111/1467-9876.00065,alt_soccer.md,2026-12-13
 doi.org,"Clarke, Kovalchik and Ingram",https://doi.org/10.11648/j.ajss.20170506.12,06_pricing.md,2026-12-13
 doi.org,Callahan and coauthors,https://doi.org/10.1175/BAMS-D-22-0235.1,08_hypotheses.md,2026-12-13
-doi.org,Winkelmann and colleagues (2024),https://doi.org/10.1177/15270025231204997,11_reading.md,2026-12-13
 doi.org,"follow-up, published online in December 2025",https://doi.org/10.1177/15586235251394815,11_reading.md,2026-12-13
 doi.org,"Simon, Management Science 2024",https://doi.org/10.1287/mnsc.2022.00456,00_selection.md | 11_reading.md,2026-12-13
 doi.org,Research on MLB reliever fatigue,https://doi.org/10.1515/jqas-2018-0007,07_baseball_models.md,2026-12-13
-doi.org,prediction dataset,https://doi.org/10.5281/zenodo.23683501,alt_soccer.md,2026-12-13
 duckdb.org,DuckDB's concurrency documentation,https://duckdb.org/docs/stable/connect/concurrency,13_operations.md,2026-12-13
 duckdb.org,DuckDB ASOF reference,https://duckdb.org/docs/stable/sql/query_syntax/from,05_replay.md,2026-12-13
 fastballapi.com,FastballAPI,https://fastballapi.com/,03_baseball.md,2026-12-13
@@ -46,22 +40,14 @@ fastballapi.com,game list,https://fastballapi.com/docs/get-games,03_baseball.md,
 fastballapi.com,injuries,https://fastballapi.com/docs/get-injuries,03_baseball.md,2026-12-13
 fastballapi.com,schedule,https://fastballapi.com/docs/get-schedule,03_baseball.md,2026-12-13
 fastballapi.com,terms,https://fastballapi.com/terms,03_baseball.md,2026-12-13
-football-data.co.uk,usage policy,https://football-data.co.uk/contact.php,02_odds.md,2026-12-13
-football-data.co.uk,The provider,https://football-data.co.uk/data.php,alt_soccer.md,2026-12-13
-football-data.co.uk,European downloads,https://football-data.co.uk/downloadm.php,alt_soccer.md,2026-12-13
-football-data.co.uk,fixture page,https://football-data.co.uk/matches.php,alt_soccer.md,2026-12-13
-football-data.co.uk,field dictionary,https://football-data.co.uk/notes.txt,alt_soccer.md,2026-12-13
 github.com,README,https://github.com/ArnavSaraogi/mlb-odds-scraper,02_odds.md,2026-12-13
 github.com,Arnav Saraogi’s GitHub release,https://github.com/ArnavSaraogi/mlb-odds-scraper/releases/tag/dataset,02_odds.md,2026-12-13
 github.com,Chadwick Register,https://github.com/chadwickbureau/register,03_baseball.md,2026-12-13
 github.com,Chadwick Register,https://github.com/chadwickbureau/register/blob/master/README.md,03_baseball.md,2026-12-13
-github.com,Hudl StatsBomb Open Data,https://github.com/hudl/open-data,alt_soccer.md,2026-12-13
 github.com,pybaseball,https://github.com/jldbc/pybaseball,03_baseball.md,2026-12-13
 github.com,worked examples,https://github.com/marcoblume/pinnacle.data,02_odds.md,2026-12-13
-github.com,OpenFootball,https://github.com/openfootball/football.json,alt_soccer.md,2026-12-13
 github.com,SportsDataverse model archives,https://github.com/sportsdataverse/baseballr-data,03_baseball.md,2026-12-13
 github.com,data-use policy,https://github.com/sportsdataverse/sportsdataverse-data/blob/main/DATA-USE.md,03_baseball.md,2026-12-13
-github.com,repository's caveats,https://github.com/tipsaudit/track-record-public/blob/main/datasets/README.md,alt_soccer.md,2026-12-13
 herbie.readthedocs.io,Herbie's HRRR example,https://herbie.readthedocs.io/en/2024.3.0/user_guide/_model_notebooks/hrrr.html,03_baseball.md,2026-12-13
 herbie.readthedocs.io,check grid-relative versus earth-relative winds,https://herbie.readthedocs.io/en/2026.9.2/user_guide/tutorial/wgrib2-wrapper.html,03_baseball.md,2026-12-13
 herbie.readthedocs.io,field-selection tutorial,https://herbie.readthedocs.io/en/stable/user_guide/tutorial/intro.html,03_baseball.md,2026-12-13
@@ -119,31 +105,24 @@ sqlite.org,SQLite online backup API,https://sqlite.org/backup.html,13_operations
 sqlite.org,SQLite WAL,https://sqlite.org/wal.html,13_operations.md,2026-12-13
 stat.uw.edu,proper forecast scoring,https://stat.uw.edu/research/tech-reports/probabilistic-forecasts-calibration-and-sharpness,09_inference.md,2026-12-13
 support.apple.com,macOS Battery options,https://support.apple.com/guide/mac-help/set-sleep-and-wake-settings-mchle41a6ccd/mac,13_operations.md,2026-12-13
-the-odds-api.com,Starter plan,https://the-odds-api.com/,02_odds.md | alt_soccer.md,2026-12-13
+the-odds-api.com,Starter plan,https://the-odds-api.com/,02_odds.md,2026-12-13
 the-odds-api.com,historical snapshots,https://the-odds-api.com/historical-odds-data/,02_odds.md,2026-12-13
-the-odds-api.com,current odds billing,https://the-odds-api.com/liveapi/guides/v4/,alt_soccer.md,2026-12-13
 the-odds-api.com,v4 reference,https://the-odds-api.com/liveapi/guides/v4/index.html,02_odds.md,2026-12-13
 the-odds-api.com,FAQ,https://the-odds-api.com/manage/faqs.html,02_odds.md,2026-12-13
 the-odds-api.com,market list,https://the-odds-api.com/sports-odds-data/betting-markets.html,02_odds.md,2026-12-13
 the-odds-api.com,book directory,https://the-odds-api.com/sports-odds-data/bookmaker-apis.html,02_odds.md,2026-12-13
-the-odds-api.com,The Odds API's EPL guide,https://the-odds-api.com/sports-odds-data/epl-odds,alt_soccer.md,2026-12-13
 the-odds-api.com,The Odds API refresh guide,https://the-odds-api.com/sports-odds-data/update-intervals.html,02_odds.md,2026-12-13
 the-odds-api.com,The Odds API,https://the-odds-api.com/sports/mlb-odds.html,00_selection.md | 01_opportunity.md | 02_odds.md,2026-12-13
 the-odds-api.com,current NBA prices,https://the-odds-api.com/sports/nba-odds.html,00_selection.md,2026-12-13
 the-odds-api.com,usage terms,https://the-odds-api.com/terms-and-conditions.html,01_opportunity.md | 02_odds.md,2026-12-13
 theoddsgap.com,The Odds Gap’s free week,https://theoddsgap.com/data/answers/free-historical-odds-data,02_odds.md,2026-12-13
-tipsaudit.com,TipsAudit,https://tipsaudit.com/data,alt_soccer.md,2026-12-13
 uscode.house.gov,statute,https://uscode.house.gov/us/usc/t26/s165/,01_opportunity.md | 10_economics.md,2026-12-13
 www.balldontlie.io,terms,https://www.balldontlie.io/terms.html,01_opportunity.md | 03_baseball.md,2026-12-13
-www.football-data.co.uk,Football-Data,https://www.football-data.co.uk/data.php,00_selection.md | 02_odds.md,2026-12-13
-www.football-data.co.uk,column notes,https://www.football-data.co.uk/notes.txt,02_odds.md,2026-12-13
 www.gamblingcommission.gov.uk,British Gambling Commission’s operator study,https://www.gamblingcommission.gov.uk/blog/post/commercial-restrictions-by-betting-operators,10_economics.md,2026-12-13
 www.govinfo.gov,Fourth Circuit's November 2026 decision,https://www.govinfo.gov/content/pkg/USCOURTS-ca4-25-01892/pdf/USCOURTS-ca4-25-01892-0.pdf,04_contracts.md,2026-12-13
 www.irs.gov,IRS guidance,https://www.irs.gov/publications/p529,01_opportunity.md | 10_economics.md,2026-12-13
 www.irs.gov,IRS Topic 419,https://www.irs.gov/taxtopics/tc419,10_economics.md,2026-12-13
 www.kaggle.com,"Archangel0x01, MLB Sportsbook Odds and Results",https://www.kaggle.com/archangel0x01/mlb-sportsbook-odds-and-results,02_odds.md,2026-12-13
-www.karlwhelan.com,author manuscript,https://www.karlwhelan.com/Papers/IJF.pdf,alt_soccer.md,2026-12-13
-www.karlwhelan.com,Hegarty and Whelan’s analysis of expected betting losses,https://www.karlwhelan.com/Papers/Overround.pdf,11_reading.md,2026-12-13
 www.mdgaming.com,Maryland's catalog and licensees,https://www.mdgaming.com/maryland-sports-wagering/,04_contracts.md,2026-12-13
 www.mlb.com,MLB's glossary,https://www.mlb.com/glossary,04_contracts.md,2026-12-13
 www.mlb.com,regular-season extra-inning runner,https://www.mlb.com/glossary/rules/designated-runner,07_baseball_models.md,2026-12-13

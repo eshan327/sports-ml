@@ -1,0 +1,324 @@
+{
+  "credit": "SmartStake (2026). SmartStake MLB Lineup Reactions. CC BY 4.0. Filtered paired quotes, removed margin and aggregated game changes.",
+  "source": "https://huggingface.co/datasets/SmartStake/mlb-lineup-reactions/tree/94c5b194a8d12c7f3a560a7c9569c28c7524d019",
+  "sha256": {
+    "2026-03": "5243c5ff693964ade65d639ec9236ed299e9305f69449ad6b50d47c7c6a1d46a",
+    "2026-04": "da3a0bf675b824a33d31e126501c1144a904e4cca5cc371bcd7824bf3f8ec734",
+    "2026-05": "5a82e54d23291081cab38bbc0a970b62cb7782438b6b7554ce410f7f51ede508",
+    "2026-06": "234674dc77dfbd2098f7c8237dfcaf243cb24a472bd5eaf758d34f6ee35016d1",
+    "2026-07": "d4c4cdf4491b0a5bcbd088bd34d0b9389f776b25fc238f5f6928ca24e2b98e13"
+  },
+  "protocol": "55621b5a3cc4c48a86fa880d16c73a12d719400df06c5653934286c4a30dad57",
+  "panels_sha256": "317be0439a4bdbd7ca063edf62a1eeb7dd41a269ba7c3b31803e98d88a6734fe",
+  "flow": {
+    "games": 1321,
+    "posts": 2456,
+    "post_game_links": 2624,
+    "ambiguous_posts": 148,
+    "quarantined_games": 192,
+    "near_posts_games": 412,
+    "chosen_games": 717,
+    "rows": 85030536,
+    "players_by_game": 10361,
+    "games_with_ticks": 710,
+    "mark_states": {
+      "lead": {
+        "missing": 8910,
+        "alternate": 956,
+        "ok": 358,
+        "asynchronous": 137
+      },
+      "before": {
+        "missing": 8928,
+        "alternate": 1018,
+        "ok": 331,
+        "asynchronous": 84
+      },
+      "after": {
+        "alternate": 2998,
+        "missing": 5993,
+        "asynchronous": 322,
+        "ok": 1047,
+        "margin": 1
+      },
+      "late": {
+        "missing": 8309,
+        "alternate": 1419,
+        "asynchronous": 184,
+        "ok": 449
+      },
+      "end": {
+        "missing": 8405,
+        "alternate": 1329,
+        "asynchronous": 158,
+        "ok": 469
+      }
+    }
+  },
+  "primary": {
+    "players_by_game": 9,
+    "games": 4,
+    "days": 4,
+    "means": {
+      "prior": 0.005089214203505152,
+      "post": 0.010913286320046879,
+      "excess": 0.005824072116541727,
+      "large_prior": 0.25,
+      "large_post": 0.375
+    },
+    "intervals": {
+      "prior": [
+        0.0,
+        0.010178428407010304
+      ],
+      "post": [
+        0.002554097946309543,
+        0.020798344686157544
+      ],
+      "excess": [
+        -0.0009715683142368647,
+        0.01261971254732032
+      ],
+      "large_prior": [
+        0.0,
+        0.75
+      ],
+      "large_post": [
+        0.0,
+        0.75
+      ]
+    }
+  },
+  "early": {
+    "players_by_game": 8,
+    "games": 3,
+    "days": 3,
+    "means": {
+      "prior": 0.003285093105145983,
+      "post": 0.011698234803359528,
+      "excess": 0.008413141698213547,
+      "large_prior": 0.0,
+      "large_post": 0.5
+    },
+    "intervals": {
+      "prior": [
+        0.0,
+        0.009855279315437948
+      ],
+      "post": [
+        0.0,
+        0.024878312624840415
+      ],
+      "excess": [
+        0.0,
+        0.015023033309402467
+      ],
+      "large_prior": [
+        0.0,
+        0.0
+      ],
+      "large_post": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "later": {
+    "players_by_game": 1,
+    "games": 1,
+    "days": 1,
+    "means": {
+      "prior": 0.01050157749858266,
+      "post": 0.00855844087010893,
+      "excess": -0.0019431366284737295,
+      "large_prior": 1.0,
+      "large_post": 0.0
+    }
+  },
+  "late_control": {
+    "players_by_game": 0,
+    "games": 0,
+    "days": 0
+  },
+  "persistence": {
+    "players_by_game": 2,
+    "games": 1,
+    "days": 1,
+    "means": {
+      "half_preserved": 1.0,
+      "follow_mark": -0.06545479460734072,
+      "fade_mark": -0.06545479460734077
+    }
+  },
+  "large_moves": 3,
+  "missing_end": 1,
+  "h07b": {
+    "observed": {
+      "games": 717,
+      "days": 94,
+      "means": {
+        "pre": 0.9232914923291492,
+        "post": 0.9218967921896792,
+        "next": 0.9372384937238494,
+        "late": 0.9442119944211994,
+        "post_less_pre": -0.001394700139470014,
+        "post_less_late": -0.022315202231520222
+      },
+      "intervals": {
+        "pre": [
+          0.8928571428571429,
+          0.9497206703910615
+        ],
+        "post": [
+          0.8899858956276445,
+          0.9517241379310345
+        ],
+        "next": [
+          0.9105113636363636,
+          0.9605978260869565
+        ],
+        "late": [
+          0.9212376933895922,
+          0.9660537482319661
+        ],
+        "post_less_pre": [
+          -0.019498607242339833,
+          0.015313935681470138
+        ],
+        "post_less_late": [
+          -0.04054054054054054,
+          -0.004366812227074236
+        ]
+      },
+      "game_counts": {
+        "pre": 662,
+        "post": 661,
+        "next": 672,
+        "late": 677
+      },
+      "player_game_counts": {
+        "pre": 3606,
+        "post": 4034,
+        "next": 3684,
+        "late": 3653
+      }
+    },
+    "revisions": {
+      "games": 717,
+      "days": 94,
+      "means": {
+        "pre": 0.03207810320781032,
+        "post": 0.21199442119944212,
+        "next": 0.10320781032078104,
+        "late": 0.05439330543933055,
+        "post_less_pre": 0.1799163179916318,
+        "post_less_late": 0.15760111576011157
+      },
+      "intervals": {
+        "pre": [
+          0.020202020202020204,
+          0.0444743935309973
+        ],
+        "post": [
+          0.17790530846484937,
+          0.24680306905370844
+        ],
+        "next": [
+          0.08050847457627118,
+          0.12533692722371967
+        ],
+        "late": [
+          0.03863298662704309,
+          0.07093184979137691
+        ],
+        "post_less_pre": [
+          0.14701378254211334,
+          0.21473951715374842
+        ],
+        "post_less_late": [
+          0.12239221140472879,
+          0.1934566145092461
+        ]
+      },
+      "game_counts": {
+        "pre": 23,
+        "post": 152,
+        "next": 74,
+        "late": 39
+      },
+      "player_game_counts": {
+        "pre": 39,
+        "post": 260,
+        "next": 106,
+        "late": 45
+      }
+    },
+    "movers": 260,
+    "comparable": {
+      "games": 717,
+      "days": 94,
+      "means": {
+        "pre": 0.9177126917712691,
+        "post": 0.9121338912133892,
+        "next": 0.9302649930264993,
+        "late": 0.9344490934449093,
+        "post_less_pre": -0.005578800557880056,
+        "post_less_late": -0.022315202231520222
+      },
+      "intervals": {
+        "pre": [
+          0.8860182370820668,
+          0.9461426491994177
+        ],
+        "post": [
+          0.8776881720430108,
+          0.944743935309973
+        ],
+        "next": [
+          0.9017735334242838,
+          0.9555555555555556
+        ],
+        "late": [
+          0.908344733242134,
+          0.9593837535014006
+        ],
+        "post_less_pre": [
+          -0.021156558533145273,
+          0.009271523178807948
+        ],
+        "post_less_late": [
+          -0.04246575342465753,
+          -0.0014265335235378032
+        ]
+      },
+      "game_counts": {
+        "pre": 658,
+        "post": 654,
+        "next": 667,
+        "late": 670
+      },
+      "player_game_counts": {
+        "pre": 3405,
+        "post": 3364,
+        "next": 3259,
+        "late": 3294
+      }
+    },
+    "retained_count": 63,
+    "missing_end": 180,
+    "persistence": {
+      "players_by_game": 80,
+      "games": 60,
+      "days": 47,
+      "means": {
+        "half_preserved": 0.7791666666666667
+      },
+      "intervals": {
+        "half_preserved": [
+          0.6798245614035088,
+          0.8703703703703703
+        ]
+      }
+    }
+  }
+}

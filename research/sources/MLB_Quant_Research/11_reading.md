@@ -26,25 +26,7 @@ Then run a different test with information available in real time. For example, 
 
 Simon’s [follow-up, published online in December 2025](https://doi.org/10.1177/15586235251394815), studies three books in the NFL, NBA and NHL from 2019 through 2023. The public abstract reports negative serial dependence in all three and stronger weekday forecast improvement in the NBA, with little indication of broad probability miscalibration. This supports testing the price dynamics elsewhere. It provides no independent estimate of the MLB rule’s future ROI.
 
-## Four checks before interpreting profit
-
-### Does another bookmaker contain genuinely incremental information?
-
-[Elaad, Reade and Singleton (2020)](https://doi.org/10.1016/j.frl.2019.09.006) study 51 bookmakers across more than 16,000 English soccer matches. They find generally unbiased market forecasts alongside evidence that individual books underuse competitors’ prices. Their [accepted manuscript](https://centaur.reading.ac.uk/86111/1/betting_efficiency_elaad_reade_singleton.pdf) motivates a direct comparison. Forecast the game using the target price alone, then add a consensus excluding the target, then add the proposed feature. If the second step captures the gain, credit the price comparison. If multiple brands mirror one underlying feed, repeat the exercise holding out that whole group.
-
-### Is the margin being allocated correctly?
-
-[Hegarty and Whelan’s analysis of expected betting losses](https://www.karlwhelan.com/Papers/Overround.pdf) explains when proportional normalization works. If the sum of inverse decimal odds is S, a common expected loss rate of 1 − 1/S follows under equal expected returns across all sides. If longshots bear larger margins, the equally weighted mean loss across offered selections can be materially higher. The authors illustrate the difference with soccer and tennis. Their estimand differs from a bookmaker’s dollar-weighted hold. For the project, test within probability bands and vary the method of removing margin. Always settle simulated returns at the original payout.
-
-### Are the best-looking historical prices available?
-
-[Kaunitz, Zhong and Kreiner’s soccer field study](https://arxiv.org/pdf/1710.02824) reports that roughly 30% of favorable dashboard prices had changed on the book’s site when checked. It also describes account restrictions. The authors simulated randomly discarding opportunities. That exercise can understate the damage if larger apparent errors disappear fastest. Estimate survival by initial discrepancy and time since the last update.
-
-The preprint’s Table 1 reports 265 actual bets, $957.50 profit and 8.5% return. At the stated $50 per bet, the first two figures imply about 7.23% on turnover. Limits might have changed actual amounts. The summary alone does not reconcile the denominator. Keep requested stake, accepted stake and net settlement distinct in any empirical account.
-
-### Could the winner have emerged from selection or one bad row?
-
-[Winkelmann and colleagues (2024)](https://doi.org/10.1177/15270025231204997) combine simulations with fourteen soccer seasons. Isolated seasonal effects can appear under efficiency and fail to persist. Replay the entire model and threshold selection procedure under a plausible null, drawing one result per game shared across all competing rules. Compare the **best** simulated performance with the selected result.
+## Checks before interpreting profit
 
 [Clegg and Cartlidge (2025)](https://doi.org/10.1016/j.ijforecast.2024.06.012) reproduced a tennis study’s findings before identifying one erroneous long-odds winner. Most reported profits vanished after correction. One strategy remained significant in the original evaluation period and earned no further profits in their later extension. Their [open paper](https://arxiv.org/pdf/2306.01740) makes an excellent audit template. Rank observations by contribution to total profit, verify the largest against independent records, report results with each influential game removed in turn, and preserve the unedited result alongside any corrections.
 

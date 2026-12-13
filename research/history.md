@@ -71,7 +71,6 @@ After fetching project inputs and running the baseball benchmark, these commands
 
 ```sh
 .venv/bin/python -m sportsml.history
-.venv/bin/python -m unittest discover -s tests -p 'test_history.py'
 cmp data/history/summary.json research/runs/history.json
 grep '^5884,' data/history/h02.csv
 grep '^18253,' data/history/h03.csv

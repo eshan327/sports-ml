@@ -180,7 +180,9 @@ def solve(matrix, vector):
 
 def fit(training, width, feature_fn=features):
     data = [(feature_fn(r)[:width], r["y"]) for r in training]
-    beta = [0.0, 1.0, 0.0, 0.0][:width]
+    beta = [0.0] * width
+    if width > 1:
+        beta[1] = 1.0
     for _ in range(25):
         grad = [0.0] * width
         info = [[0.0] * width for _ in range(width)]

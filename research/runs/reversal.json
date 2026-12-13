@@ -1,0 +1,263 @@
+{
+  "archive": "https://raw.githubusercontent.com/marcoblume/pinnacle.data/ae883e4cdc5eac7418b2b3c86d383205b1cdbe2c/data/MLB2016.rda",
+  "audit": {
+    "2016": {
+      "doubleheader": 28,
+      "games": 2462,
+      "games_with_prestart_rows": 2398,
+      "identity": 1,
+      "last_lead_410_to_430": 2095,
+      "last_lead_at_most_150": 2,
+      "median_last_lead_minutes": 421.083525,
+      "outside_regular_season": 35,
+      "rows": 241039,
+      "rows_at_or_after_start": 38
+    },
+    "2026": {
+      "duplicate_matchup": 73,
+      "kept": 390,
+      "raw_ids": 565,
+      "raw_rows": 149734016,
+      "schedule_changed": 100,
+      "unknown_team": 2
+    }
+  },
+  "periods": {
+    "2016_early": {
+      "diagnostics": {
+        "separated": {
+          "days": 0,
+          "mean": null,
+          "n": 0
+        },
+        "shared": {
+          "days": 0,
+          "mean": null,
+          "n": 0
+        }
+      },
+      "entered": 0,
+      "games": 1171,
+      "intentions": {
+        "unavailable": 1171
+      },
+      "labels": {},
+      "mark_value": {
+        "days": 0,
+        "mean": null,
+        "n": 0
+      },
+      "paired_difference": {
+        "days": 0,
+        "mean": null,
+        "n": 0
+      },
+      "policies": {
+        "fade_net": {
+          "after_cost": {
+            "days": 0,
+            "mean": null,
+            "n": 0
+          },
+          "roi": {
+            "days": 0,
+            "mean": null,
+            "n": 0
+          },
+          "total": 0
+        },
+        "follow_net": {
+          "after_cost": {
+            "days": 0,
+            "mean": null,
+            "n": 0
+          },
+          "roi": {
+            "days": 0,
+            "mean": null,
+            "n": 0
+          },
+          "total": 0
+        }
+      },
+      "status": {
+        "unavailable": 1171
+      }
+    },
+    "2016_late": {
+      "diagnostics": {
+        "separated": {
+          "days": 0,
+          "mean": null,
+          "n": 0
+        },
+        "shared": {
+          "days": 0,
+          "mean": null,
+          "n": 0
+        }
+      },
+      "entered": 0,
+      "games": 1227,
+      "intentions": {
+        "unavailable": 1227
+      },
+      "labels": {},
+      "mark_value": {
+        "days": 0,
+        "mean": null,
+        "n": 0
+      },
+      "paired_difference": {
+        "days": 0,
+        "mean": null,
+        "n": 0
+      },
+      "policies": {
+        "fade_net": {
+          "after_cost": {
+            "days": 0,
+            "mean": null,
+            "n": 0
+          },
+          "roi": {
+            "days": 0,
+            "mean": null,
+            "n": 0
+          },
+          "total": 0
+        },
+        "follow_net": {
+          "after_cost": {
+            "days": 0,
+            "mean": null,
+            "n": 0
+          },
+          "roi": {
+            "days": 0,
+            "mean": null,
+            "n": 0
+          },
+          "total": 0
+        }
+      },
+      "status": {
+        "unavailable": 1227
+      }
+    },
+    "2026": {
+      "diagnostics": {
+        "separated": {
+          "day_bootstrap_95": [
+            -0.002779996371674987,
+            0.0012687736543704753
+          ],
+          "days": 12,
+          "mean": -0.0005618328040421597,
+          "n": 18,
+          "reversal_fraction": 0.3333333333333333,
+          "unchanged_fraction": 0.16666666666666666
+        },
+        "shared": {
+          "day_bootstrap_95": [
+            -0.002948852390179642,
+            0.0016877104389543408
+          ],
+          "days": 12,
+          "mean": -0.00029556119060062454,
+          "n": 18,
+          "reversal_fraction": 0.4444444444444444,
+          "unchanged_fraction": 0.05555555555555555
+        }
+      },
+      "entered": 20,
+      "games": 390,
+      "intentions": {
+        "away": 14,
+        "home": 8,
+        "small": 279,
+        "unavailable": 89
+      },
+      "labels": {
+        "matched": 19,
+        "nonstandard_finish": 1
+      },
+      "mark_value": {
+        "day_bootstrap_95": [
+          -0.027104002630318813,
+          -0.017617211663675136
+        ],
+        "days": 12,
+        "mean": -0.021820163248175276,
+        "n": 18
+      },
+      "paired_difference": {
+        "day_bootstrap_95": [
+          -1.0245526315789473,
+          1.1263777777777777
+        ],
+        "days": 13,
+        "mean": 0.03523684210526316,
+        "n": 19
+      },
+      "policies": {
+        "fade_net": {
+          "after_cost": {
+            "day_bootstrap_95": [
+              -0.54655,
+              0.6084214285714286
+            ],
+            "days": 13,
+            "mean": 0.03315789473684209,
+            "n": 19
+          },
+          "roi": {
+            "day_bootstrap_95": [
+              -0.53655,
+              0.6184214285714286
+            ],
+            "days": 13,
+            "mean": 0.043157894736842096,
+            "n": 19
+          },
+          "total": 0.8199999999999998
+        },
+        "follow_net": {
+          "after_cost": {
+            "day_bootstrap_95": [
+              -0.5118,
+              0.4872368421052632
+            ],
+            "days": 13,
+            "mean": -0.002078947368421069,
+            "n": 19
+          },
+          "roi": {
+            "day_bootstrap_95": [
+              -0.5017999999999999,
+              0.49723684210526314
+            ],
+            "days": 13,
+            "mean": 0.00792105263157894,
+            "n": 19
+          },
+          "total": 0.15049999999999986
+        }
+      },
+      "status": {
+        "arrival_deleted": 2,
+        "entered": 20,
+        "small": 279,
+        "unavailable": 89
+      }
+    }
+  },
+  "sha256": {
+    "data/baseball/forecasts.csv": "8c9e490cab8bdf2e10932e7ab033fe45a54d7d474c80e3f14d081fcf52582e0c",
+    "data/reversal/MLB2016.rda": "eb711be4464e599e56d98f834b9720417ac566391bbf1a1b664b8ca68aad84c9",
+    "data/reversal/games.jsonl": "7e65fa820ee29a05fcc13261676bb58d10e5339975b40944cbdc0ffb0ee9ef16",
+    "research/price-inputs.json": "0bb9e7dccbc20960fc49e7566d14a524a5a1fba28abc084186ad6d1d28dfe004",
+    "research/protocol-v9.md": "25ccd5305f496fa8584f0ee0251a78270a67a4a87d8b08c7072454a2d3981050",
+    "sportsml/pinnacle.R": "eccf964ff3619cbe9cd5d813b90683fb718d73efb0e07677801507dc8c63af7d"
+  }
+}

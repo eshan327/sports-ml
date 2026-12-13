@@ -1,0 +1,291 @@
+{
+  "credit": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+  "source": "https://huggingface.co/datasets/SmartStake/mlb-player-props/tree/7cedfd3fe29f2de4f675039410a48160739323fc",
+  "attribution": "SmartStake (2026), MLB Player Prop Odds and Results and MLB Lineup Reactions, CC BY 4.0. Matched player, price and result summaries.",
+  "sha256": {
+    "mon=2026-03/part-000.parquet": "c1058237807fbd39306a3b5091460cf4c02e63948e457e3c0a2a3b1aa4e0fba3",
+    "mon=2026-04/part-000.parquet": "d3eb5e15fa0309ea5b1e698daf40d32d9f6376b0600eb60a07451a12668ceebd",
+    "mon=2026-04/part-001.parquet": "af9938e78c3bf9ee5cda96cd646da7671e547bfbf1763f3c14c8ef53bdd97aad",
+    "mon=2026-04/part-002.parquet": "aab964eb77b573a3f1552ae89b0e9447fd9bb8b342370d2578f51c3ebabfa2b4",
+    "mon=2026-04/part-003.parquet": "e96441885d057603d4b88ede94e676a3d4cbe56e720b370a3d094e59327f4b92",
+    "mon=2026-04/part-004.parquet": "69b645f171c5824ae8f2f5cc6a24b652a7436d7d6a805b0b0b70310080c33188",
+    "mon=2026-05/part-000.parquet": "89ae9088c8e9b4c5c836dea3c7b974bb88c09b88448d69273f2aa28dcbaaa24f",
+    "mon=2026-05/part-001.parquet": "f501494c33f392d741a249a9b2343a9541fd2670ecd9856612d92586ab5c8dce",
+    "mon=2026-05/part-002.parquet": "e30429626ff7a67de411747e1aa71a1831ed2f6b00cebdf187a339d6fdc4cdd1",
+    "mon=2026-05/part-003.parquet": "cf3d3e6d53bff65265e81463cb9d5d57a27017d691ded4fe285bdc3896dd8dd1",
+    "mon=2026-05/part-004.parquet": "1e977f189be9d0e3c1cc080db71fb21d259d2f67376d864302ef7c8aef33a5bf",
+    "mon=2026-05/part-005.parquet": "76b125153f7fa69bdcabd454d7160dc1df0fcd8f239aabc76e9160c081e41949",
+    "mon=2026-05/part-006.parquet": "a4e6015c7eb73b6e55120d5d3ed4ed99743ca217b4d81b72c5503c09b7dcf016",
+    "mon=2026-06/part-000.parquet": "616dccd4e06c3138942236eed2531ade8db7d13c93f5f6babca504be40aba7d6",
+    "mon=2026-06/part-001.parquet": "dc9c09351caf0976bbc46990713a8c37c62ed14a42fdea71202fb9ada827bb74",
+    "mon=2026-06/part-002.parquet": "1b5db24a71e7a237f2f76bab0bbb619602b0693cac801766b13e2ac90562c37c",
+    "mon=2026-06/part-003.parquet": "c9e1138e9b4776fbe635b4bde94fa6bf01ea09e3a35f553fa706b2e3d545ebd1"
+  },
+  "retro": "https://www.retrosheet.org/downloads/2026/2026csvs.zip",
+  "retro_sha256": "6d63c69145d9bb09c61299c18c2db3b14d8bb9cf8ff57350c81729ff24d68ed5",
+  "protocol": "da46764b6d6c9c4772ffb9ff2613fc604e5ef858b054c989937e782107fe35b1",
+  "h07b_sha256": "317be0439a4bdbd7ca063edf62a1eeb7dd41a269ba7c3b31803e98d88a6734fe",
+  "schedule_sha256": "0bfa4128fd262cc628843e46dc60b4790e8a68c7e303e306a6452bc4fd5b2f36",
+  "events_sha256": "6cdb4b5e60627fa1c38218da9da2e8e083715cbffbc46129481014febcd32f81",
+  "archive_rows": 582421320,
+  "all_movers": 260,
+  "outside_sample": 51,
+  "eligible": {
+    "positions": 209,
+    "games": 124,
+    "dates": 58
+  },
+  "aligned": {
+    "positions": 104,
+    "games": 60,
+    "dates": 33
+  },
+  "status": {
+    "ambiguous_start": 70,
+    "no_contract": 34,
+    "graded": 98,
+    "roster_unmatched": 1,
+    "missing_result": 3,
+    "conflicting_grade": 2,
+    "ambiguous_fixture": 1
+  },
+  "over_at_trigger": {
+    "positions": 98,
+    "games": 57,
+    "dates": 31,
+    "mean": -0.09515766459183675,
+    "date_ci95": [
+      -0.33759195445454543,
+      0.13601005530120483
+    ],
+    "ungraded": 6,
+    "net": -9.325451130000001,
+    "net_after_cost": -10.305451130000002
+  },
+  "strict": {
+    "first": {
+      "positions": 19,
+      "games": 15,
+      "dates": 13
+    },
+    "repeated": {
+      "positions": 5,
+      "games": 5,
+      "dates": 4
+    },
+    "first_states": {
+      "ok": 19,
+      "missing": 85
+    },
+    "repeat_states": {
+      "missing": 14,
+      "ok": 5
+    },
+    "mark_states": {
+      "missing": 16,
+      "asynchronous": 1,
+      "ok": 2
+    },
+    "follow": {
+      "initial": {
+        "positions": 19,
+        "games": 15,
+        "dates": 13,
+        "mean": -0.4428201394736842,
+        "date_ci95": [
+          -0.8861111111111111,
+          -0.0749565305
+        ],
+        "ungraded": 0,
+        "net": -8.41358265,
+        "net_after_cost": -8.60358265
+      },
+      "delayed": {
+        "positions": 2,
+        "games": 2,
+        "dates": 2,
+        "mean": -0.21428570999999996,
+        "date_ci95": [
+          -1.0,
+          0.5714285800000001
+        ],
+        "ungraded": 0,
+        "net": -0.4285714199999999,
+        "net_after_cost": -0.44857141999999994
+      },
+      "survived": {
+        "positions": 2,
+        "games": 2,
+        "dates": 2
+      },
+      "worse": 3,
+      "late_value": {
+        "positions": 2,
+        "games": 2,
+        "dates": 2,
+        "mean": -0.10308499485957467,
+        "date_ci95": [
+          -0.10503890729215193,
+          -0.10113108242699742
+        ]
+      }
+    },
+    "opposite": {
+      "initial": {
+        "positions": 19,
+        "games": 15,
+        "dates": 13,
+        "mean": 0.2728294789473684,
+        "date_ci95": [
+          -0.1258719154166667,
+          0.7474795671428571
+        ],
+        "ungraded": 0,
+        "net": 5.1837601,
+        "net_after_cost": 4.993760099999999
+      },
+      "delayed": {
+        "positions": 3,
+        "games": 3,
+        "dates": 3,
+        "mean": 0.73533316,
+        "date_ci95": [
+          0.64102565,
+          0.8403361400000001
+        ],
+        "ungraded": 0,
+        "net": 2.20599948,
+        "net_after_cost": 2.17599948
+      },
+      "survived": {
+        "positions": 3,
+        "games": 3,
+        "dates": 3
+      },
+      "worse": 2,
+      "late_value": {
+        "positions": 2,
+        "games": 2,
+        "dates": 2,
+        "mean": -0.004073009398705141,
+        "date_ci95": [
+          -0.013442349273745435,
+          0.005296330476335154
+        ]
+      }
+    }
+  },
+  "asynchronous": {
+    "first": {
+      "positions": 19,
+      "games": 15,
+      "dates": 13
+    },
+    "repeated": {
+      "positions": 5,
+      "games": 5,
+      "dates": 4
+    },
+    "first_states": {
+      "ok": 19,
+      "missing": 85
+    },
+    "repeat_states": {
+      "missing": 14,
+      "ok": 5
+    },
+    "mark_states": {
+      "missing": 16,
+      "asynchronous": 1,
+      "ok": 2
+    },
+    "follow": {
+      "initial": {
+        "positions": 19,
+        "games": 15,
+        "dates": 13,
+        "mean": -0.4428201394736842,
+        "date_ci95": [
+          -0.8861111111111111,
+          -0.0749565305
+        ],
+        "ungraded": 0,
+        "net": -8.41358265,
+        "net_after_cost": -8.60358265
+      },
+      "delayed": {
+        "positions": 2,
+        "games": 2,
+        "dates": 2,
+        "mean": -0.21428570999999996,
+        "date_ci95": [
+          -1.0,
+          0.5714285800000001
+        ],
+        "ungraded": 0,
+        "net": -0.4285714199999999,
+        "net_after_cost": -0.44857141999999994
+      },
+      "survived": {
+        "positions": 2,
+        "games": 2,
+        "dates": 2
+      },
+      "worse": 3,
+      "late_value": {
+        "positions": 2,
+        "games": 2,
+        "dates": 2,
+        "mean": -0.10308499485957467,
+        "date_ci95": [
+          -0.10503890729215193,
+          -0.10113108242699742
+        ]
+      }
+    },
+    "opposite": {
+      "initial": {
+        "positions": 19,
+        "games": 15,
+        "dates": 13,
+        "mean": 0.2728294789473684,
+        "date_ci95": [
+          -0.1258719154166667,
+          0.7474795671428571
+        ],
+        "ungraded": 0,
+        "net": 5.1837601,
+        "net_after_cost": 4.993760099999999
+      },
+      "delayed": {
+        "positions": 3,
+        "games": 3,
+        "dates": 3,
+        "mean": 0.73533316,
+        "date_ci95": [
+          0.64102565,
+          0.8403361400000001
+        ],
+        "ungraded": 0,
+        "net": 2.20599948,
+        "net_after_cost": 2.17599948
+      },
+      "survived": {
+        "positions": 3,
+        "games": 3,
+        "dates": 3
+      },
+      "worse": 2,
+      "late_value": {
+        "positions": 2,
+        "games": 2,
+        "dates": 2,
+        "mean": -0.004073009398705141,
+        "date_ci95": [
+          -0.013442349273745435,
+          0.005296330476335154
+        ]
+      }
+    }
+  }
+}

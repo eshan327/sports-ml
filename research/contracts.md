@@ -1,6 +1,6 @@
 # Contract and replay audit
 
-The [reference rules](sources/MLB_Quant_Research/12_cases.md) and [28 examples](sources/MLB_Quant_Research/cases.jsonl) specify synthetic contracts. The [regression tests](../tests/test_contracts.py) pass each input to [the library](../sportsml/contracts.py), then compare fields, array order, booleans, nulls and numbers within an absolute tolerance of 1e-9. Run from the project root with `python3 -m unittest discover -s tests -p test_contracts.py -v`.
+The [reference rules](sources/MLB_Quant_Research/12_cases.md) and [28 examples](sources/MLB_Quant_Research/cases.jsonl) specify synthetic contracts. The [optional case check](check_cases.py) passes each input to [the library](../sportsml/contracts.py), then compares fields, array order, booleans, nulls and numbers within an absolute tolerance of 1e-9. Run from the project root with `python3 -m research.check_cases`.
 
 ## What the helpers assume
 

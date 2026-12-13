@@ -37,7 +37,6 @@ Use the chapters selectively as background material. Read the sections relevant 
 | How can we catch implementation errors cheaply? | 12_cases.md and cases.jsonl |
 | How can the research keep working on a free local setup? | 13_operations.md |
 | How do we update, compare and retire models? | 14_adaptation.md |
-| Which additional sport is worth a look if the evidence changes? | alt_soccer.md |
 | Which primary sources should we revisit? | sources.csv |
 
 The chapter files, machine-readable examples and source index are in the ZIP. The single-document edition embeds the examples and places references next to the relevant discussion. No live credentials, downloaded proprietary datasets, picks, or claimed PnL are included.
@@ -62,7 +61,6 @@ An unusually valuable feature of baseball is that a fundamental prediction can b
 | Candidate | Why it could win | Why I would put MLB ahead for now |
 |---|---|---|
 | NBA | US quotes, late lineup shocks, distributions across players, convenient winter testing | [NBA terms §9](https://www.nba.com/termsofuse) restrict gambling-related use of the statistics they supply. Need separately suitable data for the richest inputs. A [closing-only sample](https://odds-api.io/historical-odds-api/nba) is good for checking calculations. |
-| European soccer | Many matches and leagues, independent seasons, Asian handicap, three-way, totals and promotions | [Football-Data](https://www.football-data.co.uk/data.php) warns about stale Pinnacle entries since July 23, 2025 and imposes use restrictions. Verify local book coverage, clock, 90-minute settlement and rights. A genuine timestamped licensed panel would make this an excellent rival. |
 | ATP / WTA tennis | Two competitors, many events, identifiable serve and return mechanisms | [Tennis-Data terms](https://www.tennis-data.co.uk/contact.php) constrain automated and training uses. Prices and outcomes across retirement, walkover and first-set rules need their own reconstruction. |
 | NHL | Goalies, low-scoring joint distributions, regulation vs full game contracts | [MoneyPuck](https://moneypuck.com/data.htm) lists noncommercial limits on the free offering. Another source could change the ranking. Fewer team-games per season than MLB. |
 | NFL | Rich market coverage, public play histories and many player contracts | Far fewer independent game days. Counting correlated player positions as independent creates false confidence. |
@@ -192,13 +190,12 @@ Use the actual statistic in `result` to grade at the entry threshold. A null `wo
 | [Pinnacle’s 2016 sample on CRAN](https://cran.r-project.org/web/packages/pinnacle.data/index.html) | The GPL-3 package includes `MLB2016`. The [field guide](https://cran.r-project.org/web/packages/pinnacle.data/pinnacle.data.pdf) and [worked examples](https://github.com/marcoblume/pinnacle.data) describe UTC event and quote times, starters, doubleheaders and nested `Lines`, with American prices for moneylines, spreads and totals. | Separate `EnteredDateTimeUTC` from `EventDateTimeUTC`. Validate the cutoff within each game. Useful for a one-book historical replication. A decade-old market cannot establish current cross-book execution. |
 | [Minmaxxxer, MLB 2025](https://huggingface.co/datasets/minmaxxxer/mlb-closing-odds-2025) | CC BY 4.0 with 2,477 reported games, including 47 postseason games. The preview includes opening and closing home win probabilities and run-line and total outcomes. | Use as a calibration benchmark. A fair price derived by removing margin is unsuitable as a simulated sportsbook payout. |
 | [PropLine graded sample](https://huggingface.co/datasets/propline/graded-player-props-sample/blob/main/README.md) | CC BY 4.0 with 14 days of pitcher strikeouts, batter hits and total bases, opening and closing price/time fields, and result fields. | Filter conventional books and paired thresholds. Audit changes in line between first and last observation. This sample is short but explicitly labels pitcher strikeouts. |
-| [SharpAPI snapshots](https://sharpapi.io/datasets) | CC BY 4.0 with 3,673 same-day MLB rows and a separate soccer sample. Includes `event_start_time`, `timestamp`, `is_live`, selection and price columns. | Test conversions, market keys and matching. No evidence of a price trajectory, repeated profitability or prospective availability. |
+| [SharpAPI snapshots](https://sharpapi.io/datasets) | CC BY 4.0 with 3,673 same-day MLB rows. Includes `event_start_time`, `timestamp`, `is_live`, selection and price columns. | Test conversions, market keys and matching. No evidence of a price trajectory, repeated profitability or prospective availability. |
 
 ### Multi-sport alternatives
 
 [The Odds Gap’s free week](https://theoddsgap.com/data/answers/free-historical-odds-data) includes multiple sports for October 19–25, 2026. Its [file list](https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week/tree/main) and [dictionary](https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week/blob/main/data_dictionary.md) document UTC scans, American prices and summary fields. Choose available leagues after inventorying actual rows. The [card](https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week) specifies CC BY-NC 4.0. The summary’s best initial price conditional on the eventual closing line leaks future information if used for entry selection.
 
-For soccer, [Football-Data](https://www.football-data.co.uk/data.php) describes two sets of odds from 2019–20 onward. The first is an observation after opening. The second uses columns marked C for closing prices. Follow the [column notes](https://www.football-data.co.uk/notes.txt). The publisher warns that Pinnacle quotes became unreliable from July 23, 2025. Omit those prices in later periods. The [usage policy](https://football-data.co.uk/contact.php) limits downloads to personal or academic use with very light access, at most twice a week for automation, and excludes commercial and AI training projects. Use permitted personal benchmark analysis only. For a clearer training-data choice, [Odds-API.io’s CC BY sample](https://odds-api.io/historical-odds-api) includes Premier League closing quotes plus two US leagues. The 2,123 listed matches are across all three. For a normal soccer match-winner market, include the draw when removing vig and verify the settlement period. Draw-no-bet requires different grading.
 
 For an American football replication, [SmartStake NFL mainlines](https://huggingface.co/datasets/SmartStake/nfl-mainlines) reports 120 games. The [larger update archive](https://huggingface.co/datasets/SmartStake/nfl-odds-ticks-2026) includes prices on games still ahead at the time of collection. Count settled events separately. Choose one primary sport and horizon before model selection. Use untouched dates for replication.
 
@@ -934,7 +931,6 @@ The first term values the unfilled amount and the second captures price deterior
 
 Compare immediate observation, delayed recheck, delayed recheck with a fixed minimum edge, and a simple price-only baseline on the same eligible opportunities. At each recheck use only the information then available. Report both a price change and an intentional pass when relevant. Compare daily PnL differences including zero-entry days. A selective policy can post a higher ROI while earning less in total.
 
-[Kaunitz and colleagues](https://arxiv.org/pdf/1710.02824) document stale displayed prices and stake restrictions in a soccer study. Test whether apparent edges are largest where quotes vanish fastest. Randomly deleting the same fraction of opportunities misses that dependence. Stress larger delays, lower permitted sizes and the disappearance of the most lucrative book. The [British Gambling Commission’s operator study](https://www.gamblingcommission.gov.uk/blog/post/commercial-restrictions-by-betting-operators) documents commercial restrictions in Britain. Its observed prevalence cannot establish any particular US account’s limits.
 
 ## Capacity and uncertainty
 
@@ -980,25 +976,7 @@ Then run a different test with information available in real time. For example, 
 
 Simon’s [follow-up, published online in December 2025](https://doi.org/10.1177/15586235251394815), studies three books in the NFL, NBA and NHL from 2019 through 2023. The public abstract reports negative serial dependence in all three and stronger weekday forecast improvement in the NBA, with little indication of broad probability miscalibration. This supports testing the price dynamics elsewhere. It provides no independent estimate of the MLB rule’s future ROI.
 
-## Four checks before interpreting profit
-
-### Does another bookmaker contain genuinely incremental information?
-
-[Elaad, Reade and Singleton (2020)](https://doi.org/10.1016/j.frl.2019.09.006) study 51 bookmakers across more than 16,000 English soccer matches. They find generally unbiased market forecasts alongside evidence that individual books underuse competitors’ prices. Their [accepted manuscript](https://centaur.reading.ac.uk/86111/1/betting_efficiency_elaad_reade_singleton.pdf) motivates a direct comparison. Forecast the game using the target price alone, then add a consensus excluding the target, then add the proposed feature. If the second step captures the gain, credit the price comparison. If multiple brands mirror one underlying feed, repeat the exercise holding out that whole group.
-
-### Is the margin being allocated correctly?
-
-[Hegarty and Whelan’s analysis of expected betting losses](https://www.karlwhelan.com/Papers/Overround.pdf) explains when proportional normalization works. If the sum of inverse decimal odds is S, a common expected loss rate of 1 − 1/S follows under equal expected returns across all sides. If longshots bear larger margins, the equally weighted mean loss across offered selections can be materially higher. The authors illustrate the difference with soccer and tennis. Their estimand differs from a bookmaker’s dollar-weighted hold. For the project, test within probability bands and vary the method of removing margin. Always settle simulated returns at the original payout.
-
-### Are the best-looking historical prices available?
-
-[Kaunitz, Zhong and Kreiner’s soccer field study](https://arxiv.org/pdf/1710.02824) reports that roughly 30% of favorable dashboard prices had changed on the book’s site when checked. It also describes account restrictions. The authors simulated randomly discarding opportunities. That exercise can understate the damage if larger apparent errors disappear fastest. Estimate survival by initial discrepancy and time since the last update.
-
-The preprint’s Table 1 reports 265 actual bets, $957.50 profit and 8.5% return. At the stated $50 per bet, the first two figures imply about 7.23% on turnover. Limits might have changed actual amounts. The summary alone does not reconcile the denominator. Keep requested stake, accepted stake and net settlement distinct in any empirical account.
-
-### Could the winner have emerged from selection or one bad row?
-
-[Winkelmann and colleagues (2024)](https://doi.org/10.1177/15270025231204997) combine simulations with fourteen soccer seasons. Isolated seasonal effects can appear under efficiency and fail to persist. Replay the entire model and threshold selection procedure under a plausible null, drawing one result per game shared across all competing rules. Compare the **best** simulated performance with the selected result.
+## Checks before interpreting profit
 
 [Clegg and Cartlidge (2025)](https://doi.org/10.1016/j.ijforecast.2024.06.012) reproduced a tennis study’s findings before identifying one erroneous long-odds winner. Most reported profits vanished after correction. One strategy remained significant in the original evaluation period and earned no further profits in their later extension. Their [open paper](https://arxiv.org/pdf/2306.01740) makes an excellent audit template. Rank observations by contribution to total profit, verify the largest against independent records, report results with each influential game removed in turn, and preserve the unedited result alongside any corrections.
 
@@ -1214,58 +1192,6 @@ A feed can die gradually while its requests still return HTTP 200. For each sour
 Evaluate the marginal value of a call. On dense historical paths, recreate the sparse polling policy available for free, including failures and omitted books. Compare an extra afternoon snapshot with an extra review near first pitch using only information known at the scheduling decision. Reserve a randomly sampled control group of ordinary games. Without it, a scheduler that observes only high-disagreement games may conclude that disagreement is increasing across the league. Record the probability of sampling each group. Known positive probabilities permit inverse-probability diagnostics, though extreme weights can dominate. No weighting scheme recovers groups never observed.
 
 For a new market, a useful low-cost comparison starts with a small coverage probe and hand-graded edge cases. Establish the unit payoff and observation clock, run the simplest market benchmark, then test the existing pipeline in shadow mode. If a new feature does improve the score, measure its value after realistic acquisition costs and stale-input failures. This tells the next research session which extension was actually worth keeping.
-
----
-
-# When European soccer could beat MLB as a research choice
-
-The strongest soccer case is the chance to estimate the same underlying distribution from several differently priced markets, then test whether discrepancies replicate across countries. Home/draw/away, Asian handicaps and goal totals constrain a joint distribution of the two final scores. You can use one part of that system to forecast another. A large European panel also offers genuine external tests. Train in some countries and apply the frozen model to future fixtures in others.
-
-I'd switch to soccer if there is a usable, permitted overlap between these markets and prices the user can actually obtain. The obvious historical odds source has important use and timestamp limitations. A model trained on European prices faces a second test at locally available US books. If only a high-margin US three-way market is available, the economics can be substantially worse than the historical study suggests. MLB offers a more coherent single-league setting for a US observer. Soccer's attractive property is cross-market redundancy and replication across leagues. No cited result establishes that a new strategy will make money.
-
-## An empirical reason to investigate
-
-[Hegarty and Whelan, International Journal of Forecasting, 2025](https://doi.org/10.1016/j.ijforecast.2024.06.013) studied more than 80,000 European professional matches. Their [author manuscript](https://www.karlwhelan.com/Papers/IJF.pdf) reports favorite–longshot bias in home/draw/away odds and finds that their transformation of Asian handicap odds can yield efficient forecasts. A larger loss on longshots does not ensure positive returns on favorites. A separate [51-book study of English matches](https://doi.org/10.1016/j.frl.2019.09.006) found broadly unbiased aggregate odds alongside information in competitors' quotes that individual bookmakers left unused. Sample, probability conversion and conditioning choices matter.
-
-A testable question is whether an independently priced handicap and a goals total add information to an already well-calibrated three-way consensus. The competing explanation is simply that the books apply different margins across the three outcomes. Require improvement over a flexible odds-only calibration benchmark, and value the result at an available target price after delay.
-
-## The free data landscape
-
-Sources and published terms reviewed December 13, 2026. Availability reflects the providers' documentation. No live API requests, full CSV audits or successful fills are claimed.
-
-### Football-Data.co.uk
-
-[The provider](https://football-data.co.uk/data.php) explicitly frames the free files as intended for private individuals and excludes commercial or data-training products using automated bots, scrapers or AI. Its [European downloads](https://football-data.co.uk/downloadm.php) describe spreadsheet testing. Do not assume permission to have an agent bulk-ingest, train on or republish the archive. Establish that the intended use is covered or use a different source. A permissive software wrapper cannot relicense the underlying prices.
-
-If the use is permitted, these details matter.
-
-- The provider reports up to 22 divisions in 11 European countries, with historical results reaching 1993/94, some named-book odds from 2000/01, and market aggregates for match, totals and handicap prices from 2005/06. Coverage varies considerably. Count valid simultaneous triplets by league, season, bookmaker, line and snapshot type.
-- Since 2019/20 the main files generally distinguish an earlier collection and closing prices. Earlier prices are collected after opening. The [fixture page](https://football-data.co.uk/matches.php) describes Friday collection for weekends and Tuesday for midweek. The actual lead time varies, and fixture kickoff is not the price observation time. Pinnacle closing three-way odds go back to 2012/13 in some files. Do not infer exact intraday moves, pre-lineup status or price survival from two columns.
-- The provider warns that from **July 23, 2025**, Pinnacle prices became systematically stale in this feed. They were removed from aggregate maximums and averages. Quarantine affected fields and treat the aggregate definition as a structural break. Check the switch from BetBrain to OddsPortal in 2019/20 too. This warning concerns this feed, not every vendor carrying Pinnacle.
-- The [field dictionary](https://football-data.co.uk/notes.txt) distinguishes full-time scores `FTHG/FTAG`, half-time scores `HTHG/HTAG`, and results `FTR/HTR`. Half-time results are labels. A first-half or live strategy still requires a matched odds feed and a record of when the score became observable. Keep current-match shots, cards and corners out of pregame predictors. Historical red-card totals alone cannot identify the game minute or score when a dismissal occurred.
-- Each of `B365H`, `B365D` and `B365A` corresponds to an early outcome. The closing triplet uses `B365CH`, `B365CD` and `B365CA`. Check actual headers each season. Average decimal prices do not equal a consensus of separately margin-adjusted books. The maxima need not be simultaneously attainable. Reconstruct a target-excluded benchmark from complete named books. Compare handicaps at equal thresholds or reprice both thresholds from a distribution.
-
-### Alternatives with explicit reuse signals
-
-[OpenFootball](https://github.com/openfootball/football.json) publishes CC0 fixtures and results with no key. Check missing competitions and delayed updates. Pin a revision and reconcile postponed dates, promoted teams and name aliases. It provides a route to estimating team strengths without relying on a betting-price license. [Hudl StatsBomb Open Data](https://github.com/hudl/open-data) covers selected competitions with rich events and lineups. Read the separate use and attribution conditions. Verify match overlap first and avoid projecting a sparse event sample onto an entire league.
-
-[TipsAudit](https://tipsaudit.com/data) publishes an attributed CC BY 4.0 [prediction dataset](https://doi.org/10.5281/zenodo.23683501). Its December 1 release reports 9,663 predictions across competitions for June 11 through November 30, 2026. Coverage depends on which games the publisher selected. The [repository's caveats](https://github.com/tipsaudit/track-record-public/blob/main/datasets/README.md) make it a particularly useful audit exercise.
-
-- Some first Pinnacle prices arrived after the prediction and can be written in after the game. Some closing prices were stale by hours or days. Use vintage records to determine which inputs existed.
-- Before September 21, soft-book best prices could be earlier maxima. Betfair exchange and sportsbook prices can be mixed through October 15. The margin-removal method changed in July. Recompute probabilities and separate regimes.
-- Pre-event hashes exclude closing prices, soft-book maxima and outcomes. Keep voids and home-away reversals visible. Measure match coverage against an independent fixture list. Use it for diagnostics where its provenance supports the claim.
-
-For prospective observations, [The Odds API's EPL guide](https://the-odds-api.com/sports-odds-data/epl-odds) uses `soccer_epl`, with `h2h` for 1X2. Under the [free allowance](https://the-odds-api.com/) and [current odds billing](https://the-odds-api.com/liveapi/guides/v4/), four separate competition keys × 12 active calendar days each × three league-wide snapshots × three markets × one region costs up to 432 credits of 500 in that planned month. Count extra fixture days, retries and score calls separately. Verify terms, region, coverage and exact settlement. A “spreads” response does not guarantee a two-way Asian handicap. If the overlap fails, reduce breadth or drop the cross-market claim.
-
-## Research hypotheses with economic checks
-
-**Infer a fair range for the draw.** Start with a dynamic attack/defense score model incorporating home advantage and partial pooling for promoted teams. [Dixon and Coles](https://doi.org/10.1111/1467-9876.00065) motivate a low-score correction. Compare against independent Poisson and a model with shared game tempo. Fit to eligible reference prices, withholding the target book. Vary low-score dependence and vig allocation. One handicap and one total cannot identify a general bivariate distribution. If plausible distributions put the draw on opposite sides of break-even, record a fragile estimate.
-
-**Use exact payoff equivalences.** Under identical regulation-time and cancellation rules, home −0.5 wins exactly when the home team wins. Home draw-no-bet refunds a draw, with fair decimal price \((1-p_D)/p_H\). Home −0.25 divides equally between home 0 and home −0.5. Its expected unit return at decimal odds \(d\) is \(p_H(d-1)-0.5p_D-p_A\). Test these directly before fitting flexible models. A favorable cross-market quote may just be cheap exposure relative to another overpriced contract. Check outright EV separately. Never mix “to qualify” with regulation time.
-
-**Separate information from collection timing.** Club participation in European competition can create an intervening midweek fixture between an earlier price and kickoff. Compare matched cases with similar kickoff lead, travel, team strength and opponent rest. Test if residual closing moves vanish when restricting to games with no intervening fixture. Avoid using the intervening result before it was known. Treat missing cup fixtures as unknown rest.
-
-**Test whether transfer is real.** Hold out a future season and an entire country. Evaluate on a stable named-book subset, including a version limited to local quotes. Stratify by promotion status, bookmaker coverage and market margin. Cluster by fixture and calendar week across correlated leagues. Report how many intended positions remained at positive prices after one further observed snapshot. If profits exist only at foreign historical maxima, stop treating this as a money-making candidate.
 
 ---
 

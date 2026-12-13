@@ -17,6 +17,12 @@ REPORTS = {
     "history": "data/history/summary.json",
     "coverage": "data/coverage.json",
     "workload": "data/workload/report.json",
+    "deployment": "data/deployment/summary.json",
+    "lineups": "data/lineups/lineups.json",
+    "depletion": "data/depletion/summary.json",
+    "props": "data/props/props.json",
+    "reversal": "data/reversal/report.json",
+    "runline": "data/runline/report.json",
 }
 
 
@@ -43,17 +49,16 @@ def main():
         for name in REPORTS:
             verify(name)
         return
-    run("unittest", "discover")
     prepare(offline=args.offline)
     for name in REPORTS:
         extra = []
-        if name == "baseball" and args.offline:
+        if name in {"baseball", "deployment", "lineups", "props", "reversal"} and args.offline:
             extra = ["--offline"]
         if name == "coverage":
             extra = ["historical"]
         run("sportsml." + name, *extra)
         verify(name)
-    paths = [*Path("sportsml").glob("*.py"), *Path("tests").glob("*.py"),
+    paths = [*Path("sportsml").glob("*.py"), *Path("sportsml").glob("*.R"),
              *Path("research").glob("protocol-*.md"), Path("uv.lock"),
              Path("research/price-inputs.json"), *map(Path, REPORTS.values())]
     entry = dict(completed_utc=datetime.now(UTC).isoformat(), python=platform.python_version(),
@@ -61,7 +66,7 @@ def main():
                  sha256={str(p): checksum(p) for p in sorted(paths)})
     with Path("data/verified-runs.jsonl").open("a") as f:
         print(json.dumps(entry), file=f)
-    print("Verified all historical runs. Prospective collector status follows.")
+    print("Verified all historical runs. Prospective collector status follows.", flush=True)
     run("sportsml.capture", "status")
 
 

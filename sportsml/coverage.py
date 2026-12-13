@@ -101,7 +101,7 @@ def report(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", choices=("historical", "mlb", "nba"))
+    parser.add_argument("source", choices=("historical", "mlb"))
     source = parser.parse_args().source
     result = dict(source=source, **report(historical() if source == "historical" else receipts(source)))
     summary = json.dumps(result, indent=2) + "\n"

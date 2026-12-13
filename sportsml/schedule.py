@@ -1,4 +1,4 @@
-"""Optional local wake-up loop and macOS LaunchAgent renderer."""
+"""Local MLB collection and macOS scheduler."""
 import argparse
 import os
 from pathlib import Path
@@ -57,23 +57,31 @@ def tick(sport):
         return "paused"
     if last and last["slot"] == current.isoformat(timespec="minutes"):
         return "duplicate"
+    return collect(sport, "tick")
+
+
+def collect(sport, mode):
     if "ODDS_API_KEY" in os.environ:
-        return capture.capture(sport, "tick")["state"]
+        return capture.capture(sport, mode)["state"]
     try:
         os.environ["ODDS_API_KEY"] = file_key()
     except (OSError, ValueError, RuntimeError):
         return "missing_or_unsafe_key_file"
     try:
-        return capture.capture(sport, "tick")["state"]
+        return capture.capture(sport, mode)["state"]
     finally:
         del os.environ["ODDS_API_KEY"]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["run", "tick", "plist"])
+    parser.add_argument("action", choices=["run", "tick", "plist", "once"])
     parser.add_argument("sport", choices=capture.SPORTS)
     args = parser.parse_args()
+    if args.action == "once":
+        state = collect(args.sport, "once")
+        print(state)
+        return int(state not in {"duplicate", "ok", "offseason"})
     if args.action == "plist":
         sys.stdout.buffer.write(plist(args.sport))
         return 0

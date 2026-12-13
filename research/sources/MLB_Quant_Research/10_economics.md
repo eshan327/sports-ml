@@ -48,7 +48,6 @@ The first term values the unfilled amount and the second captures price deterior
 
 Compare immediate observation, delayed recheck, delayed recheck with a fixed minimum edge, and a simple price-only baseline on the same eligible opportunities. At each recheck use only the information then available. Report both a price change and an intentional pass when relevant. Compare daily PnL differences including zero-entry days. A selective policy can post a higher ROI while earning less in total.
 
-[Kaunitz and colleagues](https://arxiv.org/pdf/1710.02824) document stale displayed prices and stake restrictions in a soccer study. Test whether apparent edges are largest where quotes vanish fastest. Randomly deleting the same fraction of opportunities misses that dependence. Stress larger delays, lower permitted sizes and the disappearance of the most lucrative book. The [British Gambling Commission’s operator study](https://www.gamblingcommission.gov.uk/blog/post/commercial-restrictions-by-betting-operators) documents commercial restrictions in Britain. Its observed prevalence cannot establish any particular US account’s limits.
 
 ## Capacity and uncertainty
 
