@@ -1,0 +1,21 @@
+# H22 · Does the value of a second price depend on lineup publication?
+
+December 13, 2026. Written before fitting H22. H17–H19 results and aggregate outcomes are known. A coverage-only check of H17 found 455 development and 1,385 test decisions with a peer. The mix changes sharply. Pinnacle alone supplied 73 and 747 respectively. Hard Rock appeared in both periods with and without an observed own-team lineup post, including 63 and 158 candidates without one. Choose Hard Rock once for that overlap. No search over books, targets, windows, interactions, priors or thresholds. This is exploratory historical reuse. P02, P03 and collection stay fixed.
+
+## One interaction
+
+Does a same-line Hard Rock price deserve different weight when we have yet to see an own-team lineup announcement? Prices might incorporate information at different speeds in that state. It could also mark an unusual quote window, selected players or incomplete publication coverage. Test a single signed slope difference, allowing either direction.
+
+Reconstruct H19's SmartStake panel exactly. Keep each first eligible DraftKings total bases 1.5 pair, all original eligibility checks and the five-minute peer window. Use only H18's as-of posted flag. No recorded post does not imply the lineup was unknown. Never use its retrospective post time, before/after prices or realized slot. Use H19's primary 0.5 hit-quote presence across other books, omitting the hit price. No future quotes, grades or outcomes in the design. Keep decisions without Hard Rock and without hit quotes.
+
+Let U indicate no observed post, R a Hard Rock pair, H any eligible hit pair, A the Hard Rock pair's age in completed minutes divided by five, T the existing H17 scaled lead time, Q the raw target logit minus logit(.4) and G the Hard Rock fair logit minus the raw target logit. A and G are zero when absent. Use proportional de-vigging within each book. Fit three nested logistic models to identical graded development rows. Each has a fixed raw-market logit offset, H18 baseline's ten regressors with their original independent zero-centered Gaussian priors, and the following additions. Estimate all coefficients jointly. Values in parentheses are prior standard deviations.
+
+1. **Availability** adds H (.10), U, R, UR, UH, A, UT and UQ (.05 each). The base already contains pooled peer prices, count, dispersion, drift, timing and the H17 baseball estimate. No additional peer prices in this step.
+2. **Pooled** adds G (.5) and its interactions with Q, T and A (.25 each). Control for price, decision time and peer age before attributing a change to publication.
+3. **Conditional** adds only UG (.5). This coefficient measures a change in slope after accounting for the other terms. Report a second diagnostic that sets only this fitted term to zero, without refitting, on U and R together. Fitted models can otherwise differ even outside this group.
+
+## Evaluation
+
+Train through April 29, 2026, with April 30 embargoed. Freeze all May–June forecasts and intentions before joining their H18 same-game recovery grades. Check H18 baseline and H19 presence-only forecasts against saved work. Keep raw target, H18 market-only, H18 baseline and H19 primary presence-only benchmarks. No September or future observations. Report candidate, grade, game, date and coverage counts, clock, price and quote mix in both periods. Report log loss, Brier and calibration, monthly and U-by-R diagnostics. Compare conditional log loss to pooled (primary), availability, H19 presence, H18 baseline and raw on all graded test rows with H17 paired 4,000-draw calendar block resampling. Apply Holm to those five seven-day tests with p=1 for fewer than ten blocks. Report fourteen-day sensitivity with the same minimum. Keep subgroup effects, no-refit ablation, equal-game contrasts and economics descriptive. Intervals condition on fitted models and cannot repair reuse across studies.
+
+Replay every model at H19's one percent intent cutoff. Preserve selected side and initial price, demand the same or better quote in the original four-to-six-minute repeat window, and account separately for missing repeats, worsened prices, voids and unknown grades. Retain the one percent turnover cost and two percent positive-profit stress. No receipt, fill, size or capacity is observed. No automatic promotion from this sample.
