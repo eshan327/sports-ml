@@ -1,0 +1,741 @@
+{
+  "base": "https://hrrrzarr.s3.amazonaws.com/sfc/",
+  "both_refreshed": 5,
+  "bytes": 11941676,
+  "credit": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+  "dates": 11,
+  "direction": {
+    "flat": 2,
+    "opposite": 3,
+    "same": 2
+  },
+  "first": {
+    "open": 11,
+    "unavailable": 3
+  },
+  "games": 14,
+  "inputs": {
+    "data/baseball/raw/gl2026.zip": "b1ee33ecb6d6ab8d57f08e5b9a33b4e6bb5337e7faf32bfca625907c350823f2",
+    "data/replay/universe.jsonl": "7f799962815c6c5a8fbcda1eca3b5d432562041cdea44cb72cf709c8abbe04ae",
+    "data/weather/games.jsonl": "94982fe7f338c3b83c12a405f014b70f36be692793a8db0556082bb1f5b6a6d4",
+    "research/price-inputs.json": "0bb9e7dccbc20960fc49e7566d14a524a5a1fba28abc084186ad6d1d28dfe004",
+    "research/protocol-v15.md": "1b9b67bbb276cfe91c72a40750bdf185495bd8612376495017cd38b31d60cedb"
+  },
+  "last": {
+    "open": 13,
+    "unavailable": 1
+  },
+  "median_abs_change_c": 0.830775,
+  "noaa": "Derived from NOAA HRRR via University of Utah Zarr, accessed December 13, 2026. No affiliation or endorsement.",
+  "objects": {
+    "20260707/20260707_15z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-07T16:56:15+00:00",
+      "sha256": "cd021a992a8ee4d23dac67d4a309351be1574e843b1c515d987451eaeb0f001b"
+    },
+    "20260707/20260707_15z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 412519,
+      "modified": "2026-07-07T16:56:16+00:00",
+      "sha256": "eed8a0680dfe4d979e3bc9b3783cfc9a66c14be6e3e9dac56c8f249818cc8212"
+    },
+    "20260707/20260707_15z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-07T16:56:16+00:00",
+      "sha256": "4b02de53e856b3aa5d9718177a687aba1dc562c1be03b41b2a62f68d3b1d4e04"
+    },
+    "20260707/20260707_15z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-07T16:56:16+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260707/20260707_15z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-07T16:56:16+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260707/20260707_15z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 70,
+      "modified": "2026-07-07T16:56:16+00:00",
+      "sha256": "7df9eba4e8508aa5f8f51a8afef742a4999ed2359ec0880c81e175c292fc224d"
+    },
+    "20260707/20260707_19z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-07T20:56:24+00:00",
+      "sha256": "e3f1b449ec0a6ea14116df800164c1fa8f30587759396f7cc4bb154198192d2e"
+    },
+    "20260707/20260707_19z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 403371,
+      "modified": "2026-07-07T20:56:25+00:00",
+      "sha256": "d5954227d579944469313db448a47fe7998493350183ad3f7a760812adb0d57f"
+    },
+    "20260707/20260707_19z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-07T20:56:25+00:00",
+      "sha256": "20dd83533823684b5d3ded6fb70b69e1f8fef46dd05f965a6db68d3f4393f21d"
+    },
+    "20260707/20260707_19z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-07T20:56:25+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260707/20260707_19z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-07T20:56:25+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260707/20260707_19z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 70,
+      "modified": "2026-07-07T20:56:25+00:00",
+      "sha256": "bbff107f2b0fb80d0272c9a3827e6b8ac021ea9319b34266c1aca74597b8bc6a"
+    },
+    "20260708/20260708_15z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-08T16:56:09+00:00",
+      "sha256": "cd021a992a8ee4d23dac67d4a309351be1574e843b1c515d987451eaeb0f001b"
+    },
+    "20260708/20260708_15z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 424714,
+      "modified": "2026-07-08T16:56:10+00:00",
+      "sha256": "e6cdd79a16d181d8fc0e99064de6080222747e554bd061e9f4d400468632336f"
+    },
+    "20260708/20260708_15z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-08T16:56:10+00:00",
+      "sha256": "b1393f262569609e17a89d6be6de76ffa5c4e8d1ceaf8cc888fb6a5fd4ee4aed"
+    },
+    "20260708/20260708_15z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-08T16:56:10+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260708/20260708_15z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-08T16:56:10+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260708/20260708_15z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 69,
+      "modified": "2026-07-08T16:56:10+00:00",
+      "sha256": "655784fb88cc361ee660da7a54b117e253efc2348f4febd55f7e70618bca8ebe"
+    },
+    "20260708/20260708_19z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-08T20:56:01+00:00",
+      "sha256": "cd021a992a8ee4d23dac67d4a309351be1574e843b1c515d987451eaeb0f001b"
+    },
+    "20260708/20260708_19z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 414351,
+      "modified": "2026-07-08T20:56:02+00:00",
+      "sha256": "98d34867168eaa4d27f31cf1a5e3ce4a017bc3d0d9f37d2bb47a645bcfcc72a6"
+    },
+    "20260708/20260708_19z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-08T20:56:02+00:00",
+      "sha256": "fa1492e66b3199195c90984004b2f7b8e4705b9b984235e5d8312f522fc3f31b"
+    },
+    "20260708/20260708_19z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-08T20:56:02+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260708/20260708_19z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-08T20:56:02+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260708/20260708_19z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 70,
+      "modified": "2026-07-08T20:56:02+00:00",
+      "sha256": "e6b6da347f84e36c48dd1933ae5e0c4d1598ce7fa459252fd1ee63e33a5dcfcb"
+    },
+    "20260710/20260710_15z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-10T16:55:55+00:00",
+      "sha256": "cd021a992a8ee4d23dac67d4a309351be1574e843b1c515d987451eaeb0f001b"
+    },
+    "20260710/20260710_15z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 434747,
+      "modified": "2026-07-10T16:55:56+00:00",
+      "sha256": "ccd855cd1bd1730356846c559a5baab8df92b6707bd0319e11007469d4bbb80c"
+    },
+    "20260710/20260710_15z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-10T16:55:56+00:00",
+      "sha256": "4c5ef093a9c2da65387550399eff94ad06522c9a9083cea1f2fd749398180424"
+    },
+    "20260710/20260710_15z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-10T16:55:56+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260710/20260710_15z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-10T16:55:56+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260710/20260710_15z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 76,
+      "modified": "2026-07-10T16:55:56+00:00",
+      "sha256": "684c93408e209124fe192f08fb16c75755e344a260a23d700d949003d491d11a"
+    },
+    "20260710/20260710_19z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-10T20:56:05+00:00",
+      "sha256": "cd021a992a8ee4d23dac67d4a309351be1574e843b1c515d987451eaeb0f001b"
+    },
+    "20260710/20260710_19z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 426018,
+      "modified": "2026-07-10T20:56:05+00:00",
+      "sha256": "e0523b94046d3a369f7bd5e707e03549bd1cb64f84a78c588b5b508b3fbf11a3"
+    },
+    "20260710/20260710_19z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-10T20:56:06+00:00",
+      "sha256": "4f681c792665da5275318bb3fd8dff08f921dbbca3a346f96cf58098f22cda92"
+    },
+    "20260710/20260710_19z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-10T20:56:06+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260710/20260710_19z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-10T20:56:06+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260710/20260710_19z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 84,
+      "modified": "2026-07-10T20:56:06+00:00",
+      "sha256": "1b95f09ae5a5ef2b15971f4a5af5e92edc4ff46b115d4d6b16fb8798168341da"
+    },
+    "20260716/20260716_15z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-16T16:56:06+00:00",
+      "sha256": "e3f1b449ec0a6ea14116df800164c1fa8f30587759396f7cc4bb154198192d2e"
+    },
+    "20260716/20260716_15z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 448859,
+      "modified": "2026-07-16T16:56:07+00:00",
+      "sha256": "637a1976caee7a9d1971412bd136300b233104b517ae2fd936a9fe77140da712"
+    },
+    "20260716/20260716_15z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-16T16:56:07+00:00",
+      "sha256": "a540db1bd3db77e08b26c69d9691e70070f6c448f0f2b35a0508d68816e0cd16"
+    },
+    "20260716/20260716_15z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-16T16:56:07+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260716/20260716_15z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-16T16:56:07+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260716/20260716_15z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 69,
+      "modified": "2026-07-16T16:56:07+00:00",
+      "sha256": "b480802f784157acdba9267549265b947ae035cd38ca8bb1c76a727c8f05f8f6"
+    },
+    "20260716/20260716_19z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-16T20:56:01+00:00",
+      "sha256": "cd021a992a8ee4d23dac67d4a309351be1574e843b1c515d987451eaeb0f001b"
+    },
+    "20260716/20260716_19z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 439257,
+      "modified": "2026-07-16T20:56:01+00:00",
+      "sha256": "66bd8c3bd722d08d51cd3d16a84f07803713e121825489bfc5579d215eca37f7"
+    },
+    "20260716/20260716_19z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-16T20:56:01+00:00",
+      "sha256": "17b1317399b6f5dffaeb0a07f3a7dbe33fdf7798eaed63b1b617cdc55184d675"
+    },
+    "20260716/20260716_19z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-16T20:56:01+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260716/20260716_19z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-16T20:56:01+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260716/20260716_19z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 70,
+      "modified": "2026-07-16T20:56:01+00:00",
+      "sha256": "d61316400941481b74a8e2f4e90765400857da53313530c3cee248542c3a047b"
+    },
+    "20260720/20260720_15z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-20T16:56:02+00:00",
+      "sha256": "e3f1b449ec0a6ea14116df800164c1fa8f30587759396f7cc4bb154198192d2e"
+    },
+    "20260720/20260720_15z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 424281,
+      "modified": "2026-07-20T16:56:02+00:00",
+      "sha256": "e2f7e11c90504668d08641c4a0f49e857121b8e26a1336733948f4b6278dc390"
+    },
+    "20260720/20260720_15z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.5.10": {
+      "bytes": 596535,
+      "modified": "2026-07-20T16:56:03+00:00",
+      "sha256": "fb0f45ed30374dbd23b5007dfa3ac99de4fa0f7c630de13104554a81e3d99a71"
+    },
+    "20260720/20260720_15z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-20T16:56:03+00:00",
+      "sha256": "2d21c05a1ed7304a530eaf2569999974d4f43ae8a097e5682eacd241cd18a76b"
+    },
+    "20260720/20260720_15z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-20T16:56:03+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260720/20260720_15z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-20T16:56:03+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260720/20260720_15z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 73,
+      "modified": "2026-07-20T16:56:03+00:00",
+      "sha256": "df3ea617edafc576021fb1822dc430c6a4d611bf11b476286f970709af1b4e51"
+    },
+    "20260720/20260720_19z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-20T20:56:06+00:00",
+      "sha256": "e3f1b449ec0a6ea14116df800164c1fa8f30587759396f7cc4bb154198192d2e"
+    },
+    "20260720/20260720_19z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 417433,
+      "modified": "2026-07-20T20:56:06+00:00",
+      "sha256": "4a3bc36a5ee9d35523e31a62bfbe601b4d8f3be11b3ecb545bb29b82110eed45"
+    },
+    "20260720/20260720_19z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.5.10": {
+      "bytes": 592927,
+      "modified": "2026-07-20T20:56:07+00:00",
+      "sha256": "2209246916fac4d226c4393595eb0b48a975669e71f1f6b858b9f2dde2a70a27"
+    },
+    "20260720/20260720_19z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-20T20:56:07+00:00",
+      "sha256": "85d3bd6c3dac87667b0c98b4430bcdc5dd69a8e66cf35f3ce267ca8e743292a3"
+    },
+    "20260720/20260720_19z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-20T20:56:07+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260720/20260720_19z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-20T20:56:07+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260720/20260720_19z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 73,
+      "modified": "2026-07-20T20:56:07+00:00",
+      "sha256": "953df0a901caab9e4d13555e4cab03c9719cd8dd629fdef30e5e2d7db9baad81"
+    },
+    "20260722/20260722_15z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-22T16:57:15+00:00",
+      "sha256": "cd021a992a8ee4d23dac67d4a309351be1574e843b1c515d987451eaeb0f001b"
+    },
+    "20260722/20260722_15z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 447058,
+      "modified": "2026-07-22T16:57:15+00:00",
+      "sha256": "80f1686fe66490b33f43841294aa357eb183e92d5a391cf5b722487d8ae440d8"
+    },
+    "20260722/20260722_15z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-22T16:57:15+00:00",
+      "sha256": "4f7898c6dda2b097e1296078e812fd7330439290ea45ed6e73212eacc1c7c5f2"
+    },
+    "20260722/20260722_15z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-22T16:57:15+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260722/20260722_15z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-22T16:57:15+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260722/20260722_15z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 70,
+      "modified": "2026-07-22T16:57:15+00:00",
+      "sha256": "d0400358a6a2fb9f23bfd4fd8af9d573b61fd34428d4ee1563c57e2724b2684f"
+    },
+    "20260722/20260722_19z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-22T20:56:07+00:00",
+      "sha256": "cd021a992a8ee4d23dac67d4a309351be1574e843b1c515d987451eaeb0f001b"
+    },
+    "20260722/20260722_19z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 446066,
+      "modified": "2026-07-22T20:56:07+00:00",
+      "sha256": "dc53eb5bb001a3e8de91c1cf527cacdc2e5a18d41b6b99725a20c361b6a6d1d5"
+    },
+    "20260722/20260722_19z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-22T20:56:08+00:00",
+      "sha256": "da81076c96c3bbe22f7d3055b611bd74483978f173d08c40d34a8734dd608ffe"
+    },
+    "20260722/20260722_19z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-22T20:56:08+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260722/20260722_19z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-22T20:56:08+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260722/20260722_19z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 70,
+      "modified": "2026-07-22T20:56:08+00:00",
+      "sha256": "e416f5b47b5629d2f6156d4922fb16812746589a6c876085aa90fd813343880e"
+    },
+    "20260724/20260724_15z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-24T16:56:01+00:00",
+      "sha256": "cd021a992a8ee4d23dac67d4a309351be1574e843b1c515d987451eaeb0f001b"
+    },
+    "20260724/20260724_15z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 415631,
+      "modified": "2026-07-24T16:56:02+00:00",
+      "sha256": "efb93c4347942d8249a5a66ef3ab9b6305940b890f0328ce63570629b3b56c35"
+    },
+    "20260724/20260724_15z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.5.10": {
+      "bytes": 590352,
+      "modified": "2026-07-24T16:56:02+00:00",
+      "sha256": "ce25340288df37cc279db36ab54b59d63f2a6b114d745f85c5f4afe5a04e0131"
+    },
+    "20260724/20260724_15z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-24T16:56:02+00:00",
+      "sha256": "1da55571d4c4b0a4088374c075a2107c514b57e108af60560420f917b691481d"
+    },
+    "20260724/20260724_15z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-24T16:56:02+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260724/20260724_15z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-24T16:56:02+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260724/20260724_15z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 69,
+      "modified": "2026-07-24T16:56:02+00:00",
+      "sha256": "4e6618e85d5484ef187993a9e6841cc6fdb9100fa3f96a763b8eefc4bd3e3bed"
+    },
+    "20260724/20260724_19z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-24T20:56:06+00:00",
+      "sha256": "e3f1b449ec0a6ea14116df800164c1fa8f30587759396f7cc4bb154198192d2e"
+    },
+    "20260724/20260724_19z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 416464,
+      "modified": "2026-07-24T20:56:07+00:00",
+      "sha256": "8b165c15c9cf09d81a8d136fa6d1c1c9f223fd42b1ef1bd68fd54c82b182c13c"
+    },
+    "20260724/20260724_19z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.5.10": {
+      "bytes": 584800,
+      "modified": "2026-07-24T20:56:07+00:00",
+      "sha256": "7f1b2dbce8f6fb09dfe4416ee46eec2f6f186e64fcd315e1b51633303f7f4b74"
+    },
+    "20260724/20260724_19z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-24T20:56:07+00:00",
+      "sha256": "86d692991a788cf88ae2e387e945b843eb2e8f95575392e9888dcdbb06573912"
+    },
+    "20260724/20260724_19z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-24T20:56:07+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260724/20260724_19z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-24T20:56:07+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260724/20260724_19z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 70,
+      "modified": "2026-07-24T20:56:07+00:00",
+      "sha256": "1f5b0063a60f0d57911782d3628b1a74f555d69c6569e0a01ca95429dc77e6bf"
+    },
+    "20260725/20260725_15z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-25T16:56:05+00:00",
+      "sha256": "e3f1b449ec0a6ea14116df800164c1fa8f30587759396f7cc4bb154198192d2e"
+    },
+    "20260725/20260725_15z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 425912,
+      "modified": "2026-07-25T16:56:06+00:00",
+      "sha256": "dc14500aa1965af709a16ccd733f3a66aa5a925c34d53269d8e66df1d77cee27"
+    },
+    "20260725/20260725_15z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-25T16:56:06+00:00",
+      "sha256": "1bd5c044601f3f6006cdaf9f4c2a7ba681128d8b45100ed06be4977777ca753b"
+    },
+    "20260725/20260725_15z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-25T16:56:06+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260725/20260725_15z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-25T16:56:06+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260725/20260725_15z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 70,
+      "modified": "2026-07-25T16:56:06+00:00",
+      "sha256": "bb031b129ae9560949a63507c90a463dac65497487735fd193c3c36a40783a53"
+    },
+    "20260725/20260725_19z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-25T20:56:19+00:00",
+      "sha256": "cd021a992a8ee4d23dac67d4a309351be1574e843b1c515d987451eaeb0f001b"
+    },
+    "20260725/20260725_19z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 433674,
+      "modified": "2026-07-25T20:56:20+00:00",
+      "sha256": "82b8fd1201642cfa9a0a2bbbafc6ed29d95973e69c92b958b72de9dbd8808f57"
+    },
+    "20260725/20260725_19z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-25T20:56:20+00:00",
+      "sha256": "8bc5d0acffda686174c4215bb7e7756f202d0fd343844b6d0ab2371d38a577c0"
+    },
+    "20260725/20260725_19z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-25T20:56:20+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260725/20260725_19z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-25T20:56:20+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260725/20260725_19z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 70,
+      "modified": "2026-07-25T20:56:20+00:00",
+      "sha256": "1fa3f0e8c22ca37a6bf16b0b12b29e6990d67e91c88820836ab877e6c3655036"
+    },
+    "20260726/20260726_15z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-26T16:56:02+00:00",
+      "sha256": "cd021a992a8ee4d23dac67d4a309351be1574e843b1c515d987451eaeb0f001b"
+    },
+    "20260726/20260726_15z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 440915,
+      "modified": "2026-07-26T16:56:02+00:00",
+      "sha256": "c5788bedae185bc1f917f3df87a5118b32b7479a644cbefbb3bacca4f64502ae"
+    },
+    "20260726/20260726_15z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-26T16:56:03+00:00",
+      "sha256": "9765b1b7467c8f1b52f89bdc5b75d6288c80ad0ebbfc001779babf8e953e3ddf"
+    },
+    "20260726/20260726_15z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-26T16:56:03+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260726/20260726_15z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-26T16:56:03+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260726/20260726_15z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 76,
+      "modified": "2026-07-26T16:56:03+00:00",
+      "sha256": "cff0a5fd38bbede8fbfbb85a9c505c0616d6094c4783569b0285764b330f0906"
+    },
+    "20260726/20260726_19z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-26T20:56:06+00:00",
+      "sha256": "cd021a992a8ee4d23dac67d4a309351be1574e843b1c515d987451eaeb0f001b"
+    },
+    "20260726/20260726_19z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 429246,
+      "modified": "2026-07-26T20:56:06+00:00",
+      "sha256": "d399b54e5bb00c330f3fdf13c2daf19eb1fa8509dcadebfaf82ccd2a861cb87a"
+    },
+    "20260726/20260726_19z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-26T20:56:07+00:00",
+      "sha256": "a2e8abcde67e4696a986fd46f1401a9d1ca5b60814bb61fc12ff0d9efb832e96"
+    },
+    "20260726/20260726_19z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-26T20:56:07+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260726/20260726_19z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-26T20:56:07+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260726/20260726_19z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 84,
+      "modified": "2026-07-26T20:56:07+00:00",
+      "sha256": "d837df9575f811bab577681dc46a0a08be12f66fb80acf1005a99b2c97bdc4c0"
+    },
+    "20260727/20260727_15z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-27T16:56:05+00:00",
+      "sha256": "cd021a992a8ee4d23dac67d4a309351be1574e843b1c515d987451eaeb0f001b"
+    },
+    "20260727/20260727_15z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 418666,
+      "modified": "2026-07-27T16:56:05+00:00",
+      "sha256": "e7db9b1fdf339ff5ba3b7a1a88700f6723b5b2af5fb0ca078d191df4b08748ce"
+    },
+    "20260727/20260727_15z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-27T16:56:06+00:00",
+      "sha256": "d3493ce6480de81a3ecc3a68acd2a7a55fb5e51eedcfb00995a74e476f729d16"
+    },
+    "20260727/20260727_15z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-27T16:56:06+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260727/20260727_15z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-27T16:56:06+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260727/20260727_15z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 70,
+      "modified": "2026-07-27T16:56:06+00:00",
+      "sha256": "698176a2cd8505f51018d3f7ee430da138f29586a9a5a6a83b5ddc3651a3f91c"
+    },
+    "20260727/20260727_19z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-27T20:56:09+00:00",
+      "sha256": "e3f1b449ec0a6ea14116df800164c1fa8f30587759396f7cc4bb154198192d2e"
+    },
+    "20260727/20260727_19z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 409537,
+      "modified": "2026-07-27T20:56:09+00:00",
+      "sha256": "dc17419aeb44f232f3012a5c2bb2bef8d23adde4fa013006823602c62ae6599a"
+    },
+    "20260727/20260727_19z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-27T20:56:10+00:00",
+      "sha256": "81a252840c6bf0440435b1188e16c81d6747019a8c4e6de69c08a8a7a9a290e1"
+    },
+    "20260727/20260727_19z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-27T20:56:10+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260727/20260727_19z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-27T20:56:10+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260727/20260727_19z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 70,
+      "modified": "2026-07-27T20:56:10+00:00",
+      "sha256": "5e201c8118b7bb5db9ed9b073e1eff23d01246ecd8030ad24db3491479cd2cc3"
+    },
+    "20260731/20260731_15z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-31T16:56:11+00:00",
+      "sha256": "e3f1b449ec0a6ea14116df800164c1fa8f30587759396f7cc4bb154198192d2e"
+    },
+    "20260731/20260731_15z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 409724,
+      "modified": "2026-07-31T16:56:11+00:00",
+      "sha256": "adb31ce8b59f1037084379ff68ec6b32202f6522a00e6fc8e5efeed54053fd59"
+    },
+    "20260731/20260731_15z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-31T16:56:11+00:00",
+      "sha256": "99e8fd2e0bffa0bddd3eb0941534af443f97605c9a1c8ae6eef61d63d623928f"
+    },
+    "20260731/20260731_15z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-31T16:56:11+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260731/20260731_15z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-31T16:56:11+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260731/20260731_15z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 70,
+      "modified": "2026-07-31T16:56:11+00:00",
+      "sha256": "4ab1b64d8bcaf7eef84adf436f52299d5302eeba78112b50015a3a61fca3861f"
+    },
+    "20260731/20260731_19z_fcst.zarr/2m_above_ground/TMP/.zmetadata": {
+      "bytes": 4716,
+      "modified": "2026-07-31T20:56:10+00:00",
+      "sha256": "cd021a992a8ee4d23dac67d4a309351be1574e843b1c515d987451eaeb0f001b"
+    },
+    "20260731/20260731_19z_fcst.zarr/2m_above_ground/TMP/2m_above_ground/TMP/0.4.10": {
+      "bytes": 405002,
+      "modified": "2026-07-31T20:56:10+00:00",
+      "sha256": "f723b219f39b56dbe3ae5f0bec87e7e1d5f8e23e0af788779fac846a6d4f6cee"
+    },
+    "20260731/20260731_19z_fcst.zarr/2m_above_ground/TMP/forecast_reference_time/0": {
+      "bytes": 8,
+      "modified": "2026-07-31T20:56:11+00:00",
+      "sha256": "96c9fbb7578bbfc774f178083a62d6dc517632cdf25f69c52e303f8d4a5e1314"
+    },
+    "20260731/20260731_19z_fcst.zarr/2m_above_ground/TMP/projection_x_coordinate/0": {
+      "bytes": 3561,
+      "modified": "2026-07-31T20:56:11+00:00",
+      "sha256": "993a76cf606f879a6263b3d28e5d79ec0b46aec55518e6ff9baeba68e6e79a07"
+    },
+    "20260731/20260731_19z_fcst.zarr/2m_above_ground/TMP/projection_y_coordinate/0": {
+      "bytes": 2262,
+      "modified": "2026-07-31T20:56:11+00:00",
+      "sha256": "f8b955dbfc985a08b76e5643c2f7fe09a9fc617cf81d341a9b1ee53d9a14c70e"
+    },
+    "20260731/20260731_19z_fcst.zarr/2m_above_ground/TMP/time/0": {
+      "bytes": 70,
+      "modified": "2026-07-31T20:56:11+00:00",
+      "sha256": "4b8ccf501c3d45f7f22d5db6ee7a54ab28280b10099c9da0bc766f6179959bf2"
+    }
+  },
+  "on_time": 14,
+  "parks": {
+    "BOS": [
+      "BOS07",
+      42.346561,
+      -71.097337
+    ],
+    "NYN": [
+      "NYC20",
+      40.757134,
+      -73.84584
+    ],
+    "PHI": [
+      "PHI13",
+      39.905833,
+      -75.166667
+    ]
+  },
+  "prices": "Derived from SmartStake MLB mainlines, CC BY 4.0",
+  "status": {
+    "line_change": 3,
+    "matched": 7,
+    "price_gap": 4
+  },
+  "unmatched": [
+    "m~c48f8ae6",
+    "m~92d0d449"
+  ],
+  "verified_receipts": 0
+}

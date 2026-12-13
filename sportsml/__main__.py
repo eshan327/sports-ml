@@ -23,6 +23,15 @@ REPORTS = {
     "props": "data/props/props.json",
     "reversal": "data/reversal/report.json",
     "runline": "data/runline/report.json",
+    "strikeouts": "data/strikeouts/report.json",
+    "economics": "data/economics/report.json",
+    "adaptation": "data/adaptation/report.json",
+    "firstfive": "data/firstfive/report.json",
+    "weekends": "data/weekends/weekends.json",
+    "weather": "data/weather/report.json",
+    "batters": "data/batters/report.json",
+    "catalog": "data/catalog/report.json",
+    "archive": "data/archive/archive.json",
 }
 
 
@@ -52,7 +61,8 @@ def main():
     prepare(offline=args.offline)
     for name in REPORTS:
         extra = []
-        if name in {"baseball", "deployment", "lineups", "props", "reversal"} and args.offline:
+        if args.offline and name in {"baseball", "deployment", "lineups", "props", "reversal",
+                                     "weather", "batters", "archive"}:
             extra = ["--offline"]
         if name == "coverage":
             extra = ["historical"]

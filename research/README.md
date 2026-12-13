@@ -4,8 +4,10 @@
 
 ## Resume here
 
+The [chapter audit](brief-audit.md) maps every numbered section of the original brief to the work and gaps. Use the [sportsbook catalog](catalog.md) for FanDuel and DraftKings queries, the [archive extension](archive.md) for separate vintages, and [market collection guide](markets.md) for all three feeds.
+
 1. Run `.venv/bin/python -m sportsml --verify-only` from the repository root to compare local summaries. Run `.venv/bin/python -m sportsml --offline` to reproduce them with cached inputs. For a new checkout see the [project guide](../README.md).
-2. Check `.venv/bin/python -m sportsml.capture status`. The [MLB collector](capture.md) is installed on this Mac. A private key file is configured. The last authenticated lookup reported the offseason. Check for actual receipts before assessing current coverage.
+2. Run `.venv/bin/python -m sportsml.schedule report mlb` and `.venv/bin/python -m sportsml.exchanges status`. These local audits check [scheduled MLB prices](capture.md) and the public [Kalshi](kalshi.md) and [Polymarket](polymarket.md) archives. Sportsbook discovery reported the offseason. Exchange futures were available. Check actual receipts before assessing current coverage.
 3. Consult the register below before proposing variants. Give the next study a new ID, date the design and record the data already examined. Save the outcome, including failures, in a new report. Keep old protocols and snapshots unchanged. The current checks compare against the original runs.
 
 ## Experiment register
@@ -24,13 +26,21 @@
 | H09 | Can we follow total-bases revisions? | [Verified prop grades](props.md) yielded 19 initial pairs and only two surviving follow orders. A positive initial fade does not survive as credible evidence. |
 | H10 | Does an observed move reverse after delay? | [Pinnacle](reversal.md) yielded 19 graded 2026 cases and a clock mismatch in 2016. No independent replication. |
 | H11 | Do moneylines and totals explain run-line errors? | [Run lines](runline.md) lost 8.55 simulated units on 124 selections. No stable gain over the sign baseline. |
+| H12 | Can starter length help price strikeouts? | [Strikeouts](strikeouts.md) had higher loss than market on 163 verified tests. Delayed selections lost 2.74 units across 22 grades. |
+| H13 | Does full-game pricing reflect relief fatigue relative to five innings? | [First five](firstfive.md) retained 17 games with all three pairs. Too few for an inference about depletion. |
+| H14 | Do temperature revisions move totals? | [Weather](weather.md) recovered two NOAA vintages for 14 games. Just seven kept comparable totals. |
+| H15 | Are weekend day prices less accurate near the start? | [Timing study](weekends.md) found no reliable difference across 2,394 weekend and 8,931 other games. |
+| H16 | Do exchange prices improve on two sportsbooks? | [Kalshi comparison](crossvenue.md) uses the 191 games with both DraftKings and FanDuel prices. On 189 graded games the Brier difference was −0.000455, with uncertainty spanning zero. |
+| C01 | How much did overlapping positions risk? | [Portfolio audit](economics.md) found 26 games shared by H03 and H11. Net −27.03 units, maximum day-end drawdown 51.87. |
+| A01 | Does fitting the Elo share more frequently help? | [Updating test](adaptation.md) on H02 data missed the threshold. Keep the raw benchmark. |
+| P01 | Can we observe the original signal, later price and grade? | [Prospective record](prospective.md) is installed. The simulation passed. Waiting for real games. |
 
 The [first protocol](protocol-v1.md) followed archive and schema inspection. [H04](protocol-v2.md) and [H05](protocol-v3.md) followed observed results. These are local records, not independent registrations. H01 and H04 use overlapping games. H02, H03 and H05 share historical data. Multiple sensitivity checks have already spent some of the evidence. Do not select the best variant as confirmation. The [settlement library](contracts.md) uses explicit fabricated rules. A dated, location-specific rule and accepted price would still be needed for any actual economic claim.
 
 ## What would change the decision?
 
 * **First priority, new observations.** Measure scheduled slot coverage, age, unchanged timestamps, usable pairs and full boards on the active MLB feed. Keep spring training, regular season and postseason separate. Preserve original schedule versions. A repeated provider timestamp cannot establish offer availability.
-* **Next research question, H12 proposed.** Do changes in a pitcher's historical start length predict strikeout outcomes above and beyond the market? First verify identities, role and push rules in the existing graded archive. Define eligible candidates using the contract itself and pregame records. Treat actual starts as settlement evidence only. Freeze the design before inspecting payoff results. Avoid tuning on the same player games already seen.
+* **Next independent evidence.** The new September archive has 252 same-line closing strikeout pairs across both books. Their clocks differ. Do not use the better price after observing both outcomes. A separately frozen study could test whether a quote at one venue predicts a subsequent move elsewhere. Require an actual sequence and verify role and grade independently. Use the [batter panel](batters.md) for completed-game outcomes or lagged features only.
 * **Evidence to revisit.** H07b's response is observable on one side. H09 shows why a second pair and independently verified grade matter. H10 needs independent clock evidence before its older archive is useful. Preserve all failures and record any corrections as new vintages.
 * **Economic bar.** Require an untouched period, a better score than strong baselines, delayed available quotes, reconciliation of voids and missing grades, observed capacity and acceptable results after costs. Record the number of hypotheses tried. No inference here establishes attainable net income. A future challenger can run alongside the frozen baseline without altering collection or previous results.
 
@@ -48,5 +58,7 @@ The original files remain in Downloads. The working copies have been narrowed to
 | Annual forecasts and closing proxies | [H02–03](runs/history.json) and [H05](runs/workload.json) | `data/history/` and `data/workload/` row-level CSV files |
 | Pitching, lineup reactions and pricing | [H06](runs/deployment.json), [H07](runs/lineups.json), [H08](runs/depletion.json), [H09](runs/props.json), [H10](runs/reversal.json), [H11](runs/runline.json) | Corresponding directories under `data/` |
 | Reproducibility | [First complete offline verification](runs/verification.json) | `data/verified-runs.jsonl` appends software versions and code, protocol and report digests after a complete match |
+| New price and baseball inputs | [Catalog](runs/catalog.json), [archive inventory](runs/archive.json), [batters](runs/batters.json), [NOAA](runs/weather.json) | `data/catalog/mlb.duckdb`, `data/archive/`, `data/batters/`, `data/weather/` |
+| Observations on this Mac | [Health and recovery](health.md), [market feeds](markets.md), [cross-venue results](runs/crossvenue.json) | `data/capture.sqlite3`, `data/kalshi/`, `data/polymarket/`, `data/exchanges/`, `data/exchange_history/` |
 
 Keep raw data, per-game outputs and any future receipts local. Back up irreplaceable receipts separately using SQLite backup. Upstream sources can change. When a fingerprint differs, save a new vintage and reconcile it against the baseline before combining results.

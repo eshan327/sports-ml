@@ -1,0 +1,40 @@
+{
+  "bar_age_seconds": {
+    "0": 191
+  },
+  "brier": {
+    "blend": 0.24169743937287644,
+    "books": 0.24193886234060202,
+    "draftkings": 0.24199672235833897,
+    "fanduel": 0.24190910530134552,
+    "midpoint": 0.24148386243386244
+  },
+  "credit": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+  "delta": {
+    "day_bootstrap_95": [
+      -0.001517999559461717,
+      0.0006618224159138529
+    ],
+    "days": 31,
+    "mean": -0.0004549999067396123,
+    "n": 189
+  },
+  "inputs": {
+    "data/exchange_history/paired.jsonl": "7444001c63ea648dad91908796b028d5d24619cde9aae0ddd61078d2fbe9b058",
+    "data/replay/primary.jsonl": "fa7febe9d140c5add75464bbd8b18b5ad226db21c8142e46d74123aa75b7cc62",
+    "research/protocol-v17.md": "423e72102737571aa52f7d9707fa12e716003b9743397b81d5596f422c86a7d0",
+    "research/runs/catalog.json": "3d7a8837653352d7a6cb52f7f3527ccfee4f4db6e375a5fe671baafa0709731c"
+  },
+  "median_abs_gap": 0.0051281417503932225,
+  "median_spread": 0.010000000000000009,
+  "raw": 9412,
+  "raw_digest": "b372ffb585b18346e85dc703b86c7dc5899b5a9903995b69139f0f239a781a5c",
+  "series": "KXMLBGAME",
+  "source": "https://external-api.kalshi.com/trade-api/v2/",
+  "status": {
+    "graded": 189,
+    "ungraded": 2
+  },
+  "unique": 9390,
+  "zero_volume": 11
+}

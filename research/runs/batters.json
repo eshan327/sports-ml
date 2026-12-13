@@ -1,0 +1,283 @@
+{
+  "archives": {
+    "https://retrosheet.org/downloads/allplayers.zip": "623863b59089eb66d41f165fc8eaf8730512e58dc10904a9248d85d06c4dfa71",
+    "https://retrosheet.org/downloads/batting.zip": "c503fc782cb79817b4609aa6c9d14fba2a3cb3ef4bec0510f955a893c2b35431"
+  },
+  "credit": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+  "directory": {
+    "players": 3548,
+    "team_seasons": 14497
+  },
+  "logs": {
+    "gl2010_19.zip": "fdbff5e70facdb1a339efb27640753e5d66861fe0f96227f02ec7281097fe316",
+    "gl2020_25.zip": "23f4bb079696ce7c931fdc31cff704eb1f669d624fc51259801bea51f830e12c",
+    "gl2026.zip": "b1ee33ecb6d6ab8d57f08e5b9a33b4e6bb5337e7faf32bfca625907c350823f2"
+  },
+  "parquet_sha256": {
+    "batters.parquet": "4cb4c7c411fab4e273ab4432db3472c7d5df5116a072c72b47158f6de8e60299",
+    "players.parquet": "aa67972301019d7a8ad314e89f497be08206fb353075056a844cda7bac447d92",
+    "team_checks.parquet": "a5dbd62093c70bb572477cb214bf0a8d9eb2aafc0d2fb108aeef75a32d311dbe"
+  },
+  "reconciliation": {
+    "abnormal_starters": 0,
+    "at_bats": 0,
+    "caught_stealing": 0,
+    "doubles": 0,
+    "grounded_into_dp": 0,
+    "hit_by_pitch": 0,
+    "hits": 0,
+    "home_runs": 0,
+    "identity_errors": 0,
+    "incomplete": 0,
+    "intentional_walks": 0,
+    "interference": 0,
+    "invalid": 0,
+    "lineup_errors": 0,
+    "missing": 0,
+    "park_errors": 2404,
+    "rbi": 0,
+    "runs": 0,
+    "sac_flies": 0,
+    "sac_hits": 0,
+    "stolen_bases": 0,
+    "strikeouts": 0,
+    "team_games": 40670,
+    "triples": 0,
+    "verified": 40506,
+    "walks": 0
+  },
+  "seasons": [
+    {
+      "delayed_games": 2,
+      "discordant_rows": 0,
+      "games": 2431,
+      "hits": 41018,
+      "home_runs": 5585,
+      "missing_directory": 0,
+      "multiple_game_dates_games": 68,
+      "no_slot": 10411,
+      "plate_appearances": 185139,
+      "player_games": 71590,
+      "players": 1379,
+      "season": 2018,
+      "starters": 43758,
+      "total_bases": 67731,
+      "with_pa": 51548,
+      "zero_pa": 20042
+    },
+    {
+      "delayed_games": 4,
+      "discordant_rows": 0,
+      "games": 2429,
+      "hits": 42039,
+      "home_runs": 6776,
+      "missing_directory": 0,
+      "multiple_game_dates_games": 66,
+      "no_slot": 10592,
+      "plate_appearances": 186517,
+      "player_games": 71685,
+      "players": 1410,
+      "season": 2019,
+      "starters": 43722,
+      "total_bases": 72468,
+      "with_pa": 51646,
+      "zero_pa": 20039
+    },
+    {
+      "delayed_games": 2,
+      "discordant_rows": 0,
+      "games": 898,
+      "hits": 14439,
+      "home_runs": 2304,
+      "missing_directory": 0,
+      "multiple_game_dates_games": 112,
+      "no_slot": 7903,
+      "plate_appearances": 66506,
+      "player_games": 26721,
+      "players": 1289,
+      "season": 2020,
+      "starters": 16164,
+      "total_bases": 24656,
+      "with_pa": 17963,
+      "zero_pa": 8758
+    },
+    {
+      "delayed_games": 8,
+      "discordant_rows": 0,
+      "games": 2429,
+      "hits": 39484,
+      "home_runs": 5944,
+      "missing_directory": 0,
+      "multiple_game_dates_games": 118,
+      "no_slot": 10305,
+      "plate_appearances": 181818,
+      "player_games": 71621,
+      "players": 1508,
+      "season": 2021,
+      "starters": 43722,
+      "total_bases": 66521,
+      "with_pa": 51476,
+      "zero_pa": 20145
+    },
+    {
+      "delayed_games": 1,
+      "discordant_rows": 0,
+      "games": 2430,
+      "hits": 39675,
+      "home_runs": 5215,
+      "missing_directory": 0,
+      "multiple_game_dates_games": 138,
+      "no_slot": 20626,
+      "plate_appearances": 182052,
+      "player_games": 70911,
+      "players": 1495,
+      "season": 2022,
+      "starters": 43740,
+      "total_bases": 64546,
+      "with_pa": 48325,
+      "zero_pa": 22586
+    },
+    {
+      "delayed_games": 6,
+      "discordant_rows": 0,
+      "games": 2430,
+      "hits": 40839,
+      "home_runs": 5868,
+      "missing_directory": 0,
+      "multiple_game_dates_games": 70,
+      "no_slot": 20394,
+      "plate_appearances": 184104,
+      "player_games": 71144,
+      "players": 1457,
+      "season": 2023,
+      "starters": 43740,
+      "total_bases": 68095,
+      "with_pa": 48763,
+      "zero_pa": 22381
+    },
+    {
+      "delayed_games": 3,
+      "discordant_rows": 0,
+      "games": 2429,
+      "hits": 39823,
+      "home_runs": 5453,
+      "missing_directory": 0,
+      "multiple_game_dates_games": 58,
+      "no_slot": 20526,
+      "plate_appearances": 182449,
+      "player_games": 71272,
+      "players": 1454,
+      "season": 2024,
+      "starters": 43722,
+      "total_bases": 65347,
+      "with_pa": 48794,
+      "zero_pa": 22478
+    },
+    {
+      "delayed_games": 4,
+      "discordant_rows": 0,
+      "games": 2430,
+      "hits": 40138,
+      "home_runs": 5650,
+      "missing_directory": 0,
+      "multiple_game_dates_games": 56,
+      "no_slot": 20665,
+      "plate_appearances": 182926,
+      "player_games": 71550,
+      "players": 1470,
+      "season": 2025,
+      "starters": 43740,
+      "total_bases": 66089,
+      "with_pa": 48857,
+      "zero_pa": 22693
+    },
+    {
+      "delayed_games": 1,
+      "discordant_rows": 2404,
+      "games": 2429,
+      "hits": 39849,
+      "home_runs": 5575,
+      "missing_directory": 0,
+      "multiple_game_dates_games": 50,
+      "no_slot": 20589,
+      "plate_appearances": 183849,
+      "player_games": 72295,
+      "players": 1472,
+      "season": 2026,
+      "starters": 43722,
+      "total_bases": 65409,
+      "with_pa": 49627,
+      "zero_pa": 22668
+    }
+  ],
+  "sources": [
+    {
+      "gametype": "allstar",
+      "n": 479,
+      "stattype": "value"
+    },
+    {
+      "gametype": "divisionseries",
+      "n": 4649,
+      "stattype": "value"
+    },
+    {
+      "gametype": "lcs",
+      "n": 3246,
+      "stattype": "value"
+    },
+    {
+      "gametype": "playoff",
+      "n": 64,
+      "stattype": "value"
+    },
+    {
+      "gametype": "regular",
+      "n": 598725,
+      "stattype": "value"
+    },
+    {
+      "gametype": "wildcard",
+      "n": 2213,
+      "stattype": "value"
+    },
+    {
+      "gametype": "worldseries",
+      "n": 1670,
+      "stattype": "value"
+    }
+  ],
+  "total": {
+    "delayed_games": 31,
+    "discordant_rows": 2404,
+    "games": 20335,
+    "hits": 337304,
+    "home_runs": 48370,
+    "missing_directory": 0,
+    "multiple_game_dates_games": 736,
+    "no_slot": 142011,
+    "plate_appearances": 1535360,
+    "player_games": 598789,
+    "players": 3548,
+    "starters": 366030,
+    "total_bases": 560862,
+    "with_pa": 416999,
+    "zero_pa": 181790
+  },
+  "venue_conflicts": [
+    {
+      "batting_park": "STP01",
+      "games": 1,
+      "park": "BOS07",
+      "player_games": 33,
+      "season": 2026
+    },
+    {
+      "batting_park": "STP01",
+      "games": 81,
+      "park": "TAM02",
+      "player_games": 2371,
+      "season": 2026
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# H16 · Cross-venue moneyline forecasts
+
+December 13, 2026. After inspecting the sportsbook catalog and settled Kalshi metadata, before obtaining historical bid and ask bars. Reuse the 191 games where both DraftKings and FanDuel offered a reconstructable main moneyline in the catalog at T−60. This is exploratory. Keep Kalshi and sportsbook contracts distinct. Never map a winner from the final price.
+
+Match the Kalshi home YES game contract by ordered team codes and exact scheduled Eastern date and minute from the ticker. Require one unambiguous match, no fallback by result. Use the last completed minute ending by T−60 in the preceding five minutes. Require both closing bid and ask strictly inside (0,1) and positive spread. Retain the spread, volume, age and data exclusions. The historical interval close is an observation proxy with no local receipt, queue or executable size.
+
+Compare the midpoint to the equally weighted mean of the two proportionally normalized sportsbook home probabilities. Primary comparison is paired Brier loss against the independent Retrosheet home result, subject to consistent binary resolution. Also report disagreement, spread, separate book losses, 50/50 blended forecast and a paired game-date interval. Do not optimize weights or estimate profit. The rules for postponement, cancellation, fees and settlement can differ. Require separate out-of-period testing and prospective size evidence before acting on any association.

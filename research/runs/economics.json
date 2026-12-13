@@ -1,0 +1,469 @@
+{
+  "H10_unresolved": {
+    "count": 1,
+    "net_range": [
+      -0.17999999999999994,
+      2.1100000000000003
+    ]
+  },
+  "bootstrap": [
+    {
+      "blocks": 27,
+      "draws": 4000,
+      "results": {
+        "H03": {
+          "active": 27,
+          "net_per_game": -0.007776542532218966,
+          "per_game": {
+            "ci95": [
+              -0.030516376210861677,
+              0.01240281144652807
+            ],
+            "empty": 0
+          },
+          "roi": {
+            "ci95": [
+              -0.14939587489553754,
+              0.05817410761669684
+            ],
+            "empty": 0
+          }
+        },
+        "H11": {
+          "active": 27,
+          "net_per_game": -0.0035980056535296623,
+          "per_game": {
+            "ci95": [
+              -0.009554997799804454,
+              0.0022952499319986077
+            ],
+            "empty": 0
+          },
+          "roi": {
+            "ci95": [
+              -0.18344894652315752,
+              0.044468180635206196
+            ],
+            "empty": 0
+          }
+        },
+        "H11_minus_H03": {
+          "net_per_game": 0.004178536878689304,
+          "per_game": {
+            "ci95": [
+              -0.017201140737869422,
+              0.02812929320522757
+            ],
+            "empty": 0
+          }
+        },
+        "both": {
+          "active": 27,
+          "net_per_game": -0.01137454818574863,
+          "per_game": {
+            "ci95": [
+              -0.03444189529316613,
+              0.009909178410142605
+            ],
+            "empty": 0
+          },
+          "roi": {
+            "ci95": [
+              -0.134694574483985,
+              0.03774846230246199
+            ],
+            "empty": 0
+          }
+        },
+        "capped": {
+          "active": 27,
+          "net_per_game": -0.009304974101836507,
+          "per_game": {
+            "ci95": [
+              -0.028728997730113184,
+              0.008249423313307387
+            ],
+            "empty": 0
+          },
+          "roi": {
+            "ci95": [
+              -0.15587524015494542,
+              0.04374554666429859
+            ],
+            "empty": 0
+          }
+        },
+        "capped_minus_both": {
+          "net_per_game": 0.002069574083912123,
+          "per_game": {
+            "ci95": [
+              -0.007663594248897903,
+              0.012241571085397016
+            ],
+            "empty": 0
+          }
+        }
+      },
+      "seed": 1201,
+      "weeks": 1
+    },
+    {
+      "blocks": 14,
+      "draws": 4000,
+      "results": {
+        "H03": {
+          "active": 14,
+          "net_per_game": -0.007776542532218966,
+          "per_game": {
+            "ci95": [
+              -0.02672672865533861,
+              0.012055317321632538
+            ],
+            "empty": 0
+          },
+          "roi": {
+            "ci95": [
+              -0.1329335988581168,
+              0.05679113603559279
+            ],
+            "empty": 0
+          }
+        },
+        "H11": {
+          "active": 14,
+          "net_per_game": -0.0035980056535296623,
+          "per_game": {
+            "ci95": [
+              -0.010375737532783863,
+              0.0026148790720484263
+            ],
+            "empty": 0
+          },
+          "roi": {
+            "ci95": [
+              -0.2074506272043795,
+              0.053346502767816356
+            ],
+            "empty": 0
+          }
+        },
+        "H11_minus_H03": {
+          "net_per_game": 0.004178536878689304,
+          "per_game": {
+            "ci95": [
+              -0.018160779192264664,
+              0.025366718300376293
+            ],
+            "empty": 0
+          }
+        },
+        "both": {
+          "active": 14,
+          "net_per_game": -0.011374548185748628,
+          "per_game": {
+            "ci95": [
+              -0.029642851076594715,
+              0.009152737336967299
+            ],
+            "empty": 0
+          },
+          "roi": {
+            "ci95": [
+              -0.11873225968438293,
+              0.033469346374278806
+            ],
+            "empty": 0
+          }
+        },
+        "capped": {
+          "active": 14,
+          "net_per_game": -0.009304974101836509,
+          "per_game": {
+            "ci95": [
+              -0.023793792940534533,
+              0.007184808299976942
+            ],
+            "empty": 0
+          },
+          "roi": {
+            "ci95": [
+              -0.12939365606551703,
+              0.0367653892229066
+            ],
+            "empty": 0
+          }
+        },
+        "capped_minus_both": {
+          "net_per_game": 0.0020695740839121197,
+          "per_game": {
+            "ci95": [
+              -0.005641948010525825,
+              0.009925662564567126
+            ],
+            "empty": 0
+          }
+        }
+      },
+      "seed": 1201,
+      "weeks": 2
+    }
+  ],
+  "credit": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+  "overlap": {
+    "both_lose": 6,
+    "same_sign": 9,
+    "shared_games": 26,
+    "shared_net": -9.65755695381104
+  },
+  "risk": {
+    "H01_300": {
+      "after_cost": -2.82,
+      "best_day": 1.23,
+      "days": 3,
+      "drawdown": 4.0,
+      "effective_dates": 2.272727272727273,
+      "excluding_best_day": -4.0,
+      "games": 5,
+      "net": -2.77,
+      "peak_day": 3,
+      "peak_game": 1,
+      "roi": -0.554,
+      "stakes": 5,
+      "stress_drawdown": 4.04,
+      "stress_net": -2.8446000000000002,
+      "weeks": 2,
+      "worst_day": -3.0
+    },
+    "H01_300_refreshed": {
+      "after_cost": -1.01,
+      "best_day": -1.0,
+      "days": 1,
+      "drawdown": 1.0,
+      "effective_dates": 1.0,
+      "excluding_best_day": 0.0,
+      "games": 1,
+      "net": -1.0,
+      "peak_day": 1,
+      "peak_game": 1,
+      "roi": -1.0,
+      "stakes": 1,
+      "stress_drawdown": 1.01,
+      "stress_net": -1.01,
+      "weeks": 1,
+      "worst_day": -1.0
+    },
+    "H01_60": {
+      "after_cost": -2.82,
+      "best_day": 1.23,
+      "days": 3,
+      "drawdown": 4.0,
+      "effective_dates": 2.272727272727273,
+      "excluding_best_day": -4.0,
+      "games": 5,
+      "net": -2.77,
+      "peak_day": 3,
+      "peak_game": 1,
+      "roi": -0.554,
+      "stakes": 5,
+      "stress_drawdown": 4.04,
+      "stress_net": -2.8446000000000002,
+      "weeks": 2,
+      "worst_day": -3.0
+    },
+    "H01_60_refreshed": {
+      "after_cost": 0.0,
+      "best_day": null,
+      "days": 0,
+      "drawdown": 0,
+      "effective_dates": null,
+      "excluding_best_day": null,
+      "games": 0,
+      "net": 0.0,
+      "peak_day": 0,
+      "peak_game": 0,
+      "roi": null,
+      "stakes": 0,
+      "stress_drawdown": 0,
+      "stress_net": 0.0,
+      "weeks": 0,
+      "worst_day": null
+    },
+    "H03": {
+      "after_cost": -23.467065056552265,
+      "best_day": 8.204225352112676,
+      "days": 165,
+      "drawdown": 37.26560122847794,
+      "effective_dates": 130.16257187663356,
+      "excluding_best_day": -26.68129040866494,
+      "games": 499,
+      "net": -18.477065056552263,
+      "peak_day": 7,
+      "peak_game": 1,
+      "roi": -0.03702818648607668,
+      "stakes": 499,
+      "stress_drawdown": 45.28028920390841,
+      "stress_net": -28.61752375542122,
+      "weeks": 27,
+      "worst_day": -6.0
+    },
+    "H09_follow_delayed": {
+      "after_cost": -0.44857141999999994,
+      "best_day": 0.5714285800000001,
+      "days": 2,
+      "drawdown": 1.0,
+      "effective_dates": 2.0,
+      "excluding_best_day": -1.0,
+      "games": 2,
+      "net": -0.4285714199999999,
+      "peak_day": 1,
+      "peak_game": 1,
+      "roi": -0.21428570999999996,
+      "stakes": 2,
+      "stress_drawdown": 1.01,
+      "stress_net": -0.45999999159999994,
+      "weeks": 2,
+      "worst_day": -1.0
+    },
+    "H09_follow_initial": {
+      "after_cost": -8.60358265,
+      "best_day": 1.0499999999999998,
+      "days": 13,
+      "drawdown": 9.663582649999999,
+      "effective_dates": 9.756756756756756,
+      "excluding_best_day": -9.46358265,
+      "games": 15,
+      "net": -8.41358265,
+      "peak_day": 4,
+      "peak_game": 3,
+      "roi": -0.4428201394736842,
+      "stakes": 19,
+      "stress_drawdown": 9.870310996999999,
+      "stress_net": -8.695310997,
+      "weeks": 8,
+      "worst_day": -2.0
+    },
+    "H09_opposite_delayed": {
+      "after_cost": 2.17599948,
+      "best_day": 0.84033614,
+      "days": 3,
+      "drawdown": 0,
+      "effective_dates": 3.0,
+      "excluding_best_day": 1.36566334,
+      "games": 3,
+      "net": 2.20599948,
+      "peak_day": 1,
+      "peak_game": 1,
+      "roi": 0.73533316,
+      "stakes": 3,
+      "stress_drawdown": 0,
+      "stress_net": 2.1318794904000002,
+      "weeks": 2,
+      "worst_day": 0.64102565
+    },
+    "H09_opposite_initial": {
+      "after_cost": 4.9937600999999985,
+      "best_day": 1.48,
+      "days": 13,
+      "drawdown": 3.15966386,
+      "effective_dates": 9.756756756756756,
+      "excluding_best_day": 3.703760099999999,
+      "games": 15,
+      "net": 5.183760099999999,
+      "peak_day": 4,
+      "peak_game": 3,
+      "roi": 0.27282947894736836,
+      "stakes": 19,
+      "stress_drawdown": 3.2264705828,
+      "stress_net": 4.7700848979999995,
+      "weeks": 8,
+      "worst_day": -2.15966386
+    },
+    "H10": {
+      "after_cost": 0.6300000000000001,
+      "best_day": 2.4,
+      "days": 13,
+      "drawdown": 4.0,
+      "effective_dates": 10.93939393939394,
+      "excluding_best_day": -1.5799999999999998,
+      "games": 19,
+      "net": 0.8200000000000001,
+      "peak_day": 3,
+      "peak_game": 1,
+      "roi": 0.04315789473684211,
+      "stakes": 19,
+      "stress_drawdown": 4.039999999999999,
+      "stress_net": 0.41359999999999963,
+      "weeks": 6,
+      "worst_day": -2.0
+    },
+    "H11": {
+      "after_cost": -9.788861432786478,
+      "best_day": 2.26,
+      "days": 84,
+      "drawdown": 14.903132352987221,
+      "effective_dates": 67.43859649122807,
+      "excluding_best_day": -10.808861432786477,
+      "games": 124,
+      "net": -8.548861432786477,
+      "peak_day": 4,
+      "peak_game": 1,
+      "roi": -0.06894243090956836,
+      "stakes": 124,
+      "stress_drawdown": 16.55506970592748,
+      "stress_net": -10.697884204130748,
+      "weeks": 27,
+      "worst_day": -3.0
+    },
+    "both": {
+      "after_cost": -33.25592648933874,
+      "best_day": 7.204225352112676,
+      "days": 172,
+      "drawdown": 51.87257022500029,
+      "effective_dates": 138.0750622554251,
+      "excluding_best_day": -34.230151841451416,
+      "games": 597,
+      "net": -27.02592648933874,
+      "peak_day": 9,
+      "peak_game": 2,
+      "roi": -0.04338029934083265,
+      "stakes": 623,
+      "stress_drawdown": 61.5951188205003,
+      "stress_net": -39.31540795955197,
+      "weeks": 27,
+      "worst_day": -6.0
+    },
+    "capped": {
+      "after_cost": -26.53861846596354,
+      "best_day": 4.172857142857143,
+      "days": 172,
+      "drawdown": 37.64661612599013,
+      "effective_dates": 160.4652493867539,
+      "excluding_best_day": -26.281475608820685,
+      "games": 443,
+      "net": -22.10861846596354,
+      "peak_day": 3,
+      "peak_game": 1,
+      "roi": -0.049906587959285646,
+      "stakes": 443,
+      "stress_drawdown": 44.753683803470366,
+      "stress_net": -30.816446096644277,
+      "weeks": 27,
+      "worst_day": -3.0
+    }
+  },
+  "sha256": {
+    "data/history/h03.csv": "83697d0b11d6ba9f4f52e50f3f65e8fe32fb4f6f5ae89e637ceef7542c952c07",
+    "data/props/events.jsonl": "6cdb4b5e60627fa1c38218da9da2e8e083715cbffbc46129481014febcd32f81",
+    "data/replay/primary.jsonl": "fa7febe9d140c5add75464bbd8b18b5ad226db21c8142e46d74123aa75b7cc62",
+    "data/reversal/games.jsonl": "7e65fa820ee29a05fcc13261676bb58d10e5339975b40944cbdc0ffb0ee9ef16",
+    "data/runline/decisions.json": "7818f59e4a87625439fe5a98271b791fdc8c25a9a4d64aee96e373f9999e0f5b",
+    "data/runline/forecasts.json": "968d5d5a584ba534d463ed8f6e2b193c1e3c092234caefa15a26f88ffcdfc45e",
+    "research/protocol-v12.md": "ecaa349cae91877352880b2d7cb1cdc8759a8cc690dc80637adba791c6f0f375",
+    "research/runs/history.json": "6f0c8c6161b6b8eeb20079d0db1b4a360a381ca536cce88ff0bcd81489f43ced",
+    "research/runs/props.json": "476d6eb25b8fb091f4ebbb96cb83c382d997e87ac91a7c8f1086b55b3752e1ba",
+    "research/runs/replay.json": "184956227c99284862b191d6eae367dd07de2447dc1871b6d102752078cdff9c",
+    "research/runs/reversal.json": "646be7393d8058fd944e421b601fceab677cdbe9997df1bb15ca3fbad21f3a9a",
+    "research/runs/runline.json": "3e9ca2a1ea888d1a40605a0d9a4c440794762ae016eb2e584e561f20c0a3f1ed"
+  },
+  "universe": 2376
+}

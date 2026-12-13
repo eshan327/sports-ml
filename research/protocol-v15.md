@@ -1,0 +1,7 @@
+# H14 · Can we replay a forecast revision against an outdoor game total?
+
+December 13, 2026. Chapter 8C feasibility pilot. H01's archive has been studied, calendar and Zarr metadata inspected. No HRRR temperature values or totals movements evaluated before this record.
+
+Use H01 kept games at Citi Field, Fenway Park and Citizens Bank Park, July 7–31, 2026, scheduled from 22:30 through 23:30 UTC. Validate park against the game logs. Retrieve NOAA HRRR surface forecast vintages initialized at 15 and 19 UTC for the same 23 UTC valid hour. Extract 2 m temperature at the nearest projected grid point. Require every required S3 object timestamp plus a ten-minute buffer by T−60 for a historical availability proxy. Record the stronger barrier separately. Without a timestamp of actual receipt, no forecast is verified as known on this machine.
+
+At T−60 and T−5 retain the unique eligible main DraftKings full-game total with a complete over/under pair at the same threshold, applying H01's two-hour state, price and margin rules. Record coverage losses including strike changes, fresh updates and unchanged prices. For games with both vintages in time and the original threshold still the main line, compare the direction of temperature revision with change in proportional over probability. A positive association would be consistent with the mechanism. Give counts and raw examples only. No model, return estimate or threshold optimization. The sample is small and selected, and this diagnostic omits wind, rain, lineup shocks, pitching changes and revised schedules.

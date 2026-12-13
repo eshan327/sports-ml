@@ -18,7 +18,8 @@ EAST = ZoneInfo("America/New_York")
 SLOTS = ("18:00", "18:05", "18:50")
 MONTH_LIMIT = 100  # Per sport. Even a timeout burns its local slot.
 RESERVE = 25
-BOOKS = {"draftkings", "fanduel", "betmgm", "betrivers"}
+CORE = {"draftkings", "fanduel", "betmgm", "betrivers"}
+BOOKS = CORE | {"pinnacle", "espnbet", "hardrockbet", "ballybet", "betparx", "betonlineag"}
 MARKETS = ("h2h", "spreads", "totals")
 
 
@@ -46,7 +47,7 @@ def indexed(rows, key, rejected):
             yield k, row
 
 
-def normalize(events, sport, received, kind="h2h"):
+def normalize(events, sport, received, kind="h2h", books=BOOKS):
     if kind not in MARKETS:
         raise ValueError("Unknown contract")
     pairs, rejected = [], Counter()
@@ -65,7 +66,7 @@ def normalize(events, sport, received, kind="h2h"):
             rejected["started_or_too_close"] += 1
             continue
         for name, book in indexed(event["bookmakers"], "key", rejected):
-            if name not in BOOKS:
+            if name not in books:
                 rejected["other_book"] += 1
                 continue
             try:
@@ -128,7 +129,8 @@ def acquire(sport, key, started):
 
     for phase, path in [
         ("check", "/v4/sports/"),
-        ("odds", f"/v4/sports/{SPORTS[sport]}/odds/?regions=us&markets={','.join(MARKETS)}&oddsFormat=decimal"),
+        ("odds", f"/v4/sports/{SPORTS[sport]}/odds/?bookmakers={','.join(sorted(BOOKS))}"
+                 f"&markets={','.join(MARKETS)}&oddsFormat=decimal"),
     ]:
         sent = now()
         meta[phase] = {"path": path, "sent": sent.isoformat()}
@@ -207,7 +209,27 @@ CREATE TRIGGER IF NOT EXISTS fixed_update BEFORE UPDATE ON receipts
     BEGIN SELECT RAISE(ABORT, 'append only'); END;
 CREATE TRIGGER IF NOT EXISTS fixed_delete BEFORE DELETE ON receipts
     BEGIN SELECT RAISE(ABORT, 'append only'); END;
+CREATE TABLE IF NOT EXISTS shadow (
+    id INTEGER PRIMARY KEY REFERENCES receipts, frozen TEXT NOT NULL,
+    decisions TEXT NOT NULL, sha256 TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS score_reads (
+    id INTEGER PRIMARY KEY REFERENCES attempts, sent TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS score_receipts (
+    id INTEGER PRIMARY KEY REFERENCES score_reads, metadata TEXT NOT NULL, raw BLOB
+);
+CREATE TABLE IF NOT EXISTS extra_reads (
+    id INTEGER PRIMARY KEY REFERENCES attempts, sent TEXT NOT NULL, path TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS extra_receipts (
+    id INTEGER PRIMARY KEY REFERENCES extra_reads, metadata TEXT NOT NULL, raw BLOB
+);
 """
+for table in ("shadow", "score_reads", "score_receipts", "extra_reads", "extra_receipts"):
+    for op in ("UPDATE", "DELETE"):
+        SCHEMA += f"""CREATE TRIGGER IF NOT EXISTS fixed_{table}_{op} BEFORE {op} ON {table}
+            BEGIN SELECT RAISE(ABORT, 'append only'); END;"""
 
 
 def capture(sport, mode):
@@ -243,6 +265,17 @@ def capture(sport, mode):
                            ((attempt, *row) for row in pairs))
             db.executemany("INSERT INTO lines VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
                            ((attempt, *row) for row in lines))
+        if mode == "tick":
+            local = started.astimezone(EAST).strftime("%H:%M")
+            if local == SLOTS[0] and meta["state"] in {"ok", "no_pairs"}:
+                from .shadow import freeze
+                freeze(db, attempt, parse(slot), meta, raw, now)
+            if local == SLOTS[-1] and meta["state"] in {"ok", "no_pairs", "offseason"}:
+                from .shadow import collect_scores
+                collect_scores(db, attempt, parse(slot), meta, key, now, fetch)
+            if meta["state"] in {"ok", "no_pairs"}:
+                from .extra import collect
+                collect(db, attempt, parse(slot), meta, raw, key, now, fetch)
     return dict(meta, sport=sport, slot=slot, id=attempt)
 
 

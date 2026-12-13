@@ -1,0 +1,307 @@
+{
+  "annual": {
+    "2018": {
+      "other": {
+        "delta_brier": 0.0001991021044819212,
+        "delta_log": 0.00041644031780295335,
+        "games": 1755
+      },
+      "weekend_day": {
+        "delta_brier": 0.00044146461649114153,
+        "delta_log": 0.0008908715414452213,
+        "games": 464
+      }
+    },
+    "2019": {
+      "other": {
+        "delta_brier": 5.9558705065277905e-05,
+        "delta_log": 0.00010884416944203028,
+        "games": 1780
+      },
+      "weekend_day": {
+        "delta_brier": 0.0001756447273225932,
+        "delta_log": 0.00036293843718330197,
+        "games": 448
+      }
+    },
+    "2020": {
+      "other": {
+        "delta_brier": -1.1581151777749321e-05,
+        "delta_log": -2.8759748075392017e-05,
+        "games": 601
+      },
+      "weekend_day": {
+        "delta_brier": -0.0015478694027699455,
+        "delta_log": -0.0032248735433370876,
+        "games": 123
+      }
+    },
+    "2021": {
+      "other": {
+        "delta_brier": -0.0001381515699936244,
+        "delta_log": -0.00029137181117643013,
+        "games": 1722
+      },
+      "weekend_day": {
+        "delta_brier": -0.00025102285406455546,
+        "delta_log": -0.0005161981654548933,
+        "games": 466
+      }
+    },
+    "2022": {
+      "other": {
+        "delta_brier": 7.102225666532457e-05,
+        "delta_log": 0.00014559679854639183,
+        "games": 1747
+      },
+      "weekend_day": {
+        "delta_brier": 8.395059838627222e-05,
+        "delta_log": 0.00025052762346382967,
+        "games": 478
+      }
+    },
+    "2023": {
+      "other": {
+        "delta_brier": -6.892488285157237e-05,
+        "delta_log": -0.0001391700146826248,
+        "games": 1326
+      },
+      "weekend_day": {
+        "delta_brier": 0.0003045976672243809,
+        "delta_log": 0.0006273151387063927,
+        "games": 415
+      }
+    }
+  },
+  "both_ages_le_120": {
+    "other": {
+      "age_minutes": {
+        "5": {
+          "median": 32.0,
+          "over_120": 0,
+          "p90": 94.0
+        },
+        "90": {
+          "median": 25.0,
+          "over_120": 0,
+          "p90": 82.0
+        }
+      },
+      "away_from_winner": 2382,
+      "dates": 884,
+      "delta_brier": -4.899668046955264e-05,
+      "delta_brier_ci95": [
+        -0.00024020441189458628,
+        0.00013543761109535796
+      ],
+      "delta_log": -0.00011004959375839033,
+      "delta_log_ci95": [
+        -0.0005131646575494209,
+        0.0002755125142835296
+      ],
+      "games": 6141,
+      "home_rate": 0.5236932095749878,
+      "mean_abs_move_changed": 0.005862917578455557,
+      "metrics": {
+        "p_5": {
+          "brier": 0.23885866196314762,
+          "log_loss": 0.6703686178047079,
+          "mean_p": 0.5285941522918058
+        },
+        "p_90": {
+          "brier": 0.23890765864361718,
+          "log_loss": 0.6704786673984661,
+          "mean_p": 0.5284225094268628
+        }
+      },
+      "toward_winner": 2574,
+      "unchanged": 1185,
+      "updated": 5259,
+      "weeks": 140
+    },
+    "weekend_day": {
+      "age_minutes": {
+        "5": {
+          "median": 30.0,
+          "over_120": 0,
+          "p90": 97.0
+        },
+        "90": {
+          "median": 27.0,
+          "over_120": 0,
+          "p90": 85.0
+        }
+      },
+      "away_from_winner": 385,
+      "dates": 229,
+      "delta_brier": -5.7874079783818456e-05,
+      "delta_brier_ci95": [
+        -0.0007805712486916887,
+        0.000631341364766194
+      ],
+      "delta_log": -9.391965143585743e-05,
+      "delta_log_ci95": [
+        -0.0015815523183651617,
+        0.001297629184717785
+      ],
+      "games": 964,
+      "home_rate": 0.5383817427385892,
+      "mean_abs_move_changed": 0.00815428010725265,
+      "metrics": {
+        "p_5": {
+          "brier": 0.23588365005840226,
+          "log_loss": 0.6642450084979651,
+          "mean_p": 0.5354582125238458
+        },
+        "p_90": {
+          "brier": 0.2359415241381861,
+          "log_loss": 0.6643389281494009,
+          "mean_p": 0.5343757599870683
+        }
+      },
+      "toward_winner": 393,
+      "unchanged": 186,
+      "updated": 822,
+      "weeks": 133
+    },
+    "weekend_minus_other": {
+      "delta_brier": -8.877399314265813e-06,
+      "delta_brier_ci95": [
+        -0.0007790871914817606,
+        0.0007063323211838444
+      ],
+      "delta_log": 1.6129942322532905e-05,
+      "delta_log_ci95": [
+        -0.001541564854969224,
+        0.0014782443998063893
+      ]
+    }
+  },
+  "coverage": {
+    "eligible": 11325,
+    "excluded": {
+      "ambiguous": 552,
+      "conflict_5": 14,
+      "conflict_90": 20,
+      "missing_90": 75,
+      "no_history": 969,
+      "nonstandard": 62,
+      "unknown_team": 5,
+      "unmatched": 30
+    },
+    "source_rows": 13052
+  },
+  "credit": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+  "games_sha256": "1857c2da94b944ea962b6a639f1898e7491739e761eb308cb374d71e7a27c663",
+  "inputs": {
+    "data/baseball/forecasts.csv": "8c9e490cab8bdf2e10932e7ab033fe45a54d7d474c80e3f14d081fcf52582e0c",
+    "data/raw/games.parquet": "0bfa4128fd262cc628843e46dc60b4790e8a68c7e303e306a6452bc4fd5b2f36",
+    "data/raw/line_history.parquet": "3afdc4771f7a0bc5f15028bb7a74d66fd19a04d3e633c009dc0a4ad632fdde88"
+  },
+  "primary": {
+    "other": {
+      "age_minutes": {
+        "5": {
+          "median": 47.0,
+          "over_120": 1959,
+          "p90": 204.0
+        },
+        "90": {
+          "median": 43.0,
+          "over_120": 1714,
+          "p90": 197.0
+        }
+      },
+      "away_from_winner": 2787,
+      "dates": 915,
+      "delta_brier": 2.723803609535941e-05,
+      "delta_brier_ci95": [
+        -0.00012101347954071417,
+        0.0001739570600845932
+      ],
+      "delta_log": 5.322882986264245e-05,
+      "delta_log_ci95": [
+        -0.0002550254392432256,
+        0.0003583252557587818
+      ],
+      "games": 8931,
+      "home_rate": 0.5305117008173776,
+      "mean_abs_move_changed": 0.0061128545058148805,
+      "metrics": {
+        "p_5": {
+          "brier": 0.23843564075280774,
+          "log_loss": 0.6695623594953786,
+          "mean_p": 0.5316066716921881
+        },
+        "p_90": {
+          "brier": 0.23840840271671238,
+          "log_loss": 0.6695091306655159,
+          "mean_p": 0.5314288262096739
+        }
+      },
+      "toward_winner": 2954,
+      "unchanged": 3190,
+      "updated": 6090,
+      "weeks": 141
+    },
+    "weekend_day": {
+      "age_minutes": {
+        "5": {
+          "median": 67.0,
+          "over_120": 963,
+          "p90": 515.0
+        },
+        "90": {
+          "median": 113.0,
+          "over_120": 1160,
+          "p90": 518.0
+        }
+      },
+      "away_from_winner": 602,
+      "dates": 273,
+      "delta_brier": 5.960745667685107e-05,
+      "delta_brier_ci95": [
+        -0.0002519302146041575,
+        0.0003906712660243624
+      ],
+      "delta_log": 0.00013318337958860628,
+      "delta_log_ci95": [
+        -0.0005114551770145989,
+        0.0008177197046697218
+      ],
+      "games": 2394,
+      "home_rate": 0.5401002506265664,
+      "mean_abs_move_changed": 0.007827448564417623,
+      "metrics": {
+        "p_5": {
+          "brier": 0.23762834036453917,
+          "log_loss": 0.6679058002067187,
+          "mean_p": 0.5360852811550548
+        },
+        "p_90": {
+          "brier": 0.23756873290786232,
+          "log_loss": 0.6677726168271301,
+          "mean_p": 0.5356392322297074
+        }
+      },
+      "toward_winner": 629,
+      "unchanged": 1163,
+      "updated": 1289,
+      "weeks": 137
+    },
+    "weekend_minus_other": {
+      "delta_brier": 3.236942058149166e-05,
+      "delta_brier_ci95": [
+        -0.00031336805410908403,
+        0.0004098372506043757
+      ],
+      "delta_log": 7.995454972596383e-05,
+      "delta_log_ci95": [
+        -0.0006350875873237878,
+        0.0008596108931173296
+      ]
+    }
+  },
+  "protocol": "fc84839959fd3ff75a66ba40b15d135d580a3334f8c5adf08283e719facac9e4",
+  "source": "Archangel0x01 v4, TeamRankings consensus"
+}

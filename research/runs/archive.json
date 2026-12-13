@@ -1,0 +1,406 @@
+{
+  "attribution": [
+    "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+    "PropLine (prop-line.com), CC BY 4.0",
+    "SmartStake MLB Player Prop Odds and Results (2026), CC BY 4.0",
+    "Arnav Saraogi, MLB Odds Dataset, public file inventory only",
+    "Archangel0x01 v4, coverage comparison"
+  ],
+  "files": {
+    "mlb_graded_props_14d_part1.csv.gz": {
+      "bytes": 5018732,
+      "sha256": "a0791c1659bf4efd0425fd7000a39803c401a5f061772e3ba3d0f18e3c39775e",
+      "url": "https://huggingface.co/datasets/propline/graded-player-props-sample/resolve/f37857bfdc67ac4e3ecb2851eb274aee7601057d/mlb_graded_props_14d_part1.csv.gz"
+    },
+    "mlb_graded_props_14d_part2.csv.gz": {
+      "bytes": 5027969,
+      "sha256": "caf4648845938367ad6a8e80b67af32fe9794b25ba4dbacb25bc1420f33a4d4a",
+      "url": "https://huggingface.co/datasets/propline/graded-player-props-sample/resolve/f37857bfdc67ac4e3ecb2851eb274aee7601057d/mlb_graded_props_14d_part2.csv.gz"
+    },
+    "mlb_odds_dataset.json": {
+      "bytes": 80120813,
+      "sha256": "3f952fd0bfae9f4f2d17e66692cb936ce6e1a5f6b415318012090c85933b882b",
+      "url": "https://github.com/ArnavSaraogi/mlb-odds-scraper/releases/download/dataset/mlb_odds_dataset.json"
+    },
+    "mon=2026-07-part-000.parquet": {
+      "bytes": 51765307,
+      "sha256": "b8c28cbd0f4cc37597772dfff99d9cbd0a59a6fa2e6fd1cfef49c399ed6d0ada",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-player-props/resolve/7cedfd3fe29f2de4f675039410a48160739323fc/mon=2026-07/part-000.parquet"
+    }
+  },
+  "propline": {
+    "common_thresholds": [
+      {
+        "agreeing_actuals": 246,
+        "conflicting_actuals": 0,
+        "contracts": 252,
+        "events": 157,
+        "mark": "close",
+        "market": "pitcher_strikeouts",
+        "same_timestamp": 0
+      },
+      {
+        "agreeing_actuals": 255,
+        "conflicting_actuals": 0,
+        "contracts": 258,
+        "events": 158,
+        "mark": "open",
+        "market": "pitcher_strikeouts",
+        "same_timestamp": 0
+      }
+    ],
+    "coverage": [
+      {
+        "book": "draftkings",
+        "comparable_lines": 7332,
+        "events": 175,
+        "labeled_rows": 6512,
+        "line_changes": 222,
+        "market": "batter_hits",
+        "out_of_order": 0,
+        "player_events": 3666,
+        "rows": 7332
+      },
+      {
+        "book": "draftkings",
+        "comparable_lines": 1676,
+        "events": 104,
+        "labeled_rows": 8972,
+        "line_changes": 6,
+        "market": "batter_total_bases",
+        "out_of_order": 0,
+        "player_events": 2176,
+        "rows": 10178
+      },
+      {
+        "book": "draftkings",
+        "comparable_lines": 646,
+        "events": 172,
+        "labeled_rows": 3041,
+        "line_changes": 162,
+        "market": "pitcher_strikeouts",
+        "out_of_order": 0,
+        "player_events": 325,
+        "rows": 3101
+      },
+      {
+        "book": "fanduel",
+        "comparable_lines": 0,
+        "events": 104,
+        "labeled_rows": 7712,
+        "line_changes": 0,
+        "market": "batter_total_bases",
+        "out_of_order": 0,
+        "player_events": 2201,
+        "rows": 8804
+      },
+      {
+        "book": "fanduel",
+        "comparable_lines": 614,
+        "events": 171,
+        "labeled_rows": 2268,
+        "line_changes": 80,
+        "market": "pitcher_strikeouts",
+        "out_of_order": 0,
+        "player_events": 309,
+        "rows": 2316
+      }
+    ],
+    "events": 176,
+    "first_start": "2026-09-15 22:40:00+00",
+    "last_start": "2026-09-27 21:05:00+00",
+    "outcomes": 398497,
+    "paired": [
+      {
+        "book": "draftkings",
+        "events": 175,
+        "labeled": 3229,
+        "mark": "close",
+        "market": "batter_hits",
+        "pairs": 3631,
+        "player_events": 3631
+      },
+      {
+        "book": "draftkings",
+        "events": 175,
+        "labeled": 3233,
+        "mark": "open",
+        "market": "batter_hits",
+        "pairs": 3636,
+        "player_events": 3636
+      },
+      {
+        "book": "draftkings",
+        "events": 104,
+        "labeled": 729,
+        "mark": "close",
+        "market": "batter_total_bases",
+        "pairs": 808,
+        "player_events": 808
+      },
+      {
+        "book": "draftkings",
+        "events": 104,
+        "labeled": 750,
+        "mark": "open",
+        "market": "batter_total_bases",
+        "pairs": 830,
+        "player_events": 830
+      },
+      {
+        "book": "draftkings",
+        "events": 171,
+        "labeled": 314,
+        "mark": "close",
+        "market": "pitcher_strikeouts",
+        "pairs": 320,
+        "player_events": 320
+      },
+      {
+        "book": "draftkings",
+        "events": 172,
+        "labeled": 316,
+        "mark": "open",
+        "market": "pitcher_strikeouts",
+        "pairs": 322,
+        "player_events": 322
+      },
+      {
+        "book": "fanduel",
+        "events": 166,
+        "labeled": 276,
+        "mark": "close",
+        "market": "pitcher_strikeouts",
+        "pairs": 282,
+        "player_events": 282
+      },
+      {
+        "book": "fanduel",
+        "events": 169,
+        "labeled": 301,
+        "mark": "open",
+        "market": "pitcher_strikeouts",
+        "pairs": 307,
+        "player_events": 307
+      }
+    ],
+    "providers": 24,
+    "rows": 398497,
+    "wrong_sport": 0
+  },
+  "saraogi": {
+    "by_year": {
+      "2021": {
+        "both_moneyline": 2117,
+        "draftkings_also_in_v4": 2121,
+        "draftkings_moneyline": 2121,
+        "draftkings_pointspread": 2121,
+        "draftkings_totals": 2099,
+        "either_moneyline": 2131,
+        "fanduel_moneyline": 2127,
+        "fanduel_pointspread": 2126,
+        "fanduel_totals": 2127,
+        "matched": 2131
+      },
+      "2022": {
+        "both_moneyline": 2264,
+        "draftkings_also_in_v4": 2271,
+        "draftkings_moneyline": 2276,
+        "draftkings_pointspread": 2276,
+        "draftkings_totals": 2274,
+        "either_moneyline": 2277,
+        "fanduel_moneyline": 2265,
+        "fanduel_pointspread": 2266,
+        "fanduel_totals": 2266,
+        "matched": 2280
+      },
+      "2023": {
+        "both_moneyline": 2345,
+        "draftkings_also_in_v4": 2333,
+        "draftkings_moneyline": 2345,
+        "draftkings_pointspread": 2345,
+        "draftkings_totals": 2345,
+        "either_moneyline": 2345,
+        "fanduel_also_in_v4": 751,
+        "fanduel_moneyline": 2345,
+        "fanduel_pointspread": 2345,
+        "fanduel_totals": 2345,
+        "matched": 2345
+      },
+      "2024": {
+        "both_moneyline": 2341,
+        "draftkings_also_in_v4": 349,
+        "draftkings_moneyline": 2342,
+        "draftkings_pointspread": 2353,
+        "draftkings_totals": 2353,
+        "either_moneyline": 2353,
+        "fanduel_moneyline": 2352,
+        "fanduel_pointspread": 2353,
+        "fanduel_totals": 2353,
+        "matched": 2361
+      },
+      "2025": {
+        "both_moneyline": 1658,
+        "draftkings_moneyline": 1658,
+        "draftkings_pointspread": 1658,
+        "draftkings_totals": 1659,
+        "either_moneyline": 1658,
+        "fanduel_moneyline": 1658,
+        "fanduel_pointspread": 1658,
+        "fanduel_totals": 1659,
+        "matched": 1663
+      }
+    },
+    "exclusions": {
+      "ambiguous": 209,
+      "nonstandard": 27,
+      "score_missing_or_mismatch": 19,
+      "unmatched": 5
+    },
+    "first": "2021-04-01",
+    "game_types": {
+      "A": 4,
+      "D": 65,
+      "F": 28,
+      "L": 46,
+      "R": 11040,
+      "S": 1604,
+      "Unknown": 312,
+      "W": 22
+    },
+    "last": "2025-08-16",
+    "totals": {
+      "both_moneyline": 10725,
+      "draftkings_also_in_v4": 7074,
+      "draftkings_moneyline": 10742,
+      "draftkings_pointspread": 10753,
+      "draftkings_totals": 10730,
+      "either_moneyline": 10764,
+      "fanduel_also_in_v4": 751,
+      "fanduel_moneyline": 10747,
+      "fanduel_pointspread": 10748,
+      "fanduel_totals": 10750,
+      "matched": 10780
+    }
+  },
+  "smartstake": {
+    "coverage": [
+      {
+        "book": "draftkings",
+        "games": 54,
+        "market": "player bases",
+        "rows": 338479
+      },
+      {
+        "book": "draftkings",
+        "games": 54,
+        "market": "player batting walks",
+        "rows": 300302
+      },
+      {
+        "book": "draftkings",
+        "games": 54,
+        "market": "player hits",
+        "rows": 717646
+      },
+      {
+        "book": "draftkings",
+        "games": 54,
+        "market": "player home runs",
+        "rows": 34442
+      },
+      {
+        "book": "draftkings",
+        "games": 54,
+        "market": "player rbis",
+        "rows": 555012
+      },
+      {
+        "book": "draftkings",
+        "games": 54,
+        "market": "player strikeouts",
+        "rows": 85389
+      },
+      {
+        "book": "fanduel",
+        "games": 54,
+        "market": "player bases",
+        "rows": 83830
+      },
+      {
+        "book": "fanduel",
+        "games": 54,
+        "market": "player hits",
+        "rows": 52807
+      },
+      {
+        "book": "fanduel",
+        "games": 54,
+        "market": "player home runs",
+        "rows": 43967
+      },
+      {
+        "book": "fanduel",
+        "games": 54,
+        "market": "player rbis",
+        "rows": 51457
+      },
+      {
+        "book": "fanduel",
+        "games": 54,
+        "market": "player strikeouts",
+        "rows": 27963
+      }
+    ],
+    "first_utc": "2026-07-01 00:05:00",
+    "games": 59,
+    "labeled": 0,
+    "last_utc": "2026-07-05 17:35:00",
+    "paired": [
+      {
+        "book": "draftkings",
+        "games": 54,
+        "market": "player bases",
+        "paired_minutes": 4839,
+        "player_game_lines": 601
+      },
+      {
+        "book": "draftkings",
+        "games": 52,
+        "market": "player batting walks",
+        "paired_minutes": 3895,
+        "player_game_lines": 984
+      },
+      {
+        "book": "draftkings",
+        "games": 54,
+        "market": "player hits",
+        "paired_minutes": 9717,
+        "player_game_lines": 1171
+      },
+      {
+        "book": "draftkings",
+        "games": 54,
+        "market": "player rbis",
+        "paired_minutes": 7674,
+        "player_game_lines": 1042
+      },
+      {
+        "book": "draftkings",
+        "games": 53,
+        "market": "player strikeouts",
+        "paired_minutes": 2493,
+        "player_game_lines": 175
+      },
+      {
+        "book": "fanduel",
+        "games": 54,
+        "market": "player strikeouts",
+        "paired_minutes": 2257,
+        "player_game_lines": 127
+      }
+    ],
+    "prior_prop_game_overlap": 0,
+    "rows": 38970317
+  }
+}

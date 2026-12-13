@@ -1,10 +1,15 @@
 """Local MLB collection and macOS scheduler."""
 import argparse
+import json
 import os
 from pathlib import Path
 import plistlib
+import shutil
+import socket
+import sqlite3
 import stat
 import sys
+from tempfile import NamedTemporaryFile
 import time
 
 from . import capture
@@ -73,11 +78,45 @@ def collect(sport, mode):
         del os.environ["ODDS_API_KEY"]
 
 
+def diagnostics(state, archive=False):
+    """Run after a scheduled window, without making further network requests."""
+    from . import backup, extra, health, shadow
+
+    path = capture.DB.with_name("status.json")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    audit = health.report(capture.DB)
+    summary = dict(host=socket.gethostname(), checked=capture.now().isoformat(),
+                   tick=state, health=audit, free_bytes=shutil.disk_usage(path.parent).free,
+                   source="The Odds API v4", recovery="research/health.md",
+                   experiments="research/README.md")
+    if audit["integrity_ok"]:
+        summary["collector"] = capture.status()
+        try:
+            summary["prospective"] = shadow.report(capture.DB)
+        except (ValueError, LookupError, TypeError, OverflowError, sqlite3.Error):
+            summary["prospective"] = {"state": "replay_error"}
+        try:
+            summary["supplement"] = extra.report(capture.DB)
+        except (ValueError, LookupError, TypeError, AttributeError, OverflowError, sqlite3.Error):
+            summary["supplement"] = {"state": "replay_error"}
+        if archive and all(summary[k].get("state") != "replay_error"
+                           for k in ("prospective", "supplement")):
+            summary["backup"] = backup.backup(capture.DB)
+    with NamedTemporaryFile("w", dir=path.parent, delete=False) as f:
+        json.dump(summary, f, indent=2, sort_keys=True, allow_nan=False)
+        f.write("\n")
+    os.replace(f.name, path)
+    return summary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["run", "tick", "plist", "once"])
+    parser.add_argument("action", choices=["run", "tick", "plist", "once", "report"])
     parser.add_argument("sport", choices=capture.SPORTS)
     args = parser.parse_args()
+    if args.action == "report":
+        print(json.dumps(diagnostics("manual_report"), indent=2, sort_keys=True))
+        return 0
     if args.action == "once":
         state = collect(args.sport, "once")
         print(state)
@@ -86,7 +125,10 @@ def main():
         sys.stdout.buffer.write(plist(args.sport))
         return 0
     while True:
+        local = capture.now().astimezone(capture.EAST).strftime("%H:%M")
         state = tick(args.sport)
+        if local in capture.SLOTS:
+            diagnostics(state, archive=local == capture.SLOTS[-1])
         if state not in {"idle", "duplicate", "not_due"}:
             print(state, flush=True)
         if args.action == "tick":

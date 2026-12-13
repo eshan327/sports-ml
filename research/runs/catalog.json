@@ -1,0 +1,818 @@
+{
+  "archive_sha256": "6c6f6fd684348286aa36bdcac5f3b09c809fa6f6fa8be055dfbf59c5ccd12057",
+  "archives": {
+    "archive_coverage": {
+      "groups_n": 639,
+      "providers": 27,
+      "records": 551771,
+      "sha256": "68e81558b47050d37efab03bb39656ee63052d6fa0b6dd37a2f9d176d0c63738"
+    },
+    "clock_coverage": {
+      "groups_n": 430,
+      "providers": 66,
+      "records": 89317,
+      "sha256": "85c349562c1a0beeb4af3473084d9b6ef8c6172e44df2d48d8da5b82b9c16d12"
+    },
+    "consensus_coverage": {
+      "groups_n": 30,
+      "providers": 1,
+      "records": 361155,
+      "sha256": "8384717913a59ec139e6b5df060363d00dcaac6ed9722fe4bea195c0d8390250"
+    },
+    "lineups_coverage": {
+      "groups_n": 354,
+      "providers": 73,
+      "records": 85030536,
+      "sha256": "d69b13be1f3c068dda737087956ff4bd7a3cb056df8906ab9659f90213433f21"
+    },
+    "props_coverage": {
+      "groups_n": 342,
+      "providers": 74,
+      "records": 582421320,
+      "sha256": "b62186b5e37d48f9190819c886d96e0a1cdf6f76dfdf3d060b55f9f9d8a41b09"
+    },
+    "smart_coverage": {
+      "groups_n": 439,
+      "providers": 67,
+      "records": 149734016,
+      "sha256": "ac36014788f749c4e87ad82e1ff50dae038746ae720ea7458b13740e564af736"
+    }
+  },
+  "both": [
+    {
+      "market": "1st half moneyline",
+      "same_strike": 264,
+      "simultaneous_games": 264
+    },
+    {
+      "market": "1st half run line",
+      "same_strike": 26,
+      "simultaneous_games": 28
+    },
+    {
+      "market": "1st half total runs",
+      "same_strike": 210,
+      "simultaneous_games": 228
+    },
+    {
+      "market": "1st inning run line",
+      "same_strike": 0,
+      "simultaneous_games": 66
+    },
+    {
+      "market": "1st inning total runs",
+      "same_strike": 103,
+      "simultaneous_games": 104
+    },
+    {
+      "market": "moneyline",
+      "same_strike": 191,
+      "simultaneous_games": 191
+    },
+    {
+      "market": "run line",
+      "same_strike": 20,
+      "simultaneous_games": 190
+    },
+    {
+      "market": "total runs",
+      "same_strike": 124,
+      "simultaneous_games": 145
+    }
+  ],
+  "credit": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+  "files": {
+    "archive_books": 1,
+    "archive_games": 1,
+    "archive_history": 1,
+    "smart_lineups": 5,
+    "smart_mainlines": 37,
+    "smart_props": 17
+  },
+  "focus": {
+    "archive": [
+      {
+        "book": "DraftKings",
+        "conflicts": 0,
+        "extra_rows": 0,
+        "first_date": "2026-03-25",
+        "kind": "close",
+        "last_date": "2026-10-18",
+        "market": "moneyline",
+        "paired_games": 2464,
+        "unscored": 0
+      },
+      {
+        "book": "DraftKings",
+        "conflicts": 0,
+        "extra_rows": 0,
+        "first_date": "2026-03-25",
+        "kind": "close",
+        "last_date": "2026-10-18",
+        "market": "spread",
+        "paired_games": 2464,
+        "unscored": 0
+      },
+      {
+        "book": "DraftKings",
+        "conflicts": 0,
+        "extra_rows": 0,
+        "first_date": "2026-03-25",
+        "kind": "close",
+        "last_date": "2026-10-18",
+        "market": "total",
+        "paired_games": 2464,
+        "unscored": 0
+      },
+      {
+        "book": "DraftKings",
+        "conflicts": 0,
+        "extra_rows": 0,
+        "first_date": "2026-03-25",
+        "kind": "last_listed",
+        "last_date": "2026-10-18",
+        "market": "moneyline",
+        "paired_games": 2464,
+        "unscored": 0
+      },
+      {
+        "book": "DraftKings",
+        "conflicts": 0,
+        "extra_rows": 0,
+        "first_date": "2026-03-25",
+        "kind": "last_listed",
+        "last_date": "2026-10-18",
+        "market": "spread",
+        "paired_games": 2464,
+        "unscored": 0
+      },
+      {
+        "book": "DraftKings",
+        "conflicts": 0,
+        "extra_rows": 0,
+        "first_date": "2026-03-25",
+        "kind": "last_listed",
+        "last_date": "2026-10-18",
+        "market": "total",
+        "paired_games": 2464,
+        "unscored": 0
+      },
+      {
+        "book": "DraftKings",
+        "conflicts": 0,
+        "extra_rows": 0,
+        "first_date": "2026-03-25",
+        "kind": "open",
+        "last_date": "2026-10-18",
+        "market": "moneyline",
+        "paired_games": 2464,
+        "unscored": 0
+      },
+      {
+        "book": "DraftKings",
+        "conflicts": 0,
+        "extra_rows": 0,
+        "first_date": "2026-03-25",
+        "kind": "open",
+        "last_date": "2026-10-18",
+        "market": "spread",
+        "paired_games": 2464,
+        "unscored": 0
+      },
+      {
+        "book": "DraftKings",
+        "conflicts": 0,
+        "extra_rows": 0,
+        "first_date": "2026-03-25",
+        "kind": "open",
+        "last_date": "2026-10-18",
+        "market": "total",
+        "paired_games": 2464,
+        "unscored": 0
+      },
+      {
+        "book": "FanDuel",
+        "conflicts": 0,
+        "extra_rows": 0,
+        "first_date": "2023-06-21",
+        "kind": "last_listed",
+        "last_date": "2023-08-23",
+        "market": "moneyline",
+        "paired_games": 782,
+        "unscored": 0
+      },
+      {
+        "book": "FanDuel",
+        "conflicts": 0,
+        "extra_rows": 0,
+        "first_date": "2023-06-21",
+        "kind": "last_listed",
+        "last_date": "2023-08-23",
+        "market": "spread",
+        "paired_games": 782,
+        "unscored": 0
+      },
+      {
+        "book": "FanDuel",
+        "conflicts": 0,
+        "extra_rows": 0,
+        "first_date": "2023-06-21",
+        "kind": "last_listed",
+        "last_date": "2023-08-23",
+        "market": "total",
+        "paired_games": 782,
+        "unscored": 0
+      }
+    ],
+    "clock_coverage": [
+      {
+        "book": "draftkings",
+        "dates": 32,
+        "full_game_labels": 296,
+        "market": "1st half moneyline",
+        "pairs_60m": 298
+      },
+      {
+        "book": "draftkings",
+        "dates": 30,
+        "full_game_labels": 273,
+        "market": "1st half run line",
+        "pairs_60m": 275
+      },
+      {
+        "book": "draftkings",
+        "dates": 32,
+        "full_game_labels": 280,
+        "market": "1st half total runs",
+        "pairs_60m": 281
+      },
+      {
+        "book": "draftkings",
+        "dates": 18,
+        "full_game_labels": 109,
+        "market": "1st inning run line",
+        "pairs_60m": 109
+      },
+      {
+        "book": "draftkings",
+        "dates": 28,
+        "full_game_labels": 134,
+        "market": "1st inning total runs",
+        "pairs_60m": 135
+      },
+      {
+        "book": "draftkings",
+        "dates": 32,
+        "full_game_labels": 259,
+        "market": "moneyline",
+        "pairs_60m": 262
+      },
+      {
+        "book": "draftkings",
+        "dates": 32,
+        "full_game_labels": 257,
+        "market": "run line",
+        "pairs_60m": 258
+      },
+      {
+        "book": "draftkings",
+        "dates": 30,
+        "full_game_labels": 227,
+        "market": "total runs",
+        "pairs_60m": 229
+      },
+      {
+        "book": "fanduel",
+        "dates": 32,
+        "full_game_labels": 314,
+        "market": "1st half moneyline",
+        "pairs_60m": 317
+      },
+      {
+        "book": "fanduel",
+        "dates": 24,
+        "full_game_labels": 38,
+        "market": "1st half run line",
+        "pairs_60m": 38
+      },
+      {
+        "book": "fanduel",
+        "dates": 32,
+        "full_game_labels": 285,
+        "market": "1st half total runs",
+        "pairs_60m": 286
+      },
+      {
+        "book": "fanduel",
+        "dates": 31,
+        "full_game_labels": 247,
+        "market": "1st inning run line",
+        "pairs_60m": 248
+      },
+      {
+        "book": "fanduel",
+        "dates": 32,
+        "full_game_labels": 285,
+        "market": "1st inning total runs",
+        "pairs_60m": 287
+      },
+      {
+        "book": "fanduel",
+        "dates": 31,
+        "full_game_labels": 250,
+        "market": "moneyline",
+        "pairs_60m": 253
+      },
+      {
+        "book": "fanduel",
+        "dates": 32,
+        "full_game_labels": 273,
+        "market": "run line",
+        "pairs_60m": 274
+      },
+      {
+        "book": "fanduel",
+        "dates": 31,
+        "full_game_labels": 221,
+        "market": "total runs",
+        "pairs_60m": 223
+      }
+    ],
+    "lineup_prices": [
+      {
+        "book": "draftkings",
+        "first_utc": "2026-03-25",
+        "games": 1229,
+        "last_utc": "2026-07-17",
+        "records": 5064125
+      },
+      {
+        "book": "fanduel",
+        "first_utc": "2026-03-25",
+        "games": 1233,
+        "last_utc": "2026-07-17",
+        "records": 1440862
+      }
+    ],
+    "lineups_coverage": [
+      {
+        "book": "draftkings",
+        "first_utc": "2026-03-25",
+        "games": 1228,
+        "last_utc": "2026-07-17",
+        "market": "bases",
+        "records": 819919,
+        "rows_with_event_id": 819919
+      },
+      {
+        "book": "draftkings",
+        "first_utc": "2026-03-25",
+        "games": 1229,
+        "last_utc": "2026-07-17",
+        "market": "hits",
+        "records": 1393009,
+        "rows_with_event_id": 1393009
+      },
+      {
+        "book": "draftkings",
+        "first_utc": "2026-03-25",
+        "games": 1227,
+        "last_utc": "2026-07-17",
+        "market": "hits + runs + rbis",
+        "records": 774372,
+        "rows_with_event_id": 774372
+      },
+      {
+        "book": "draftkings",
+        "first_utc": "2026-03-25",
+        "games": 1228,
+        "last_utc": "2026-07-17",
+        "market": "rbis",
+        "records": 1381742,
+        "rows_with_event_id": 1381742
+      },
+      {
+        "book": "draftkings",
+        "first_utc": "2026-03-25",
+        "games": 1225,
+        "last_utc": "2026-07-17",
+        "market": "runs",
+        "records": 484981,
+        "rows_with_event_id": 484981
+      },
+      {
+        "book": "draftkings",
+        "first_utc": "2026-03-25",
+        "games": 1217,
+        "last_utc": "2026-07-17",
+        "market": "strikeouts",
+        "records": 210102,
+        "rows_with_event_id": 210102
+      },
+      {
+        "book": "fanduel",
+        "first_utc": "2026-03-25",
+        "games": 1226,
+        "last_utc": "2026-07-17",
+        "market": "bases",
+        "records": 347758,
+        "rows_with_event_id": 347758
+      },
+      {
+        "book": "fanduel",
+        "first_utc": "2026-03-25",
+        "games": 1228,
+        "last_utc": "2026-07-17",
+        "market": "hits",
+        "records": 338436,
+        "rows_with_event_id": 338436
+      },
+      {
+        "book": "fanduel",
+        "first_utc": "2026-05-04",
+        "games": 742,
+        "last_utc": "2026-07-17",
+        "market": "hits + runs + rbis",
+        "records": 200548,
+        "rows_with_event_id": 200548
+      },
+      {
+        "book": "fanduel",
+        "first_utc": "2026-03-25",
+        "games": 1229,
+        "last_utc": "2026-07-17",
+        "market": "rbis",
+        "records": 216793,
+        "rows_with_event_id": 216793
+      },
+      {
+        "book": "fanduel",
+        "first_utc": "2026-03-25",
+        "games": 1231,
+        "last_utc": "2026-07-17",
+        "market": "runs",
+        "records": 209831,
+        "rows_with_event_id": 209831
+      },
+      {
+        "book": "fanduel",
+        "first_utc": "2026-03-25",
+        "games": 1219,
+        "last_utc": "2026-07-17",
+        "market": "strikeouts",
+        "records": 127496,
+        "rows_with_event_id": 127496
+      }
+    ],
+    "mainlines": [
+      {
+        "book": "draftkings",
+        "first_utc": "2026-06-30",
+        "games": 487,
+        "last_utc": "2026-08-07",
+        "records": 1486275
+      },
+      {
+        "book": "fanduel",
+        "first_utc": "2026-06-30",
+        "games": 487,
+        "last_utc": "2026-08-07",
+        "records": 5455845
+      }
+    ],
+    "player_props": [
+      {
+        "book": "draftkings",
+        "first_utc": "2026-03-22",
+        "games": 1017,
+        "last_utc": "2026-06-30",
+        "records": 42337487
+      },
+      {
+        "book": "fanduel",
+        "first_utc": "2026-03-21",
+        "games": 1012,
+        "last_utc": "2026-06-30",
+        "records": 5655619
+      }
+    ],
+    "props_coverage": [
+      {
+        "book": "draftkings",
+        "first_utc": "2026-03-23",
+        "games": 1017,
+        "last_utc": "2026-06-30",
+        "market": "player bases",
+        "records": 8328593,
+        "rows_with_result": 7728308
+      },
+      {
+        "book": "draftkings",
+        "first_utc": "2026-03-24",
+        "games": 988,
+        "last_utc": "2026-06-30",
+        "market": "player batting walks",
+        "records": 2700465,
+        "rows_with_result": 2427618
+      },
+      {
+        "book": "draftkings",
+        "first_utc": "2026-03-22",
+        "games": 1017,
+        "last_utc": "2026-06-30",
+        "market": "player hits",
+        "records": 15178346,
+        "rows_with_result": 13874212
+      },
+      {
+        "book": "draftkings",
+        "first_utc": "2026-03-22",
+        "games": 1016,
+        "last_utc": "2026-06-30",
+        "market": "player home runs",
+        "records": 1760288,
+        "rows_with_result": 1606070
+      },
+      {
+        "book": "draftkings",
+        "first_utc": "2026-03-23",
+        "games": 1017,
+        "last_utc": "2026-06-30",
+        "market": "player rbis",
+        "records": 12345992,
+        "rows_with_result": 11289896
+      },
+      {
+        "book": "draftkings",
+        "first_utc": "2026-03-22",
+        "games": 1009,
+        "last_utc": "2026-06-30",
+        "market": "player strikeouts",
+        "records": 2023803,
+        "rows_with_result": 1774816
+      },
+      {
+        "book": "fanduel",
+        "first_utc": "2026-03-24",
+        "games": 1010,
+        "last_utc": "2026-06-30",
+        "market": "player bases",
+        "records": 1748243,
+        "rows_with_result": 1586492
+      },
+      {
+        "book": "fanduel",
+        "first_utc": "2026-03-21",
+        "games": 1010,
+        "last_utc": "2026-06-30",
+        "market": "player hits",
+        "records": 1727856,
+        "rows_with_result": 1575991
+      },
+      {
+        "book": "fanduel",
+        "first_utc": "2026-03-21",
+        "games": 1010,
+        "last_utc": "2026-06-30",
+        "market": "player home runs",
+        "records": 705623,
+        "rows_with_result": 636528
+      },
+      {
+        "book": "fanduel",
+        "first_utc": "2026-03-24",
+        "games": 1010,
+        "last_utc": "2026-06-30",
+        "market": "player rbis",
+        "records": 818276,
+        "rows_with_result": 747933
+      },
+      {
+        "book": "fanduel",
+        "first_utc": "2026-03-21",
+        "games": 1004,
+        "last_utc": "2026-06-30",
+        "market": "player strikeouts",
+        "records": 655621,
+        "rows_with_result": 557085
+      }
+    ],
+    "smart_coverage": [
+      {
+        "alternate_rows": 0,
+        "bad_clock_rows": 0,
+        "book": "draftkings",
+        "contract_id_rows": 0,
+        "deleted_rows": 26,
+        "first_utc": "2026-06-30",
+        "games": 470,
+        "last_utc": "2026-08-07",
+        "market": "1st half moneyline",
+        "records": 10844,
+        "suspended_rows": 2
+      },
+      {
+        "alternate_rows": 39145,
+        "bad_clock_rows": 0,
+        "book": "draftkings",
+        "contract_id_rows": 0,
+        "deleted_rows": 96,
+        "first_utc": "2026-06-30",
+        "games": 471,
+        "last_utc": "2026-08-07",
+        "market": "1st half run line",
+        "records": 54128,
+        "suspended_rows": 0
+      },
+      {
+        "alternate_rows": 27039,
+        "bad_clock_rows": 0,
+        "book": "draftkings",
+        "contract_id_rows": 0,
+        "deleted_rows": 72,
+        "first_utc": "2026-06-30",
+        "games": 471,
+        "last_utc": "2026-08-07",
+        "market": "1st half total runs",
+        "records": 40856,
+        "suspended_rows": 0
+      },
+      {
+        "alternate_rows": 20961,
+        "bad_clock_rows": 0,
+        "book": "draftkings",
+        "contract_id_rows": 0,
+        "deleted_rows": 0,
+        "first_utc": "2026-06-30",
+        "games": 294,
+        "last_utc": "2026-07-25",
+        "market": "1st inning run line",
+        "records": 32023,
+        "suspended_rows": 4
+      },
+      {
+        "alternate_rows": 12313,
+        "bad_clock_rows": 0,
+        "book": "draftkings",
+        "contract_id_rows": 0,
+        "deleted_rows": 0,
+        "first_utc": "2026-06-30",
+        "games": 442,
+        "last_utc": "2026-08-05",
+        "market": "1st inning total runs",
+        "records": 22161,
+        "suspended_rows": 0
+      },
+      {
+        "alternate_rows": 0,
+        "bad_clock_rows": 0,
+        "book": "draftkings",
+        "contract_id_rows": 0,
+        "deleted_rows": 42,
+        "first_utc": "2026-06-30",
+        "games": 482,
+        "last_utc": "2026-08-08",
+        "market": "moneyline",
+        "records": 14449,
+        "suspended_rows": 0
+      },
+      {
+        "alternate_rows": 643098,
+        "bad_clock_rows": 0,
+        "book": "draftkings",
+        "contract_id_rows": 0,
+        "deleted_rows": 428,
+        "first_utc": "2026-06-30",
+        "games": 484,
+        "last_utc": "2026-08-08",
+        "market": "run line",
+        "records": 668455,
+        "suspended_rows": 2
+      },
+      {
+        "alternate_rows": 617075,
+        "bad_clock_rows": 0,
+        "book": "draftkings",
+        "contract_id_rows": 0,
+        "deleted_rows": 434,
+        "first_utc": "2026-06-30",
+        "games": 486,
+        "last_utc": "2026-08-08",
+        "market": "total runs",
+        "records": 643359,
+        "suspended_rows": 8
+      },
+      {
+        "alternate_rows": 0,
+        "bad_clock_rows": 0,
+        "book": "fanduel",
+        "contract_id_rows": 0,
+        "deleted_rows": 0,
+        "first_utc": "2026-06-30",
+        "games": 487,
+        "last_utc": "2026-08-08",
+        "market": "1st half moneyline",
+        "records": 38279,
+        "suspended_rows": 0
+      },
+      {
+        "alternate_rows": 311682,
+        "bad_clock_rows": 0,
+        "book": "fanduel",
+        "contract_id_rows": 0,
+        "deleted_rows": 0,
+        "first_utc": "2026-06-30",
+        "games": 487,
+        "last_utc": "2026-08-08",
+        "market": "1st half run line",
+        "records": 1609751,
+        "suspended_rows": 0
+      },
+      {
+        "alternate_rows": 18616,
+        "bad_clock_rows": 0,
+        "book": "fanduel",
+        "contract_id_rows": 0,
+        "deleted_rows": 0,
+        "first_utc": "2026-06-30",
+        "games": 487,
+        "last_utc": "2026-08-08",
+        "market": "1st half total runs",
+        "records": 56629,
+        "suspended_rows": 0
+      },
+      {
+        "alternate_rows": 17636,
+        "bad_clock_rows": 0,
+        "book": "fanduel",
+        "contract_id_rows": 0,
+        "deleted_rows": 0,
+        "first_utc": "2026-06-30",
+        "games": 487,
+        "last_utc": "2026-08-08",
+        "market": "1st inning run line",
+        "records": 50513,
+        "suspended_rows": 0
+      },
+      {
+        "alternate_rows": 55828,
+        "bad_clock_rows": 0,
+        "book": "fanduel",
+        "contract_id_rows": 0,
+        "deleted_rows": 0,
+        "first_utc": "2026-06-30",
+        "games": 487,
+        "last_utc": "2026-08-08",
+        "market": "1st inning total runs",
+        "records": 103806,
+        "suspended_rows": 0
+      },
+      {
+        "alternate_rows": 0,
+        "bad_clock_rows": 0,
+        "book": "fanduel",
+        "contract_id_rows": 0,
+        "deleted_rows": 0,
+        "first_utc": "2026-06-30",
+        "games": 487,
+        "last_utc": "2026-08-08",
+        "market": "moneyline",
+        "records": 27130,
+        "suspended_rows": 0
+      },
+      {
+        "alternate_rows": 617846,
+        "bad_clock_rows": 0,
+        "book": "fanduel",
+        "contract_id_rows": 0,
+        "deleted_rows": 0,
+        "first_utc": "2026-06-30",
+        "games": 487,
+        "last_utc": "2026-08-08",
+        "market": "run line",
+        "records": 2876312,
+        "suspended_rows": 48768
+      },
+      {
+        "alternate_rows": 175487,
+        "bad_clock_rows": 0,
+        "book": "fanduel",
+        "contract_id_rows": 0,
+        "deleted_rows": 0,
+        "first_utc": "2026-06-30",
+        "games": 487,
+        "last_utc": "2026-08-08",
+        "market": "total runs",
+        "records": 693425,
+        "suspended_rows": 0
+      }
+    ]
+  },
+  "labels": "fa7febe9d140c5add75464bbd8b18b5ad226db21c8142e46d74123aa75b7cc62",
+  "manifest": "0bb9e7dccbc20960fc49e7566d14a524a5a1fba28abc084186ad6d1d28dfe004",
+  "smart_revisions": [
+    "2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8",
+    "7cedfd3fe29f2de4f675039410a48160739323fc",
+    "94c5b194a8d12c7f3a560a7c9569c28c7524d019"
+  ]
+}

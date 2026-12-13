@@ -1,0 +1,600 @@
+{
+  "attribution": "SmartStake MLB Player Prop Odds and Results, CC BY 4.0. Derived strikeout pair, forecast and grading summaries.",
+  "betas": {
+    "history": [
+      -0.0614423787922092,
+      -0.11030055352149573
+    ],
+    "length": [
+      -0.06084142068007994,
+      -0.11131782720718288,
+      -0.12750938631538414
+    ]
+  },
+  "candidates": 2071,
+  "credit": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+  "directory": "6d63c69145d9bb09c61299c18c2db3b14d8bb9cf8ff57350c81729ff24d68ed5",
+  "evaluation": {
+    "bf_mse_recent_minus_ten": {
+      "date_ci95": [
+        -0.4844648943421951,
+        3.3810652920962214
+      ],
+      "dates": 40,
+      "games": 132,
+      "mean": 1.3788700564971756,
+      "positions": 177
+    },
+    "graded": {
+      "dates": 36,
+      "games": 121,
+      "positions": 163
+    },
+    "history": {
+      "delayed": {
+        "after_cost": -3.0291847799999996,
+        "attempted": 13,
+        "date_ci95": [
+          -0.7922705311111111,
+          0.3940050169230769
+        ],
+        "dates": 8,
+        "games": 13,
+        "mean": -0.22301421384615383,
+        "net": -2.8991847799999997,
+        "positions": 13,
+        "status": {
+          "graded": 13
+        }
+      },
+      "initial": {
+        "after_cost": -5.00801674,
+        "attempted": 32,
+        "date_ci95": [
+          -0.46388947352941173,
+          0.15466029777777773
+        ],
+        "dates": 18,
+        "games": 28,
+        "mean": -0.16269023241379313,
+        "net": -4.71801674,
+        "positions": 29,
+        "status": {
+          "graded": 29,
+          "missing_result": 3
+        }
+      },
+      "repeated": 14
+    },
+    "length": {
+      "delayed": {
+        "after_cost": -2.957505,
+        "attempted": 23,
+        "date_ci95": [
+          -0.4964084122222222,
+          0.2090905156521739
+        ],
+        "dates": 9,
+        "games": 22,
+        "mean": -0.12443204545454543,
+        "net": -2.7375049999999996,
+        "positions": 22,
+        "status": {
+          "graded": 22,
+          "missing_result": 1
+        }
+      },
+      "initial": {
+        "after_cost": -13.81412922,
+        "attempted": 60,
+        "date_ci95": [
+          -0.46337435000000005,
+          -0.04448498108108108
+        ],
+        "dates": 26,
+        "games": 55,
+        "mean": -0.23668087892857143,
+        "net": -13.25412922,
+        "positions": 56,
+        "status": {
+          "graded": 56,
+          "missing_result": 4
+        }
+      },
+      "repeated": 29
+    },
+    "pitchers": 98,
+    "rate": 0.5153374233128835,
+    "scores": {
+      "history": {
+        "brier": 0.24355642164874078,
+        "log_loss": 0.6801954063234951,
+        "mean_p": 0.4779178817880569
+      },
+      "length": {
+        "brier": 0.24530971633913745,
+        "ll_vs_history": {
+          "date_ci95": [
+            -0.0012658261927452135,
+            0.00894316503275472
+          ],
+          "dates": 36,
+          "games": 121,
+          "mean": 0.0035905687654316683,
+          "positions": 163
+        },
+        "log_loss": 0.6837859750889267,
+        "mean_p": 0.4712752813608675
+      },
+      "market": {
+        "brier": 0.24205326376546799,
+        "ll_vs_history": {
+          "date_ci95": [
+            -0.01070652586528661,
+            0.004173892428015109
+          ],
+          "dates": 36,
+          "games": 121,
+          "mean": -0.0030494605371110092,
+          "positions": 163
+        },
+        "log_loss": 0.677145945786384,
+        "mean_p": 0.49678349968369534
+      }
+    }
+  },
+  "games": 1009,
+  "hashes": {
+    "data/baseball/raw/gl2020_25.zip": "23f4bb079696ce7c931fdc31cff704eb1f669d624fc51259801bea51f830e12c",
+    "data/baseball/raw/gl2026.zip": "b1ee33ecb6d6ab8d57f08e5b9a33b4e6bb5337e7faf32bfca625907c350823f2",
+    "data/raw/games.parquet": "0bfa4128fd262cc628843e46dc60b4790e8a68c7e303e306a6452bc4fd5b2f36",
+    "data/strikeouts/events.jsonl": "a24b91ec0d8bb0af7b98b2faf5a87f62ec586dccedccb15971e64f0ce07117c8",
+    "research/protocol-v11.md": "c361981faefc82b8a1d0f0ae5c0f341756dbac093475929db04b86c2582f4aa7"
+  },
+  "months": {
+    "2026-05": {
+      "bf_mse_recent_minus_ten": {
+        "date_ci95": [
+          -0.3190026246719171,
+          5.3506212664277175
+        ],
+        "dates": 25,
+        "games": 85,
+        "mean": 2.3222622622622624,
+        "positions": 111
+      },
+      "graded": {
+        "dates": 25,
+        "games": 84,
+        "positions": 109
+      },
+      "history": {
+        "delayed": {
+          "after_cost": -5.00043478,
+          "attempted": 9,
+          "date_ci95": [
+            -1.0,
+            -0.06521739000000004
+          ],
+          "dates": 6,
+          "games": 9,
+          "mean": -0.5456038644444444,
+          "net": -4.91043478,
+          "positions": 9,
+          "status": {
+            "graded": 9
+          }
+        },
+        "initial": {
+          "after_cost": -6.39926674,
+          "attempted": 20,
+          "date_ci95": [
+            -0.6554873660869565,
+            0.12814605100000004
+          ],
+          "dates": 14,
+          "games": 20,
+          "mean": -0.309963337,
+          "net": -6.19926674,
+          "positions": 20,
+          "status": {
+            "graded": 20
+          }
+        },
+        "repeated": 9
+      },
+      "length": {
+        "delayed": {
+          "after_cost": -3.8161861999999998,
+          "attempted": 16,
+          "date_ci95": [
+            -0.6622222216666667,
+            0.012645977777777774
+          ],
+          "dates": 6,
+          "games": 15,
+          "mean": -0.24441241333333333,
+          "net": -3.6661862,
+          "positions": 15,
+          "status": {
+            "graded": 15,
+            "missing_result": 1
+          }
+        },
+        "initial": {
+          "after_cost": -11.06281042,
+          "attempted": 43,
+          "date_ci95": [
+            -0.5271115167567568,
+            -0.014367966363636369
+          ],
+          "dates": 19,
+          "games": 40,
+          "mean": -0.2598246443902439,
+          "net": -10.65281042,
+          "positions": 41,
+          "status": {
+            "graded": 41,
+            "missing_result": 2
+          }
+        },
+        "repeated": 20
+      },
+      "pitchers": 78,
+      "rate": 0.5045871559633027,
+      "scores": {
+        "history": {
+          "brier": 0.24302756399701164,
+          "log_loss": 0.6791419301312379,
+          "mean_p": 0.4764984230997831
+        },
+        "length": {
+          "brier": 0.2450641972805291,
+          "ll_vs_history": {
+            "date_ci95": [
+              -0.001611303329228386,
+              0.01181654257167997
+            ],
+            "dates": 25,
+            "games": 84,
+            "mean": 0.004188771873923433,
+            "positions": 109
+          },
+          "log_loss": 0.6833307020051613,
+          "mean_p": 0.46825581538322253
+        },
+        "market": {
+          "brier": 0.24047104018075008,
+          "ll_vs_history": {
+            "date_ci95": [
+              -0.014814469056743227,
+              0.003930306758729668
+            ],
+            "dates": 25,
+            "games": 84,
+            "mean": -0.005175793281088895,
+            "positions": 109
+          },
+          "log_loss": 0.6739661368501491,
+          "mean_p": 0.4968646602802282
+        }
+      }
+    },
+    "2026-06": {
+      "bf_mse_recent_minus_ten": {
+        "date_ci95": [
+          -2.269696969696969,
+          1.819061302681995
+        ],
+        "dates": 15,
+        "games": 47,
+        "mean": -0.2077441077441064,
+        "positions": 66
+      },
+      "graded": {
+        "dates": 11,
+        "games": 37,
+        "positions": 54
+      },
+      "history": {
+        "delayed": {
+          "after_cost": 1.97125,
+          "attempted": 4,
+          "date_ci95": [
+            -0.109375,
+            1.115
+          ],
+          "dates": 2,
+          "games": 4,
+          "mean": 0.5028125,
+          "net": 2.01125,
+          "positions": 4,
+          "status": {
+            "graded": 4
+          }
+        },
+        "initial": {
+          "after_cost": 1.3912499999999997,
+          "attempted": 12,
+          "date_ci95": [
+            -0.244625,
+            1.2349999999999999
+          ],
+          "dates": 4,
+          "games": 8,
+          "mean": 0.1645833333333333,
+          "net": 1.4812499999999997,
+          "positions": 9,
+          "status": {
+            "graded": 9,
+            "missing_result": 3
+          }
+        },
+        "repeated": 5
+      },
+      "length": {
+        "delayed": {
+          "after_cost": 0.8586811999999999,
+          "attempted": 7,
+          "date_ci95": [
+            -1.0,
+            1.115
+          ],
+          "dates": 3,
+          "games": 7,
+          "mean": 0.13266874285714286,
+          "net": 0.9286812,
+          "positions": 7,
+          "status": {
+            "graded": 7
+          }
+        },
+        "initial": {
+          "after_cost": -2.7513188000000004,
+          "attempted": 17,
+          "date_ci95": [
+            -0.6154545454545454,
+            0.15999999999999998
+          ],
+          "dates": 7,
+          "games": 15,
+          "mean": -0.17342125333333336,
+          "net": -2.6013188000000005,
+          "positions": 15,
+          "status": {
+            "graded": 15,
+            "missing_result": 2
+          }
+        },
+        "repeated": 9
+      },
+      "pitchers": 41,
+      "rate": 0.5370370370370371,
+      "scores": {
+        "history": {
+          "brier": 0.2446239306124163,
+          "log_loss": 0.6823218675263845,
+          "mean_p": 0.48078308543660964
+        },
+        "length": {
+          "brier": 0.24580530110558765,
+          "ll_vs_history": {
+            "date_ci95": [
+              -0.00888859260800067,
+              0.01008984816573289
+            ],
+            "dates": 11,
+            "games": 37,
+            "mean": 0.0023830847131056983,
+            "positions": 54
+          },
+          "log_loss": 0.6847049522394902,
+          "mean_p": 0.4773701293527805
+        },
+        "market": {
+          "brier": 0.24524701137165777,
+          "ll_vs_history": {
+            "date_ci95": [
+              -0.011409878458828574,
+              0.01200647392474334
+            ],
+            "dates": 11,
+            "games": 37,
+            "mean": 0.0012425814831406496,
+            "positions": 54
+          },
+          "log_loss": 0.6835644490095251,
+          "mean_p": 0.4966196755166199
+        }
+      }
+    }
+  },
+  "paired": {
+    "dates": 73,
+    "games": 253,
+    "positions": 328
+  },
+  "pitching": "c3b26f1eb38d21757962f2fabb185a5ba2db67e415705b8017fd75e91f72ebc7",
+  "quote_hashes": {
+    "mon=2026-03/part-000.parquet": "c1058237807fbd39306a3b5091460cf4c02e63948e457e3c0a2a3b1aa4e0fba3",
+    "mon=2026-04/part-000.parquet": "d3eb5e15fa0309ea5b1e698daf40d32d9f6376b0600eb60a07451a12668ceebd",
+    "mon=2026-04/part-001.parquet": "af9938e78c3bf9ee5cda96cd646da7671e547bfbf1763f3c14c8ef53bdd97aad",
+    "mon=2026-04/part-002.parquet": "aab964eb77b573a3f1552ae89b0e9447fd9bb8b342370d2578f51c3ebabfa2b4",
+    "mon=2026-04/part-003.parquet": "e96441885d057603d4b88ede94e676a3d4cbe56e720b370a3d094e59327f4b92",
+    "mon=2026-04/part-004.parquet": "69b645f171c5824ae8f2f5cc6a24b652a7436d7d6a805b0b0b70310080c33188",
+    "mon=2026-05/part-000.parquet": "89ae9088c8e9b4c5c836dea3c7b974bb88c09b88448d69273f2aa28dcbaaa24f",
+    "mon=2026-05/part-001.parquet": "f501494c33f392d741a249a9b2343a9541fd2670ecd9856612d92586ab5c8dce",
+    "mon=2026-05/part-002.parquet": "e30429626ff7a67de411747e1aa71a1831ed2f6b00cebdf187a339d6fdc4cdd1",
+    "mon=2026-05/part-003.parquet": "cf3d3e6d53bff65265e81463cb9d5d57a27017d691ded4fe285bdc3896dd8dd1",
+    "mon=2026-05/part-004.parquet": "1e977f189be9d0e3c1cc080db71fb21d259d2f67376d864302ef7c8aef33a5bf",
+    "mon=2026-05/part-005.parquet": "76b125153f7fa69bdcabd454d7160dc1df0fcd8f239aabc76e9160c081e41949",
+    "mon=2026-05/part-006.parquet": "a4e6015c7eb73b6e55120d5d3ed4ed99743ca217b4d81b72c5503c09b7dcf016",
+    "mon=2026-06/part-000.parquet": "616dccd4e06c3138942236eed2531ade8db7d13c93f5f6babca504be40aba7d6",
+    "mon=2026-06/part-001.parquet": "dc9c09351caf0976bbc46990713a8c37c62ed14a42fdea71202fb9ada827bb74",
+    "mon=2026-06/part-002.parquet": "1b5db24a71e7a237f2f76bab0bbb619602b0693cac801766b13e2ac90562c37c",
+    "mon=2026-06/part-003.parquet": "c9e1138e9b4776fbe635b4bde94fa6bf01ea09e3a35f553fa706b2e3d545ebd1"
+  },
+  "repeat": {
+    "asynchronous": 4,
+    "missing": 88,
+    "ok": 85
+  },
+  "source": "https://huggingface.co/datasets/SmartStake/mlb-player-props/tree/7cedfd3fe29f2de4f675039410a48160739323fc",
+  "status": {
+    "ambiguous_fixture": 24,
+    "date_or_time": 39,
+    "fixture_collision": 3,
+    "graded": 313,
+    "insufficient_start_history": 217,
+    "missing_result": 14,
+    "no_pair": 574,
+    "nonstandard": 1,
+    "prior_team_conflict": 18,
+    "schedule_conflict": 2,
+    "unresolved_name": 15,
+    "unstable_start": 851
+  },
+  "strict": {
+    "bf_mse_recent_minus_ten": {
+      "date_ci95": [
+        -0.9207319223985891,
+        3.2481481481481502
+      ],
+      "dates": 38,
+      "games": 113,
+      "mean": 1.0523888888888895,
+      "positions": 140
+    },
+    "graded": {
+      "dates": 34,
+      "games": 103,
+      "positions": 128
+    },
+    "history": {
+      "delayed": {
+        "after_cost": -3.65,
+        "attempted": 10,
+        "date_ci95": [
+          -1.0,
+          0.35545454545454547
+        ],
+        "dates": 6,
+        "games": 10,
+        "mean": -0.355,
+        "net": -3.55,
+        "positions": 10,
+        "status": {
+          "graded": 10
+        }
+      },
+      "initial": {
+        "after_cost": -7.18883196,
+        "attempted": 22,
+        "date_ci95": [
+          -0.722441598,
+          0.07133860571428573
+        ],
+        "dates": 15,
+        "games": 21,
+        "mean": -0.3323253314285714,
+        "net": -6.97883196,
+        "positions": 21,
+        "status": {
+          "graded": 21,
+          "missing_result": 1
+        }
+      },
+      "repeated": 11
+    },
+    "length": {
+      "delayed": {
+        "after_cost": -0.9375049999999998,
+        "attempted": 21,
+        "date_ci95": [
+          -0.40022423333333335,
+          0.33966667
+        ],
+        "dates": 8,
+        "games": 20,
+        "mean": -0.03687524999999999,
+        "net": -0.7375049999999999,
+        "positions": 20,
+        "status": {
+          "graded": 20,
+          "missing_result": 1
+        }
+      },
+      "initial": {
+        "after_cost": -12.43412922,
+        "attempted": 49,
+        "date_ci95": [
+          -0.5255134158974359,
+          -0.04619468355555555
+        ],
+        "dates": 23,
+        "games": 45,
+        "mean": -0.26030715695652173,
+        "net": -11.97412922,
+        "positions": 46,
+        "status": {
+          "graded": 46,
+          "missing_result": 3
+        }
+      },
+      "repeated": 26
+    },
+    "pitchers": 88,
+    "rate": 0.5390625,
+    "scores": {
+      "history": {
+        "brier": 0.2478929280741398,
+        "log_loss": 0.6889121232994082,
+        "mean_p": 0.47366070052014786
+      },
+      "length": {
+        "brier": 0.24937559252408326,
+        "ll_vs_history": {
+          "date_ci95": [
+            -0.0025945544837628226,
+            0.00928199797489608
+          ],
+          "dates": 34,
+          "games": 103,
+          "mean": 0.003073528440964069,
+          "positions": 128
+        },
+        "log_loss": 0.6919856517403722,
+        "mean_p": 0.46699592374387533
+      },
+      "market": {
+        "brier": 0.2441422228827042,
+        "ll_vs_history": {
+          "date_ci95": [
+            -0.016088492999838562,
+            0.00011308750243500751
+          ],
+          "dates": 34,
+          "games": 103,
+          "mean": -0.007560328755919072,
+          "positions": 128
+        },
+        "log_loss": 0.681351794543489,
+        "mean_p": 0.49125821395371116
+      }
+    }
+  },
+  "test": {
+    "dates": 40,
+    "games": 132,
+    "positions": 177
+  },
+  "test_status": {
+    "graded": 163,
+    "missing_result": 14
+  },
+  "train": {
+    "dates": 33,
+    "games": 120,
+    "positions": 150
+  }
+}

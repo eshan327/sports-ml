@@ -1,0 +1,85 @@
+{
+  "brier": {
+    "base": 0.6527966019145005,
+    "f5_loss": 0.24552232123072049,
+    "full_loss": 0.23991149310320634,
+    "score": 0.661602066341272
+  },
+  "credit": "The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+  "decisive_delta": {
+    "days": 9,
+    "estimate": 0.005610828127514132,
+    "n": 13
+  },
+  "eligible": 390,
+  "excluded_moneylines": {
+    "away": {
+      "contract_ids": 0,
+      "lines": 0,
+      "rows": 903954
+    },
+    "home": {
+      "contract_ids": 0,
+      "lines": 0,
+      "rows": 899396
+    }
+  },
+  "full_slope": {
+    "days": 10,
+    "estimate": -0.18026852988069827,
+    "n": 17
+  },
+  "inputs": {
+    "data/baseball/raw/gl2010_19.zip": "fdbff5e70facdb1a339efb27640753e5d66861fe0f96227f02ec7281097fe316",
+    "data/baseball/raw/gl2020_25.zip": "23f4bb079696ce7c931fdc31cff704eb1f669d624fc51259801bea51f830e12c",
+    "data/baseball/raw/gl2026.zip": "b1ee33ecb6d6ab8d57f08e5b9a33b4e6bb5337e7faf32bfca625907c350823f2",
+    "data/depletion/games.csv": "e1f4d757b2cee4ac8d58d61948806d6e4376efb168b519a35e1fc50de70da2e2",
+    "data/firstfive/games.jsonl": "cf165ab7c1945d09731db77d775742e014906b00130dc87b1a6913fe2e9030b1",
+    "data/replay/primary.jsonl": "fa7febe9d140c5add75464bbd8b18b5ad226db21c8142e46d74123aa75b7cc62",
+    "research/price-inputs.json": "0bb9e7dccbc20960fc49e7566d14a524a5a1fba28abc084186ad6d1d28dfe004",
+    "research/protocol-v14.md": "cd85146d4052882bb85db93316d51db1e54661330e709385ecb570378a1c607a"
+  },
+  "mean_tie": 0.14664408800586728,
+  "pairs": {
+    "away": {
+      "absent": 6,
+      "asynchronous": 16,
+      "conflict": 46,
+      "open": 119,
+      "stale": 203
+    },
+    "full": {
+      "absent": 6,
+      "open": 113,
+      "stale": 271
+    },
+    "home": {
+      "absent": 6,
+      "asynchronous": 51,
+      "conflict": 80,
+      "open": 78,
+      "stale": 175
+    }
+  },
+  "prior": [
+    0.45467730239303844,
+    0.1545403271291596,
+    0.39078237047780195
+  ],
+  "prior_games": 12411,
+  "residual_slope": {
+    "days": 10,
+    "estimate": -24.598320905433184,
+    "n": 17
+  },
+  "states": {
+    "incomplete": 373,
+    "ok": 17
+  },
+  "three_way_delta": {
+    "days": 10,
+    "estimate": 0.008805464426771492,
+    "n": 17
+  },
+  "ties": 4
+}

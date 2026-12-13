@@ -2,11 +2,13 @@
 
 Can a free local system find a repeatable advantage at prices someone could actually obtain? **No tested strategy has cleared that bar.** Start with the [research log](research/README.md) for the evidence, decisions, source archive and next studies.
 
+See the [chapter audit](research/brief-audit.md), [FanDuel and DraftKings catalog](research/catalog.md), [additional archive](research/archive.md) and [live data guide](research/markets.md). [Kalshi vs sportsbooks](research/crossvenue.md) covers 189 graded games. [Polymarket](research/polymarket.md) and [Kalshi](research/kalshi.md) have also returned public MLB futures and displayed depth.
+
 > The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
 
 ## Reproduce the work
 
-Run from the repository root. The first command installs the locked environment. The second rebuilds the historical studies. It downloads missing public inputs, verifies the price files, checks the Retrosheet benchmark and compares each study with the frozen summaries. Allow about 2 GB for local data plus the environment. The tested setup uses Python 3.13, DuckDB, curl, system time zone data and Rscript with base R for the H10 import.
+Run from the repository root. The first command installs the locked environment. The second rebuilds 20 historical reports, downloading missing public inputs and comparing results with the frozen summaries. Allow at least 3 GB plus the environment and ongoing captures. The tested setup uses Python 3.13, DuckDB, curl, system time zone data, Rscript with base R for H10 and c-blosc for the H14 weather archive. On a new Mac with Homebrew, install the latter with `brew install c-blosc`.
 
 ```sh
 uv sync --locked --python 3.13
@@ -18,7 +20,10 @@ On this machine the inputs and environment are already present. These commands r
 ```sh
 .venv/bin/python -m sportsml --offline
 .venv/bin/python -m sportsml --verify-only
-.venv/bin/python -m sportsml.capture status
+.venv/bin/python -m sportsml.crossvenue
+cmp data/exchange_history/report.json research/runs/crossvenue.json
+.venv/bin/python -m sportsml.schedule report mlb
+.venv/bin/python -m sportsml.exchanges status
 ```
 
 The full run rebuilds derived files under `data/` and appends a verification record only on success. The quick comparison checks existing summary JSON only. For new vintages keep the original inputs and reports separate. The historical pipeline never requests live odds or submits wagers.
@@ -38,10 +43,15 @@ Experiment checks stay local and run separately. The optional `.venv/bin/python 
 | [Lineup announcements](research/lineups.md) | Revisions clustered around posts. The [prop follow-up](research/props.md) found only 19 fresh paired prices and very few usable repeats. |
 | [Delayed reversal](research/reversal.md) | A small positive paper return across 19 games had negative later price value. |
 | [Run-line pricing](research/runline.md) | Joint pricing across moneylines, spreads and totals lost 8.55 simulated units in 124 closing-price cases. |
+| [Strikeouts](research/strikeouts.md) | Starter workload failed to improve the forecast and lost 2.74 simulated units on 22 graded delayed selections. |
+| [First five](research/firstfive.md) and [outdoor totals](research/weather.md) | Complete comparable markets existed for 17 and seven games respectively. |
+| [Weekend timing](research/weekends.md) and [adaptation](research/adaptation.md) | Neither supported changing the baseline. |
+| [Economic audit](research/economics.md) | Two overlapping strategies lost 27.03 units on 623 simulated stakes before extra costs. |
+| [Kalshi comparison](research/crossvenue.md) | Midpoint forecasts scored slightly better than the two-book mean, with the interval spanning zero. |
 
 ## Prospective observations
 
-The [MLB-only collector](research/capture.md) is configured on this Mac. It checks The Odds API at 6:00, 6:05 and 6:50 PM Eastern while logged in and awake. When the MLB feed is active, it requests moneylines, run lines and totals together. The provider reported the offseason during setup. No in-season MLB receipt has been verified yet. Run `.venv/bin/python -m sportsml.coverage mlb` to inspect eligible scheduled observations.
+The [sportsbook collector](research/capture.md) checks The Odds API at 6:00, 6:05 and 6:50 PM Eastern while logged in and awake. The [prospective study](research/prospective.md) freezes the original four-book comparison. Additional price panels and selected player props stay separate. The provider reported the offseason. A separate [exchange sampler](research/markets.md) requests six sets of public MLB observations daily. No in-season live comparison has been verified. Both jobs require a logged-in, awake Mac.
 
 ## Sources
 
