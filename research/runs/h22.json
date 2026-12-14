@@ -1,0 +1,1044 @@
+{
+  "book": "hard_rock",
+  "coefficients": {
+    "availability": {
+      "A": -0.011192867,
+      "H": 0.070046928,
+      "R": -0.020072708,
+      "U": -0.005122218,
+      "UH": -0.00861749,
+      "UQ": 0.002757103,
+      "UR": -0.01591256,
+      "UT": -0.014295759,
+      "baseball_gap": 0.13529584,
+      "drift": -0.080750836,
+      "has_drift": -0.018895674,
+      "has_peer": -0.010143589,
+      "intercept": -0.026359839,
+      "logit": -0.062052067,
+      "minutes": -0.010995572,
+      "peer_count": -0.005228178,
+      "peer_gap": 0.178824362,
+      "peer_sd": -0.103984925
+    },
+    "conditional": {
+      "A": -0.01120686,
+      "G": -0.027409952,
+      "GA": -0.003557788,
+      "GQ": 0.008949761,
+      "GT": 0.016402191,
+      "H": 0.069887666,
+      "R": -0.020135915,
+      "U": -0.005112752,
+      "UG": 0.008267558,
+      "UH": -0.008616382,
+      "UQ": 0.002758134,
+      "UR": -0.015913649,
+      "UT": -0.014287264,
+      "baseball_gap": 0.135648077,
+      "drift": -0.080780877,
+      "has_drift": -0.018883159,
+      "has_peer": -0.010187808,
+      "intercept": -0.026369184,
+      "logit": -0.061951734,
+      "minutes": -0.010982828,
+      "peer_count": -0.005235435,
+      "peer_gap": 0.183900543,
+      "peer_sd": -0.103989017
+    },
+    "pooled": {
+      "A": -0.01120656,
+      "G": -0.027325018,
+      "GA": -0.003553474,
+      "GQ": 0.008953069,
+      "GT": 0.016407632,
+      "H": 0.069880991,
+      "R": -0.020139272,
+      "U": -0.005120163,
+      "UH": -0.008622256,
+      "UQ": 0.002756784,
+      "UR": -0.015922305,
+      "UT": -0.014288408,
+      "baseball_gap": 0.135659476,
+      "drift": -0.080779693,
+      "has_drift": -0.018881741,
+      "has_peer": -0.010190166,
+      "intercept": -0.026371208,
+      "logit": -0.061956541,
+      "minutes": -0.010982926,
+      "peer_count": -0.005235903,
+      "peer_gap": 0.184196213,
+      "peer_sd": -0.103985432
+    }
+  },
+  "coverage": {
+    "development": {
+      "all": {
+        "candidates": 1207,
+        "dates": 34,
+        "games": 297,
+        "graded": 1198,
+        "graded_dates": 34,
+        "graded_games": 296,
+        "hit_present": 319,
+        "mean_abs_gap": 0.04987965,
+        "mean_minutes": 97.661143331,
+        "mean_raw": 0.425187798,
+        "peer_counts": {
+          "hard_rock": 382,
+          "pinnacle": 217
+        },
+        "peer_mean_age": 1.696335079,
+        "same_minute": 129,
+        "status": {
+          "graded": 1198,
+          "nonstandard": 1,
+          "unverified_participation": 6,
+          "void": 2
+        }
+      },
+      "posted_absent": {
+        "candidates": 641,
+        "dates": 33,
+        "games": 198,
+        "graded": 639,
+        "graded_dates": 33,
+        "graded_games": 198,
+        "hit_present": 23,
+        "mean_abs_gap": null,
+        "mean_minutes": 98.145085803,
+        "mean_raw": 0.424040609,
+        "peer_counts": {
+          "pinnacle": 65
+        },
+        "peer_mean_age": null,
+        "same_minute": 0,
+        "status": {
+          "graded": 639,
+          "unverified_participation": 1,
+          "void": 1
+        }
+      },
+      "posted_peer": {
+        "candidates": 319,
+        "dates": 19,
+        "games": 111,
+        "graded": 319,
+        "graded_dates": 19,
+        "graded_games": 111,
+        "hit_present": 243,
+        "mean_abs_gap": 0.049033986,
+        "mean_minutes": 93.805642633,
+        "mean_raw": 0.423708187,
+        "peer_counts": {
+          "hard_rock": 319,
+          "pinnacle": 118
+        },
+        "peer_mean_age": 1.5830721,
+        "same_minute": 117,
+        "status": {
+          "graded": 319
+        }
+      },
+      "unobserved_absent": {
+        "candidates": 184,
+        "dates": 22,
+        "games": 50,
+        "graded": 179,
+        "graded_dates": 21,
+        "graded_games": 48,
+        "hit_present": 2,
+        "mean_abs_gap": null,
+        "mean_minutes": 102.309782609,
+        "mean_raw": 0.430438187,
+        "peer_counts": {
+          "pinnacle": 8
+        },
+        "peer_mean_age": null,
+        "same_minute": 0,
+        "status": {
+          "graded": 179,
+          "nonstandard": 1,
+          "unverified_participation": 3,
+          "void": 1
+        }
+      },
+      "unobserved_peer": {
+        "candidates": 63,
+        "dates": 15,
+        "games": 24,
+        "graded": 61,
+        "graded_dates": 15,
+        "graded_games": 23,
+        "hit_present": 51,
+        "mean_abs_gap": 0.054161664,
+        "mean_minutes": 98.682539683,
+        "mean_raw": 0.429017526,
+        "peer_counts": {
+          "hard_rock": 63,
+          "pinnacle": 26
+        },
+        "peer_mean_age": 2.26984127,
+        "same_minute": 12,
+        "status": {
+          "graded": 61,
+          "unverified_participation": 2
+        }
+      }
+    },
+    "test": {
+      "all": {
+        "candidates": 2446,
+        "dates": 49,
+        "games": 462,
+        "graded": 2434,
+        "graded_dates": 49,
+        "graded_games": 461,
+        "hit_present": 513,
+        "mean_abs_gap": 0.035407383,
+        "mean_minutes": 102.766557645,
+        "mean_raw": 0.425368394,
+        "peer_counts": {
+          "betmgm": 65,
+          "hard_rock": 622,
+          "pinnacle": 1270
+        },
+        "peer_mean_age": 1.54340836,
+        "same_minute": 222,
+        "status": {
+          "graded": 2434,
+          "nonstandard": 1,
+          "unverified_participation": 7,
+          "void": 4
+        }
+      },
+      "posted_absent": {
+        "candidates": 1474,
+        "dates": 45,
+        "games": 334,
+        "graded": 1473,
+        "graded_dates": 45,
+        "graded_games": 333,
+        "hit_present": 35,
+        "mean_abs_gap": null,
+        "mean_minutes": 100.978290366,
+        "mean_raw": 0.42550578,
+        "peer_counts": {
+          "betmgm": 12,
+          "pinnacle": 583
+        },
+        "peer_mean_age": null,
+        "same_minute": 0,
+        "status": {
+          "graded": 1473,
+          "nonstandard": 1
+        }
+      },
+      "posted_peer": {
+        "candidates": 457,
+        "dates": 26,
+        "games": 110,
+        "graded": 456,
+        "graded_dates": 26,
+        "graded_games": 110,
+        "hit_present": 339,
+        "mean_abs_gap": 0.036327378,
+        "mean_minutes": 107.089715536,
+        "mean_raw": 0.424936767,
+        "peer_counts": {
+          "betmgm": 41,
+          "hard_rock": 457,
+          "pinnacle": 375
+        },
+        "peer_mean_age": 1.597374179,
+        "same_minute": 174,
+        "status": {
+          "graded": 456,
+          "void": 1
+        }
+      },
+      "unobserved_absent": {
+        "candidates": 350,
+        "dates": 41,
+        "games": 93,
+        "graded": 342,
+        "graded_dates": 41,
+        "graded_games": 93,
+        "hit_present": 17,
+        "mean_abs_gap": null,
+        "mean_minutes": 100.588571429,
+        "mean_raw": 0.425211133,
+        "peer_counts": {
+          "betmgm": 4,
+          "pinnacle": 178
+        },
+        "peer_mean_age": null,
+        "same_minute": 0,
+        "status": {
+          "graded": 342,
+          "unverified_participation": 5,
+          "void": 3
+        }
+      },
+      "unobserved_peer": {
+        "candidates": 165,
+        "dates": 20,
+        "games": 44,
+        "graded": 163,
+        "graded_dates": 20,
+        "graded_games": 44,
+        "hit_present": 122,
+        "mean_abs_gap": 0.032859274,
+        "mean_minutes": 111.387878788,
+        "mean_raw": 0.425670141,
+        "peer_counts": {
+          "betmgm": 8,
+          "hard_rock": 165,
+          "pinnacle": 134
+        },
+        "peer_mean_age": 1.393939394,
+        "same_minute": 48,
+        "status": {
+          "graded": 163,
+          "unverified_participation": 2
+        }
+      }
+    }
+  },
+  "decisions_sha256": "a8c276173c76b2615c73b4b8ed1eda7ca6981fe295731f8fcdaa9635ba0b5423",
+  "holm": {
+    "availability": 1.0,
+    "baseline": 1.0,
+    "pooled": 1.0,
+    "presence": 1.0,
+    "raw": 1.0
+  },
+  "inputs": {
+    "research/protocol-v24.md": "7cd2caa625cda70da6fe321c84c5f1d02dcaae2fe98b37501a150e583148d270",
+    "research/runs/h17.json": "ce2d70b946fe3c9d102a5e77b82a667c40b5ab02b0d9e2b2bbaf7d2323c808ec",
+    "research/runs/h18.json": "089e8ec2a9d3d0f01ed76fa330b5ae97f604c473012aa0991bb5dde810ea3eb6",
+    "research/runs/h19.json": "8d8a7ff9a82e5017d259227bb9484530ee6cde76cf2adf255809c802dd28425d"
+  },
+  "presence_intercept": 0.053621573,
+  "priors": {
+    "A": 0.05,
+    "G": 0.5,
+    "GA": 0.25,
+    "GQ": 0.25,
+    "GT": 0.25,
+    "H": 0.1,
+    "R": 0.05,
+    "U": 0.05,
+    "UG": 0.5,
+    "UH": 0.05,
+    "UQ": 0.05,
+    "UR": 0.05,
+    "UT": 0.05,
+    "baseball_gap": 0.35,
+    "drift": 1.0,
+    "has_drift": 0.05,
+    "has_peer": 0.05,
+    "intercept": 0.1,
+    "logit": 0.25,
+    "minutes": 0.025,
+    "peer_count": 0.02,
+    "peer_gap": 1.0,
+    "peer_sd": 1.0
+  },
+  "test": {
+    "active_ablation": {
+      "direct_loss_delta": 6.669e-06,
+      "graded": 163,
+      "mean_abs_change": 6.5497e-05
+    },
+    "descriptive": {
+      "2026-05": {
+        "delta": -4.2e-07,
+        "eligible_dates": 29,
+        "equal_game_delta": -6.16e-07,
+        "games": 289,
+        "graded": 1515,
+        "loss": {
+          "availability": 0.677433946,
+          "baseline": 0.677592838,
+          "conditional": 0.67744029,
+          "market": 0.677780186,
+          "pooled": 0.67744071,
+          "presence": 0.67716323,
+          "raw": 0.677664975
+        },
+        "mean_abs_change": 5.612e-06
+      },
+      "2026-06": {
+        "delta": 1.907e-06,
+        "eligible_dates": 20,
+        "equal_game_delta": 2.169e-06,
+        "games": 172,
+        "graded": 919,
+        "loss": {
+          "availability": 0.675326915,
+          "baseline": 0.67567591,
+          "conditional": 0.675326486,
+          "market": 0.675372796,
+          "pooled": 0.675324579,
+          "presence": 0.675715734,
+          "raw": 0.675758143
+        },
+        "mean_abs_change": 9.844e-06
+      },
+      "all": {
+        "delta": 4.58e-07,
+        "eligible_dates": 49,
+        "equal_game_delta": 4.23e-07,
+        "games": 461,
+        "graded": 2434,
+        "loss": {
+          "availability": 0.676638399,
+          "baseline": 0.676869068,
+          "conditional": 0.676642186,
+          "market": 0.676871233,
+          "pooled": 0.676641727,
+          "presence": 0.676616702,
+          "raw": 0.676945017
+        },
+        "mean_abs_change": 7.21e-06
+      },
+      "posted_absent": {
+        "delta": 2.08e-07,
+        "eligible_dates": 45,
+        "equal_game_delta": 9.7e-08,
+        "games": 333,
+        "graded": 1473,
+        "loss": {
+          "availability": 0.674138317,
+          "baseline": 0.673987222,
+          "conditional": 0.674134485,
+          "market": 0.673940838,
+          "pooled": 0.674134277,
+          "presence": 0.674152168,
+          "raw": 0.674511904
+        },
+        "mean_abs_change": 2.392e-06
+      },
+      "posted_peer": {
+        "delta": 2.7e-07,
+        "eligible_dates": 26,
+        "equal_game_delta": 8.71e-07,
+        "games": 110,
+        "graded": 456,
+        "loss": {
+          "availability": 0.683162705,
+          "baseline": 0.684694273,
+          "conditional": 0.68318975,
+          "market": 0.684919649,
+          "pooled": 0.68318948,
+          "presence": 0.682919106,
+          "raw": 0.683994263
+        },
+        "mean_abs_change": 5.808e-06
+      },
+      "unobserved_absent": {
+        "delta": -1.028e-06,
+        "eligible_dates": 41,
+        "equal_game_delta": -9.68e-07,
+        "games": 93,
+        "graded": 342,
+        "loss": {
+          "availability": 0.680399522,
+          "baseline": 0.680905806,
+          "conditional": 0.680414947,
+          "market": 0.680822136,
+          "pooled": 0.680415975,
+          "presence": 0.680326391,
+          "raw": 0.68032953
+        },
+        "mean_abs_change": 3.831e-06
+      },
+      "unobserved_peer": {
+        "delta": 6.37e-06,
+        "eligible_dates": 20,
+        "equal_game_delta": 2.2384e-05,
+        "games": 44,
+        "graded": 163,
+        "loss": {
+          "availability": 0.673087683,
+          "baseline": 0.672550673,
+          "conditional": 0.673070832,
+          "market": 0.672547223,
+          "pooled": 0.673064462,
+          "presence": 0.673473443,
+          "raw": 0.672110757
+        },
+        "mean_abs_change": 6.1758e-05
+      }
+    },
+    "differences": {
+      "availability": {
+        "14": {
+          "blocks": 5
+        },
+        "7": {
+          "blocks": 9
+        },
+        "dates": 49,
+        "mean": 3.787e-06,
+        "n": 2434
+      },
+      "baseline": {
+        "14": {
+          "blocks": 5
+        },
+        "7": {
+          "blocks": 9
+        },
+        "dates": 49,
+        "mean": -0.000226882,
+        "n": 2434
+      },
+      "pooled": {
+        "14": {
+          "blocks": 5
+        },
+        "7": {
+          "blocks": 9
+        },
+        "dates": 49,
+        "mean": 4.58e-07,
+        "n": 2434
+      },
+      "presence": {
+        "14": {
+          "blocks": 5
+        },
+        "7": {
+          "blocks": 9
+        },
+        "dates": 49,
+        "mean": 2.5483e-05,
+        "n": 2434
+      },
+      "raw": {
+        "14": {
+          "blocks": 5
+        },
+        "7": {
+          "blocks": 9
+        },
+        "dates": 49,
+        "mean": -0.000302831,
+        "n": 2434
+      }
+    },
+    "economics": {
+      "availability": {
+        "bounds": [
+          -3.23835834,
+          -3.23835834
+        ],
+        "changed_vs_pooled": 1,
+        "drawdown": 3.35835834,
+        "expected_net": 0.218912254,
+        "graded": 9,
+        "graded_dates": 7,
+        "graded_games": 8,
+        "intentions": 28,
+        "late_marks": 3,
+        "mean_clv": -0.059304105,
+        "mean_ev_revision": -0.000436993,
+        "mean_intended_ev": 0.019914134,
+        "missing_repeat": 18,
+        "net": -3.23835834,
+        "net_cost": -3.32835834,
+        "net_per_candidate": -0.00132394,
+        "peak_date": 3,
+        "peak_game": 2,
+        "refreshed": 10,
+        "roi": {
+          "14": {
+            "blocks": 3
+          },
+          "7": {
+            "blocks": 3
+          },
+          "dates": 7,
+          "mean": -0.359817593,
+          "n": 9
+        },
+        "sides": {
+          "under": 28
+        },
+        "stress": -3.383591173,
+        "survived": 9,
+        "unresolved": 0,
+        "void": 0,
+        "worsened": 1
+      },
+      "baseline": {
+        "bounds": [
+          0.12,
+          0.12
+        ],
+        "changed_vs_pooled": 17,
+        "drawdown": 1.0,
+        "expected_net": 0.065535682,
+        "graded": 2,
+        "graded_dates": 2,
+        "graded_games": 2,
+        "intentions": 10,
+        "late_marks": 0,
+        "mean_clv": null,
+        "mean_ev_revision": -0.009533895,
+        "mean_intended_ev": 0.018504665,
+        "missing_repeat": 7,
+        "net": 0.12,
+        "net_cost": 0.1,
+        "net_per_candidate": 4.906e-05,
+        "peak_date": 1,
+        "peak_game": 1,
+        "refreshed": 3,
+        "roi": {
+          "14": {
+            "blocks": 1
+          },
+          "7": {
+            "blocks": 1
+          },
+          "dates": 2,
+          "mean": 0.06,
+          "n": 2
+        },
+        "sides": {
+          "under": 10
+        },
+        "stress": 0.0776,
+        "survived": 2,
+        "unresolved": 0,
+        "void": 0,
+        "worsened": 1
+      },
+      "conditional": {
+        "bounds": [
+          -3.23835834,
+          -3.23835834
+        ],
+        "changed_vs_pooled": 0,
+        "drawdown": 3.35835834,
+        "expected_net": 0.221668674,
+        "graded": 9,
+        "graded_dates": 7,
+        "graded_games": 8,
+        "intentions": 27,
+        "late_marks": 3,
+        "mean_clv": -0.059304105,
+        "mean_ev_revision": -0.000438557,
+        "mean_intended_ev": 0.020534011,
+        "missing_repeat": 17,
+        "net": -3.23835834,
+        "net_cost": -3.32835834,
+        "net_per_candidate": -0.00132394,
+        "peak_date": 3,
+        "peak_game": 2,
+        "refreshed": 10,
+        "roi": {
+          "14": {
+            "blocks": 3
+          },
+          "7": {
+            "blocks": 3
+          },
+          "dates": 7,
+          "mean": -0.359817593,
+          "n": 9
+        },
+        "sides": {
+          "under": 27
+        },
+        "stress": -3.383591173,
+        "survived": 9,
+        "unresolved": 0,
+        "void": 0,
+        "worsened": 1
+      },
+      "market": {
+        "bounds": [
+          0,
+          0
+        ],
+        "changed_vs_pooled": 25,
+        "drawdown": 0.0,
+        "expected_net": 0,
+        "graded": 0,
+        "graded_dates": 0,
+        "graded_games": 0,
+        "intentions": 2,
+        "late_marks": 0,
+        "mean_clv": null,
+        "mean_ev_revision": -0.033072992,
+        "mean_intended_ev": 0.011240593,
+        "missing_repeat": 1,
+        "net": 0,
+        "net_cost": 0.0,
+        "net_per_candidate": 0.0,
+        "peak_date": 0,
+        "peak_game": 0,
+        "refreshed": 1,
+        "roi": {
+          "n": 0
+        },
+        "sides": {
+          "under": 2
+        },
+        "stress": 0.0,
+        "survived": 0,
+        "unresolved": 0,
+        "void": 0,
+        "worsened": 1
+      },
+      "pooled": {
+        "bounds": [
+          -3.23835834,
+          -3.23835834
+        ],
+        "changed_vs_pooled": 0,
+        "drawdown": 3.35835834,
+        "expected_net": 0.22109513,
+        "graded": 9,
+        "graded_dates": 7,
+        "graded_games": 8,
+        "intentions": 27,
+        "late_marks": 3,
+        "mean_clv": -0.059304105,
+        "mean_ev_revision": -0.000438645,
+        "mean_intended_ev": 0.020526609,
+        "missing_repeat": 17,
+        "net": -3.23835834,
+        "net_cost": -3.32835834,
+        "net_per_candidate": -0.00132394,
+        "peak_date": 3,
+        "peak_game": 2,
+        "refreshed": 10,
+        "roi": {
+          "14": {
+            "blocks": 3
+          },
+          "7": {
+            "blocks": 3
+          },
+          "dates": 7,
+          "mean": -0.359817593,
+          "n": 9
+        },
+        "sides": {
+          "under": 27
+        },
+        "stress": -3.383591173,
+        "survived": 9,
+        "unresolved": 0,
+        "void": 0,
+        "worsened": 1
+      },
+      "presence": {
+        "bounds": [
+          0.12,
+          0.12
+        ],
+        "changed_vs_pooled": 17,
+        "drawdown": 1.0,
+        "expected_net": 0.065535682,
+        "graded": 2,
+        "graded_dates": 2,
+        "graded_games": 2,
+        "intentions": 10,
+        "late_marks": 0,
+        "mean_clv": null,
+        "mean_ev_revision": -0.009533895,
+        "mean_intended_ev": 0.018504665,
+        "missing_repeat": 7,
+        "net": 0.12,
+        "net_cost": 0.1,
+        "net_per_candidate": 4.906e-05,
+        "peak_date": 1,
+        "peak_game": 1,
+        "refreshed": 3,
+        "roi": {
+          "14": {
+            "blocks": 1
+          },
+          "7": {
+            "blocks": 1
+          },
+          "dates": 2,
+          "mean": 0.06,
+          "n": 2
+        },
+        "sides": {
+          "under": 10
+        },
+        "stress": 0.0776,
+        "survived": 2,
+        "unresolved": 0,
+        "void": 0,
+        "worsened": 1
+      },
+      "raw": {
+        "bounds": [
+          0,
+          0
+        ],
+        "changed_vs_pooled": 27,
+        "drawdown": 0.0,
+        "expected_net": 0,
+        "graded": 0,
+        "graded_dates": 0,
+        "graded_games": 0,
+        "intentions": 0,
+        "late_marks": 0,
+        "mean_clv": null,
+        "mean_ev_revision": null,
+        "mean_intended_ev": null,
+        "missing_repeat": 0,
+        "net": 0,
+        "net_cost": 0.0,
+        "net_per_candidate": 0.0,
+        "peak_date": 0,
+        "peak_game": 0,
+        "refreshed": 0,
+        "roi": {
+          "n": 0
+        },
+        "sides": {},
+        "stress": 0.0,
+        "survived": 0,
+        "unresolved": 0,
+        "void": 0,
+        "worsened": 0
+      }
+    },
+    "scores": {
+      "availability": {
+        "actual": 0.414543961,
+        "auc": 0.528563629,
+        "brier": 0.241794065,
+        "calibration": {
+          "intercept": -0.03870411,
+          "slope": 0.882184334
+        },
+        "log_loss": 0.676638399,
+        "n": 2434,
+        "predicted": 0.414043692,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.383280395,
+            "n": 969,
+            "observed": 0.405572755
+          },
+          {
+            "bin": 4,
+            "forecast": 0.431205192,
+            "n": 1409,
+            "observed": 0.4158978
+          },
+          {
+            "bin": 5,
+            "forecast": 0.514562977,
+            "n": 56,
+            "observed": 0.535714286
+          }
+        ]
+      },
+      "baseline": {
+        "actual": 0.414543961,
+        "auc": 0.525400518,
+        "brier": 0.241905843,
+        "calibration": {
+          "intercept": -0.058874089,
+          "slope": 0.830404262
+        },
+        "log_loss": 0.676869068,
+        "n": 2434,
+        "predicted": 0.414694434,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.383795509,
+            "n": 969,
+            "observed": 0.408668731
+          },
+          {
+            "bin": 4,
+            "forecast": 0.431498333,
+            "n": 1401,
+            "observed": 0.412562455
+          },
+          {
+            "bin": 5,
+            "forecast": 0.514675624,
+            "n": 64,
+            "observed": 0.546875
+          }
+        ]
+      },
+      "conditional": {
+        "actual": 0.414543961,
+        "auc": 0.5285372,
+        "brier": 0.241795925,
+        "calibration": {
+          "intercept": -0.03880896,
+          "slope": 0.881503558
+        },
+        "log_loss": 0.676642186,
+        "n": 2434,
+        "predicted": 0.414007838,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.383301418,
+            "n": 972,
+            "observed": 0.403292181
+          },
+          {
+            "bin": 4,
+            "forecast": 0.431232912,
+            "n": 1406,
+            "observed": 0.417496444
+          },
+          {
+            "bin": 5,
+            "forecast": 0.514511144,
+            "n": 56,
+            "observed": 0.535714286
+          }
+        ]
+      },
+      "market": {
+        "actual": 0.414543961,
+        "auc": 0.525828248,
+        "brier": 0.241907704,
+        "calibration": {
+          "intercept": -0.069453361,
+          "slope": 0.801298724
+        },
+        "log_loss": 0.676871233,
+        "n": 2434,
+        "predicted": 0.41487244,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.383104674,
+            "n": 994,
+            "observed": 0.407444668
+          },
+          {
+            "bin": 4,
+            "forecast": 0.432537471,
+            "n": 1368,
+            "observed": 0.41374269
+          },
+          {
+            "bin": 5,
+            "forecast": 0.517808498,
+            "n": 72,
+            "observed": 0.527777778
+          }
+        ]
+      },
+      "pooled": {
+        "actual": 0.414543961,
+        "auc": 0.528525377,
+        "brier": 0.241795697,
+        "calibration": {
+          "intercept": -0.038759806,
+          "slope": 0.881625891
+        },
+        "log_loss": 0.676641727,
+        "n": 2434,
+        "predicted": 0.414005979,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.383300324,
+            "n": 972,
+            "observed": 0.403292181
+          },
+          {
+            "bin": 4,
+            "forecast": 0.431230969,
+            "n": 1406,
+            "observed": 0.417496444
+          },
+          {
+            "bin": 5,
+            "forecast": 0.514498125,
+            "n": 56,
+            "observed": 0.535714286
+          }
+        ]
+      },
+      "presence": {
+        "actual": 0.414543961,
+        "auc": 0.528720115,
+        "brier": 0.241784026,
+        "calibration": {
+          "intercept": -0.044752151,
+          "slope": 0.900922261
+        },
+        "log_loss": 0.676616702,
+        "n": 2434,
+        "predicted": 0.417406746,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.384680915,
+            "n": 844,
+            "observed": 0.396919431
+          },
+          {
+            "bin": 4,
+            "forecast": 0.4313322,
+            "n": 1524,
+            "observed": 0.418635171
+          },
+          {
+            "bin": 5,
+            "forecast": 0.514349337,
+            "n": 66,
+            "observed": 0.545454545
+          }
+        ]
+      },
+      "raw": {
+        "actual": 0.414543961,
+        "auc": 0.528303514,
+        "brier": 0.241944645,
+        "calibration": {
+          "intercept": -0.109563667,
+          "slope": 0.782606954
+        },
+        "log_loss": 0.676945017,
+        "n": 2434,
+        "predicted": 0.425307867,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.386126137,
+            "n": 758,
+            "observed": 0.399736148
+          },
+          {
+            "bin": 4,
+            "forecast": 0.436346832,
+            "n": 1548,
+            "observed": 0.410852713
+          },
+          {
+            "bin": 5,
+            "forecast": 0.523834705,
+            "n": 128,
+            "observed": 0.546875
+          }
+        ]
+      }
+    }
+  }
+}
