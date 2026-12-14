@@ -1,0 +1,749 @@
+{
+  "frozen_sha256": "7ccfb8594bebd205be85399c09e35a99a5346d6bdd219c04e78a33269edb1812",
+  "h17": "ce2d70b946fe3c9d102a5e77b82a667c40b5ab02b0d9e2b2bbaf7d2323c808ec",
+  "mode": "retrospective_synthetic_label_clock",
+  "online": {
+    "adaptive_dates": 17,
+    "comparisons": {
+      "adaptive_vs_equal": {
+        "cs95": [
+          -0.000252213,
+          0.000308514
+        ],
+        "dates": 49,
+        "mean_saved": 2.0317e-05,
+        "streams": [
+          {
+            "hi": 0.006728027,
+            "lo": -0.005320233,
+            "n": 17,
+            "sum": 0.000298014,
+            "v": 9.51e-06
+          },
+          {
+            "hi": 0.004194083,
+            "lo": -0.003769342,
+            "n": 16,
+            "sum": -0.000215334,
+            "v": 3.374e-06
+          },
+          {
+            "hi": 0.004195062,
+            "lo": -0.003268866,
+            "n": 16,
+            "sum": 0.000912844,
+            "v": 4.608e-06
+          }
+        ]
+      },
+      "adaptive_vs_raw": {
+        "cs95": [
+          -0.015122571,
+          0.011654198
+        ],
+        "dates": 49,
+        "mean_saved": 0.000132868,
+        "streams": [
+          {
+            "hi": 0.19687521,
+            "lo": -0.257123299,
+            "n": 17,
+            "sum": 0.012305009,
+            "v": 0.003133494
+          },
+          {
+            "hi": 0.185886386,
+            "lo": -0.238322289,
+            "n": 16,
+            "sum": -0.000544372,
+            "v": 0.003060203
+          },
+          {
+            "hi": 0.188294122,
+            "lo": -0.245560403,
+            "n": 16,
+            "sum": -0.005250086,
+            "v": 0.003033351
+          }
+        ]
+      },
+      "full_vs_raw": {
+        "cs95": [
+          -0.011025154,
+          0.008613304
+        ],
+        "dates": 49,
+        "mean_saved": 0.000107465,
+        "streams": [
+          {
+            "hi": 0.145096342,
+            "lo": -0.185690422,
+            "n": 17,
+            "sum": 0.007616725,
+            "v": 0.001746428
+          },
+          {
+            "hi": 0.136195349,
+            "lo": -0.173384161,
+            "n": 16,
+            "sum": -0.00028551,
+            "v": 0.001715252
+          },
+          {
+            "hi": 0.140760188,
+            "lo": -0.181157971,
+            "n": 16,
+            "sum": -0.002065452,
+            "v": 0.00175328
+          }
+        ]
+      }
+    },
+    "dates": 49,
+    "graded_dates": 49,
+    "issued": 2446,
+    "mature_dates": 49,
+    "next_weights": {
+      "baseball": 0.171650326,
+      "full": 0.279273247,
+      "market": 0.281323518,
+      "raw": 0.267752909
+    },
+    "pending_dates": 0,
+    "state": "learning",
+    "status": {
+      "graded": 2434,
+      "nonstandard": 1,
+      "unverified_participation": 7,
+      "void": 4
+    }
+  },
+  "panels": {
+    "adaptive": {
+      "after_warmup": {
+        "actual": 0.421276596,
+        "auc": 0.549886116,
+        "brier": 0.242005359,
+        "calibration": {
+          "intercept": 0.051246293,
+          "slope": 1.110097061
+        },
+        "log_loss": 0.67702688,
+        "n": 705,
+        "predicted": 0.417684499,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.38075702,
+            "n": 265,
+            "observed": 0.39245283
+          },
+          {
+            "bin": 4,
+            "forecast": 0.434772874,
+            "n": 411,
+            "observed": 0.433090024
+          },
+          {
+            "bin": 5,
+            "forecast": 0.512941726,
+            "n": 29,
+            "observed": 0.517241379
+          }
+        ]
+      },
+      "economics": {
+        "bounds": [
+          -0.99043478,
+          -0.99043478
+        ],
+        "drawdown": 3.0,
+        "expected_net": 0.186946865,
+        "graded": 7,
+        "graded_dates": 4,
+        "graded_games": 5,
+        "intentions": 28,
+        "late_marks": 1,
+        "mean_clv": -0.065562045,
+        "mean_intended_ev": 0.023899593,
+        "net": -0.99043478,
+        "net_cost": -1.06043478,
+        "net_per_candidate": -0.00040492,
+        "peak_date": 3,
+        "peak_game": 2,
+        "refreshed": 8,
+        "roi": {
+          "14": {
+            "blocks": 3
+          },
+          "7": {
+            "blocks": 3
+          },
+          "dates": 4,
+          "mean": -0.141490683,
+          "n": 7
+        },
+        "sides": {
+          "under": 28
+        },
+        "stress": -1.120626084,
+        "survived": 7,
+        "unresolved": 0,
+        "void": 0
+      },
+      "scores": {
+        "actual": 0.414543961,
+        "auc": 0.526901396,
+        "brier": 0.241870631,
+        "calibration": {
+          "intercept": -0.047186558,
+          "slope": 0.834872988
+        },
+        "log_loss": 0.676805068,
+        "n": 2434,
+        "predicted": 0.411763755,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.381583641,
+            "n": 1048,
+            "observed": 0.414122137
+          },
+          {
+            "bin": 4,
+            "forecast": 0.431018586,
+            "n": 1326,
+            "observed": 0.407993967
+          },
+          {
+            "bin": 5,
+            "forecast": 0.513377976,
+            "n": 60,
+            "observed": 0.566666667
+          }
+        ]
+      }
+    },
+    "baseball": {
+      "after_warmup": {
+        "actual": 0.421276596,
+        "auc": 0.529378755,
+        "brier": 0.244233075,
+        "calibration": {
+          "intercept": -0.070569272,
+          "slope": 0.569921027
+        },
+        "log_loss": 0.681764155,
+        "n": 705,
+        "predicted": 0.393775306,
+        "reliability": [
+          {
+            "bin": 2,
+            "forecast": 0.28683529,
+            "n": 8,
+            "observed": 0.5
+          },
+          {
+            "bin": 3,
+            "forecast": 0.367173577,
+            "n": 391,
+            "observed": 0.416879795
+          },
+          {
+            "bin": 4,
+            "forecast": 0.429999929,
+            "n": 304,
+            "observed": 0.424342105
+          },
+          {
+            "bin": 5,
+            "forecast": 0.516030832,
+            "n": 2,
+            "observed": 0.5
+          }
+        ]
+      },
+      "economics": {
+        "bounds": [
+          -23.6673812,
+          -23.6673812
+        ],
+        "drawdown": 24.2611563,
+        "expected_net": 11.152086149,
+        "graded": 203,
+        "graded_dates": 27,
+        "graded_games": 72,
+        "intentions": 869,
+        "late_marks": 83,
+        "mean_clv": -0.063901989,
+        "mean_intended_ev": 0.054598531,
+        "net": -23.6673812,
+        "net_cost": -25.6973812,
+        "net_per_candidate": -0.009675953,
+        "peak_date": 46,
+        "peak_game": 13,
+        "refreshed": 234,
+        "roi": {
+          "14": {
+            "blocks": 5
+          },
+          "7": {
+            "blocks": 8
+          },
+          "dates": 27,
+          "mean": -0.116588085,
+          "n": 203
+        },
+        "sides": {
+          "over": 36,
+          "under": 833
+        },
+        "stress": -27.144033576,
+        "survived": 204,
+        "unresolved": 0,
+        "void": 1
+      },
+      "scores": {
+        "actual": 0.414543961,
+        "auc": 0.521591292,
+        "brier": 0.243209739,
+        "calibration": {
+          "intercept": -0.131514229,
+          "slope": 0.482111113
+        },
+        "log_loss": 0.6797045,
+        "n": 2434,
+        "predicted": 0.391411945,
+        "reliability": [
+          {
+            "bin": 2,
+            "forecast": 0.284294374,
+            "n": 28,
+            "observed": 0.571428571
+          },
+          {
+            "bin": 3,
+            "forecast": 0.367942601,
+            "n": 1420,
+            "observed": 0.400704225
+          },
+          {
+            "bin": 4,
+            "forecast": 0.427497784,
+            "n": 977,
+            "observed": 0.426816786
+          },
+          {
+            "bin": 5,
+            "forecast": 0.510289281,
+            "n": 9,
+            "observed": 0.777777778
+          }
+        ]
+      }
+    },
+    "equal": {
+      "after_warmup": {
+        "actual": 0.421276596,
+        "auc": 0.549737572,
+        "brier": 0.242012778,
+        "calibration": {
+          "intercept": 0.053956051,
+          "slope": 1.111430906
+        },
+        "log_loss": 0.677042594,
+        "n": 705,
+        "predicted": 0.417190954,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.380395107,
+            "n": 266,
+            "observed": 0.390977444
+          },
+          {
+            "bin": 4,
+            "forecast": 0.4346734,
+            "n": 412,
+            "observed": 0.434466019
+          },
+          {
+            "bin": 5,
+            "forecast": 0.512929017,
+            "n": 27,
+            "observed": 0.518518519
+          }
+        ]
+      },
+      "economics": {
+        "bounds": [
+          -0.99043478,
+          -0.99043478
+        ],
+        "drawdown": 3.0,
+        "expected_net": 0.192724283,
+        "graded": 7,
+        "graded_dates": 4,
+        "graded_games": 5,
+        "intentions": 29,
+        "late_marks": 1,
+        "mean_clv": -0.065562045,
+        "mean_intended_ev": 0.02454505,
+        "net": -0.99043478,
+        "net_cost": -1.06043478,
+        "net_per_candidate": -0.00040492,
+        "peak_date": 3,
+        "peak_game": 2,
+        "refreshed": 8,
+        "roi": {
+          "14": {
+            "blocks": 3
+          },
+          "7": {
+            "blocks": 3
+          },
+          "dates": 4,
+          "mean": -0.141490683,
+          "n": 7
+        },
+        "sides": {
+          "under": 29
+        },
+        "stress": -1.120626084,
+        "survived": 7,
+        "unresolved": 0,
+        "void": 0
+      },
+      "scores": {
+        "actual": 0.414543961,
+        "auc": 0.526866621,
+        "brier": 0.24187278,
+        "calibration": {
+          "intercept": -0.04655368,
+          "slope": 0.835260079
+        },
+        "log_loss": 0.67680962,
+        "n": 2434,
+        "predicted": 0.411620801,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.381491081,
+            "n": 1049,
+            "observed": 0.413727359
+          },
+          {
+            "bin": 4,
+            "forecast": 0.430990531,
+            "n": 1327,
+            "observed": 0.40844009
+          },
+          {
+            "bin": 5,
+            "forecast": 0.513387103,
+            "n": 58,
+            "observed": 0.568965517
+          }
+        ]
+      }
+    },
+    "full": {
+      "after_warmup": {
+        "actual": 0.421276596,
+        "auc": 0.551759424,
+        "brier": 0.241833094,
+        "calibration": {
+          "intercept": 0.046148973,
+          "slope": 1.144982569
+        },
+        "log_loss": 0.676672134,
+        "n": 705,
+        "predicted": 0.421198865,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.382547868,
+            "n": 245,
+            "observed": 0.391836735
+          },
+          {
+            "bin": 4,
+            "forecast": 0.435547501,
+            "n": 424,
+            "observed": 0.431603774
+          },
+          {
+            "bin": 5,
+            "forecast": 0.515245334,
+            "n": 36,
+            "observed": 0.5
+          }
+        ]
+      },
+      "economics": {
+        "bounds": [
+          0.12,
+          0.12
+        ],
+        "drawdown": 1.0,
+        "expected_net": 0.047860071,
+        "graded": 2,
+        "graded_dates": 2,
+        "graded_games": 2,
+        "intentions": 5,
+        "late_marks": 0,
+        "mean_clv": null,
+        "mean_intended_ev": 0.020267738,
+        "net": 0.12,
+        "net_cost": 0.1,
+        "net_per_candidate": 4.906e-05,
+        "peak_date": 1,
+        "peak_game": 1,
+        "refreshed": 3,
+        "roi": {
+          "14": {
+            "blocks": 1
+          },
+          "7": {
+            "blocks": 1
+          },
+          "dates": 2,
+          "mean": 0.06,
+          "n": 2
+        },
+        "sides": {
+          "under": 5
+        },
+        "stress": 0.0776,
+        "survived": 2,
+        "unresolved": 0,
+        "void": 0
+      },
+      "scores": {
+        "actual": 0.414543961,
+        "auc": 0.526271973,
+        "brier": 0.241867553,
+        "calibration": {
+          "intercept": -0.059171748,
+          "slope": 0.8305214
+        },
+        "log_loss": 0.676790036,
+        "n": 2434,
+        "predicted": 0.414794741,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.383564329,
+            "n": 988,
+            "observed": 0.409919028
+          },
+          {
+            "bin": 4,
+            "forecast": 0.432178415,
+            "n": 1378,
+            "observed": 0.412191582
+          },
+          {
+            "bin": 5,
+            "forecast": 0.516279217,
+            "n": 68,
+            "observed": 0.529411765
+          }
+        ]
+      }
+    },
+    "market": {
+      "after_warmup": {
+        "actual": 0.421276596,
+        "auc": 0.552559913,
+        "brier": 0.241755696,
+        "calibration": {
+          "intercept": 0.034898598,
+          "slope": 1.11815063
+        },
+        "log_loss": 0.6765149,
+        "n": 705,
+        "predicted": 0.421796717,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.382218152,
+            "n": 252,
+            "observed": 0.376984127
+          },
+          {
+            "bin": 4,
+            "forecast": 0.436505703,
+            "n": 412,
+            "observed": 0.436893204
+          },
+          {
+            "bin": 5,
+            "forecast": 0.517252727,
+            "n": 41,
+            "observed": 0.536585366
+          }
+        ]
+      },
+      "economics": {
+        "bounds": [
+          0,
+          0
+        ],
+        "drawdown": 0.0,
+        "expected_net": 0,
+        "graded": 0,
+        "graded_dates": 0,
+        "graded_games": 0,
+        "intentions": 2,
+        "late_marks": 0,
+        "mean_clv": null,
+        "mean_intended_ev": 0.014962466,
+        "net": 0,
+        "net_cost": 0.0,
+        "net_per_candidate": 0.0,
+        "peak_date": 0,
+        "peak_game": 0,
+        "refreshed": 1,
+        "roi": {
+          "n": 0
+        },
+        "sides": {
+          "under": 2
+        },
+        "stress": 0.0,
+        "survived": 0,
+        "unresolved": 0,
+        "void": 0
+      },
+      "scores": {
+        "actual": 0.414543961,
+        "auc": 0.526610679,
+        "brier": 0.241874349,
+        "calibration": {
+          "intercept": -0.06823327,
+          "slope": 0.805778034
+        },
+        "log_loss": 0.676802902,
+        "n": 2434,
+        "predicted": 0.414968652,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.382861557,
+            "n": 998,
+            "observed": 0.407815631
+          },
+          {
+            "bin": 4,
+            "forecast": 0.432812153,
+            "n": 1361,
+            "observed": 0.412196914
+          },
+          {
+            "bin": 5,
+            "forecast": 0.518406994,
+            "n": 75,
+            "observed": 0.546666667
+          }
+        ]
+      }
+    },
+    "raw": {
+      "after_warmup": {
+        "actual": 0.421276596,
+        "auc": 0.551198257,
+        "brier": 0.241967931,
+        "calibration": {
+          "intercept": -0.04184657,
+          "slope": 1.008511674
+        },
+        "log_loss": 0.676960544,
+        "n": 705,
+        "predicted": 0.431992927,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.384500319,
+            "n": 194,
+            "observed": 0.381443299
+          },
+          {
+            "bin": 4,
+            "forecast": 0.440175605,
+            "n": 453,
+            "observed": 0.426048565
+          },
+          {
+            "bin": 5,
+            "forecast": 0.526937972,
+            "n": 58,
+            "observed": 0.517241379
+          }
+        ]
+      },
+      "economics": {
+        "bounds": [
+          0,
+          0
+        ],
+        "drawdown": 0.0,
+        "expected_net": 0,
+        "graded": 0,
+        "graded_dates": 0,
+        "graded_games": 0,
+        "intentions": 0,
+        "late_marks": 0,
+        "mean_clv": null,
+        "mean_intended_ev": null,
+        "net": 0,
+        "net_cost": 0.0,
+        "net_per_candidate": 0.0,
+        "peak_date": 0,
+        "peak_game": 0,
+        "refreshed": 0,
+        "roi": {
+          "n": 0
+        },
+        "sides": {},
+        "stress": 0.0,
+        "survived": 0,
+        "unresolved": 0,
+        "void": 0
+      },
+      "scores": {
+        "actual": 0.414543961,
+        "auc": 0.528303514,
+        "brier": 0.241944645,
+        "calibration": {
+          "intercept": -0.109563667,
+          "slope": 0.782606954
+        },
+        "log_loss": 0.676945017,
+        "n": 2434,
+        "predicted": 0.425307867,
+        "reliability": [
+          {
+            "bin": 3,
+            "forecast": 0.386126137,
+            "n": 758,
+            "observed": 0.399736148
+          },
+          {
+            "bin": 4,
+            "forecast": 0.436346832,
+            "n": 1548,
+            "observed": 0.410852713
+          },
+          {
+            "bin": 5,
+            "forecast": 0.523834705,
+            "n": 128,
+            "observed": 0.546875
+          }
+        ]
+      }
+    }
+  },
+  "protocol": "730fab7aaf2c4578cc87aa54883dc91a0498bbe5e2d7a20681c48bd75b44bfe1"
+}
