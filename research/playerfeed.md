@@ -1,5 +1,7 @@
 # H17 prospective player results
 
+**December 13, 2026 · [Hosted handoff](hosting.md).** The Mac LaunchAgents were removed. The private cloud job now runs the original collection logic. Local checks read the old snapshot. Do not start another writer. The local setup below records the earlier configuration.
+
 December 13, 2026. This is an input to local MLB research and paper grading. Decisions use earlier completed games whose records the system already received. The next day's box only resolves participation and outcomes for that game. Keep prospective observations separate from historical reconstructions.
 
 ## Coverage audit

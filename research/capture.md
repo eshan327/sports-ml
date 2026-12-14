@@ -1,4 +1,6 @@
-# MLB collection on this Mac
+# MLB collection before the cloud handoff
+
+**December 13, 2026 · [Hosted handoff](hosting.md).** The Mac LaunchAgents were removed. The private cloud job now runs the original collection logic. Local checks read the old snapshot. Do not start another writer. The local setup below records the earlier configuration.
 
 **Configured December 13, 2026.** The Odds API Starter signup succeeded. The authenticated sports check returned HTTP 200, reported MLB inactive, and showed 498 of 500 credits remaining after the two initial feed checks. There is no live MLB board yet. The MLB-only user LaunchAgent was loaded, manually started and exited successfully outside a collection window. The first in-season response and behavior through sleep remain unverified.
 

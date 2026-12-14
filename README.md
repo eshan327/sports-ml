@@ -1,6 +1,6 @@
 # MLB market research
 
-[Diamond Ledger](https://eshan327.github.io/sports-ml/) shows the historical results, cost scenarios, study register and data coverage. The public site is a snapshot. New observations stay on this Mac.
+[Diamond Ledger](https://eshan327.github.io/sports-ml/) shows the historical results, cost scenarios, study register and data coverage. The public site is a snapshot. New observations stay on a [private cloud volume](research/hosting.md). The Mac has no scheduled collection jobs.
 
 Can a free local system find a repeatable advantage at prices someone could actually obtain? **No tested strategy has cleared that bar.** Start with the [research log](research/README.md) for the evidence, decisions, source archive and next studies.
 
@@ -60,6 +60,18 @@ The [review of 21 open-source projects](research/repository-review.md) led to tw
 .venv/bin/python -m sportsml.slot_audit
 ```
 
+The next [opportunity model](research/h20.md) improved baseball forecasts. [Bayesian hitter skills](research/h21.md), [conditional market pricing](research/h22.md), and [delayed ensemble learning and sequential inference](research/h23.md) produced no new case for deployment. These offline checks follow H19. H20 also needs the D02 inputs.
+
+```sh
+.venv/bin/python -m sportsml.turn_study run
+.venv/bin/python -m sportsml.turn_study verify
+.venv/bin/python -m sportsml.skill_study --verify
+.venv/bin/python -m sportsml.conditional_study run
+.venv/bin/python -m sportsml.conditional_study verify
+.venv/bin/python -m sportsml.online run
+.venv/bin/python -m sportsml.online verify
+```
+
 See the [performance review](research/performance.md) for rebuild timings, resource tradeoffs and checks.
 
 ## Update the website
@@ -88,9 +100,9 @@ Run `.venv/bin/python -m sportsml.site` after the offline rebuild. This checks C
 
 ## Prospective observations
 
-The [sportsbook collector](research/capture.md) checks The Odds API at 6:00, 6:05 and 6:50 PM Eastern while logged in and awake. The [prospective study](research/prospective.md) freezes the original four-book comparison. Additional price panels and selected player props stay separate. The provider reported the offseason. A separate [exchange sampler](research/markets.md) requests six sets of public MLB observations daily. No in-season live comparison has been verified. Both jobs require a logged-in, awake Mac.
+The [sportsbook collector](research/capture.md) checks The Odds API at 6:00, 6:05 and 6:50 PM Eastern on a [private hosted schedule](research/hosting.md). The [prospective study](research/prospective.md) freezes the original four-book comparison. Additional price panels and selected player props stay separate. The provider reported the offseason. A separate [exchange sampler](research/markets.md) requests six sets of public MLB observations daily. No in-season live comparison has been verified. The old local status commands describe the pre-handoff snapshot only.
 
-[P02](research/p02.md) freezes a separate 2027 paper forecast at the initial observation, checks the same total-bases contract five minutes later and samples it again shortly before the game. It runs on the existing MLB scheduler. The [player feed](research/playerfeed.md) collects regular-season results and PA logs, advances available player histories and reconciles grades. Credentials belong in the ignored `.secrets/` directory with mode 0700. Use owner-only files (0600) named `odds-api-key`, `baseball-api-key`, `fastball-api-key` and `sportsapi-api-key`. Keep the directory out of archives and deployments. There is no real-money execution.
+[P02](research/p02.md) freezes a separate 2027 paper forecast at the initial observation, checks the same total-bases contract five minutes later and samples it again shortly before the game. It runs on the existing MLB scheduler. The [player feed](research/playerfeed.md) collects regular-season results and PA logs, advances available player histories and reconciles grades. Four credentials live in private Modal Secrets. No payment method or on-device timer is required. Keep secrets out of source and deployments. The verified no-card usage limit can interrupt collection if the allowance is exhausted. There is no real-money execution.
 
 ## Sources
 

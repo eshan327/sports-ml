@@ -1,5 +1,7 @@
 # MLB receipt health and local recovery
 
+**December 13, 2026 · [Hosted handoff](hosting.md).** The Mac LaunchAgents were removed. The private cloud job now runs the original collection logic. Local checks read the old snapshot. Do not start another writer. The local setup below records the earlier configuration.
+
 **First audit, December 13, 2026.** Two MLB discovery attempts reported the offseason. The later check at 20:44:23 UTC indicated 498 credits remaining. No scheduled slot had elapsed, and there was no MLB odds payload to verify. Live coverage, quote freshness and market completeness remain unknown.
 
 ## Inspect the collector

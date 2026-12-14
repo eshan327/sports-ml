@@ -65,3 +65,17 @@ A narrow next comparison would hold H18’s increment probabilities fixed. Compa
 ## Decision for the next season
 
 Keep P02 and P03 frozen. Preserve receipt times, schedule versions, quote completeness, confirmed orders and status changes. Establish how often a lineup was actually available before each decision. If we add a specialist later, score three forecasts over the entire decision panel using the same fallback. Compare the original forecast, the correction for signal availability, and the correction using its value. Record how many decisions and delayed survivors differ. This is the test that prevented a misleading positive conclusion in H19.
+
+## Did any of these demonstrate an exploitable edge?
+
+December 13, 2026 follow-up. No reviewed public record established sustained attainable net returns. Most of the projects are modeling or execution tools. These examples distinguish the kinds of evidence that matter.
+
+| Public evidence at the reviewed revision | Assessment |
+|---|---|
+| [NBA model overview](https://github.com/kyleskom/NBA-Machine-Learning-Sports-Betting/blob/61ab6c6df9145d6e6112a7da80da1d0d25c0731f/README.md#L4-L18) | It supplies probabilities and expected values. We did not find an independently reconciled series of accepted prices, stakes and settlements. |
+| [NFL spread study](https://github.com/hollingswood/nfl-win-probability/blob/465488242cdb259c516b4cce488137e75a803bcc/README.md#L65-L75) | The author reports +2.5% historical ROI on 556 selections, with an estimated noise scale around ±4 percentage points. Closing quotes and a tested threshold leave sampling and execution uncertainty. |
+| [NFL price grades](https://github.com/hollingswood/nfl-win-probability/blob/465488242cdb259c516b4cce488137e75a803bcc/README.md#L88-L105) and [receptions study](https://github.com/hollingswood/nfl-win-probability/blob/465488242cdb259c516b4cce488137e75a803bcc/README.md#L110-L122) | A top moneyline grade reportedly beat the close by 2.3% in the holdout. On receptions the reported +2.7% closing value coincided with −6% historical ROI across 278 bets. The closing benchmark can reveal price discovery, but no fill or profit follows mechanically. |
+| [Kalshi latency study](https://github.com/ryzhokhin/kalshi-mispricing-latency/blob/6ee8e7fbc5e68d03a3dee7f05bb09e8d444cdb6b/README.md#L11-L23) | Of 192 gross episodes, eight appeared positive after fees and two survived a stale-quote screen. Across six replay signals no basket filled both legs. Simulated P&L was −$29.78, or zero with the narrower certain-fill accounting. |
+| [Proto audit](https://github.com/choigod1023/proto-odds-research/blob/5e3ee90391dba47b2ad8c11498958d462006e0a4/README.md#L246-L257) | The author's corrections include a lineup result that reversed from +14.37% to −16.79% when omitted draws were accounted for. Invalid exclusions can dominate a reported edge. |
+
+These are the authors' figures, not independent reproductions. Our next standard is an immutable forward ledger with original quote clocks, feasible size, observation of the same offer after delay, verifiable grades and net returns that survive temporal uncertainty and prior search. This review makes no claim about private strategies.
